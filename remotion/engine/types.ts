@@ -69,6 +69,7 @@ export type AdSpec = {
     music: {file: string; mood: string; volume: number};
     room: {file: string; volume: number};
     sfxFiles: Record<string, string>;
+    sfx?: Record<string, string>;
     duck: number;
   };
 };

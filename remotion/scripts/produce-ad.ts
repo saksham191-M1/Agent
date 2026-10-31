@@ -230,6 +230,8 @@ async function main() {
   const name   = args['name'] || '';
   const desc   = args['desc'] || '';
   const jobId  = args['job']  || `job-${Date.now()}`;
+  const themeArg = (args['theme'] || '').toLowerCase(); // 'light', 'dark', 'auto'
+  const templateArg = args['template'] || '';
   const skipScrape  = args['skip-scrape'] === 'true';
   const skipBrain   = args['skip-brain'] === 'true';
   const skipRender  = args['skip-render'] === 'true';
@@ -299,6 +301,37 @@ async function main() {
     }
   }
   console.log(`[produce-ad] Brand: ${brand.name} (${brand.domain}) accent=${brand.colors.accent}`);
+
+  // Apply explicit CLI theme override if requested
+  if (themeArg === 'light') {
+    console.log(`[produce-ad] ☀️  Enforcing pure Light Mode (warm porcelain #F8F9FA, slate text #0F172A)`);
+    brand.colors = {
+      accent: brand.colors?.accent || '#5E6AD2',
+      accentLight: brand.colors?.accentLight || '#818CF8',
+      background: '#F8F9FA',
+      background2: '#EDF2F7',
+      text: '#0F172A',
+      muted: '#64748B',
+      surface: '#FFFFFF',
+      surfaceText: '#0F172A',
+      surfaceMuted: '#64748B'
+    };
+    fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
+  } else if (themeArg === 'dark') {
+    console.log(`[produce-ad] 🌙 Enforcing Dark Mode (obsidian #09090B, slate surface #18181B)`);
+    brand.colors = {
+      accent: brand.colors?.accent || '#6366F1',
+      accentLight: brand.colors?.accentLight || '#818CF8',
+      background: '#09090B',
+      background2: '#18181B',
+      text: '#F9FAFB',
+      muted: '#9CA3AF',
+      surface: '#18181B',
+      surfaceText: '#FFFFFF',
+      surfaceMuted: '#6B7280'
+    };
+    fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
+  }
 
   // ─────────────────────────────────────────────────────────────────────
   // Step 2: Run AI brain → storyboard.json
@@ -378,6 +411,14 @@ async function main() {
   // ─────────────────────────────────────────────────────────────────────
   step(4, `Writing scenes/index.tsx`);
   writeSceneEntry(jobId);
+
+  // Ensure public assets are mirrored so Remotion Webpack server never 404s
+  const publicAssetDir = path.resolve(process.cwd(), 'public', 'jobs', jobId, 'assets');
+  const jobAssetDir = path.join(jobDir, 'assets');
+  if (fs.existsSync(jobAssetDir)) {
+    fs.mkdirSync(publicAssetDir, {recursive: true});
+    fs.cpSync(jobAssetDir, publicAssetDir, {recursive: true});
+  }
   try {
     generateJobRegistry(process.cwd());
     console.log(`[produce-ad] ✅ Job registry updated for Remotion root`);
