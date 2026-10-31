@@ -1,0 +1,122 @@
+{
+  "brandId": "spotify.com",
+  "worldBounds": {
+    "width": 1080,
+    "height": 1920,
+    "depth": 2000
+  },
+  "nodes": [
+    {
+      "id": "node_hook_0",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "phrase_flash",
+      "words": [
+        "MUSIC CHAOS",
+        "SPOTIFY — BUILT FOR WHAT'S NEXT"
+      ],
+      "text": "MUSIC CHAOS",
+      "subtext": "Ever feel lost in a sea of random playlists that never capture your vibe?",
+      "fontSize": 96
+    },
+    {
+      "id": "node_bento_1",
+      "type": "bento_grid",
+      "position3D": [
+        0,
+        0,
+        90
+      ],
+      "rotationDeg": [
+        14,
+        -8,
+        0
+      ],
+      "columns": 2,
+      "cards": [
+        {
+          "id": "bento_0",
+          "title": "Profile",
+          "subtitle": "Interrupting ads and mismatched tracks s",
+          "icon": "💬",
+          "metric": "10x faster",
+          "colSpan": 2
+        },
+        {
+          "id": "bento_1",
+          "title": "Feed",
+          "subtitle": "Interrupting ads and mismatched tracks s",
+          "icon": "♥️",
+          "metric": "0ms latency",
+          "colSpan": 1
+        },
+        {
+          "id": "bento_2",
+          "title": "Explore",
+          "subtitle": "Interrupting ads and mismatched tracks s",
+          "icon": "🔖",
+          "metric": "99.9% uptime",
+          "colSpan": 1
+        }
+      ]
+    },
+    {
+      "id": "node_phone_2",
+      "type": "phone_mockup",
+      "position3D": [
+        0,
+        0,
+        50
+      ],
+      "rotationDeg": [
+        12,
+        -6,
+        0
+      ],
+      "greeting": "Welcome to Spotify",
+      "prompt": "Spotify’s AI‑powered Discover Weekly and Daily Mix serve the",
+      "search": "Search Spotify...",
+      "imageSrc": "jobs/job-1793483143817/assets/studio-mobile.png",
+      "items": [
+        {
+          "label": "Feed",
+          "icon": "💬"
+        },
+        {
+          "label": "Explore",
+          "icon": "♥️"
+        },
+        {
+          "label": "Messages",
+          "icon": "🔖"
+        },
+        {
+          "label": "Profile",
+          "icon": "👥"
+        }
+      ]
+    },
+    {
+      "id": "node_cta_3",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "word_carousel",
+      "words": [
+        "PLAY NOW",
+        "SPOTIFY",
+        "PLAY NOW"
+      ],
+      "text": "PLAY NOW",
+      "subtext": "Join the community that streams smarter with Spotify – start listening now.",
+      "fontSize": 88
+    }
+  ]
+}

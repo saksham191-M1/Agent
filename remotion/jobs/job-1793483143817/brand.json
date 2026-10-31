@@ -1,0 +1,45 @@
+{
+  "name": "Spotify",
+  "domain": "spotify.com",
+  "tagline": "Spotify — built for what's next.",
+  "description": "Spotify is a modern product trusted by millions.",
+  "products": [],
+  "logo": {
+    "src": "jobs/job-1793483143817/assets/logo.png",
+    "text": "Spotify",
+    "alt": "Spotify Logo",
+    "source": "https://spotify.com"
+  },
+  "meta": {
+    "paletteSource": "override"
+  },
+  "colors": {
+    "accent": "#1DB954",
+    "accentLight": "#1ed760",
+    "background": "#121212",
+    "background2": "#181818",
+    "text": "#000000",
+    "muted": "#94A3B8",
+    "surface": "#181818",
+    "surfaceText": "#09090B",
+    "surfaceMuted": "#6B7280"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, system-ui, -apple-system, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, system-ui, -apple-system, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [
+    {
+      "src": "jobs/job-1793483143817/assets/studio-hero.png",
+      "alt": "Spotify product screenshot",
+      "source": "https://spotify.com"
+    }
+  ],
+  "claims": []
+}

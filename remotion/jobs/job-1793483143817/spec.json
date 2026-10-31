@@ -1,0 +1,85 @@
+{
+  "brand": "Spotify",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 16,
+  "bpm": 120,
+  "palette": {
+    "background": "#F8F9FA",
+    "background2": "#EDF2F7",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "accent": "#1DB954",
+    "accentLight": "#1ed760",
+    "secondary": "#38BDF8",
+    "isLightTheme": true
+  },
+  "mlMatch": {
+    "category": "MOTION",
+    "score": 0.95,
+    "template": "Master Continuous 3D Spatial Stage",
+    "author": "twoclipping",
+    "techTags": [
+      "svg",
+      "springs",
+      "3d-flight",
+      "light-canvas"
+    ],
+    "referenceUrl": "https://skillry.dev/ai-videos/opus-5-5/brainextends-606193"
+  },
+  "scenes": [
+    {
+      "id": "master_spatial_stage",
+      "start": 0,
+      "duration": 16,
+      "layout": "hero-type",
+      "headline": "EVERY TRACK. EVERY VIBE.",
+      "subline": "Over 100 million songs, personalized playlists, and lossless podcasts. Right at your fingertips.",
+      "visual": {
+        "kicker": "Spotify",
+        "pulseText": "continuous_3d_stage"
+      },
+      "motion": {
+        "enter": "mask_line_rise",
+        "idle": "slow_sway",
+        "exit": "none"
+      },
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ],
+  "audio": {
+    "assetsRoot": "jobs/job-1793483143817/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "high_energy_electronic",
+      "volume": 0.22
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.05
+    },
+    "sfxFiles": {
+      "click": "audio/click.wav",
+      "tick": "audio/tick.wav",
+      "pop": "audio/pop.wav",
+      "pop2": "audio/pop2.wav",
+      "whoosh": "audio/whoosh.wav",
+      "swipe": "audio/swipe.wav",
+      "riser": "audio/riser.wav",
+      "success": "audio/success.wav",
+      "logo-sting": "audio/logo-sting.wav"
+    },
+    "duck": 12
+  }
+}

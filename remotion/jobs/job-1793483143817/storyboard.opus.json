@@ -1,0 +1,107 @@
+{
+  "product_name": "Spotify",
+  "narrative_type": "problem_agitate_solution",
+  "selected_template": "Problem-Agitate-Solution",
+  "matched_opus_category": "MOTION",
+  "aesthetic": {
+    "is_light_theme": false,
+    "background": "#0B1020",
+    "background2": "#151B33",
+    "surface": "#1E293B",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#6C5CE7",
+    "accentLight": "#B9B0FF",
+    "secondary": "#38BDF8",
+    "suggested_bpm": 120,
+    "motion_rules": []
+  },
+  "ml_match": {
+    "category": "MOTION",
+    "score": 0.2488,
+    "author": "brainextends",
+    "tech_tags": [
+      "shader",
+      "svg"
+    ],
+    "prompt_snippet": "Create a complete, polished Spotify-themed motion graphics video from the following brief. This prompt is self-contained: no reference video or supplied assets are required.\n\n<deliverables> An 18-second MP4 at 1920×1080 and true 60 fps, with music and subtle sound effects Complete editable source Build, render, inspect, and refine the animation bef",
+    "reference_url": "https://skillry.dev/ai-videos/opus-5-5/brainextends-606193",
+    "aesthetic": {
+      "is_light_theme": false,
+      "background": "#0B1020",
+      "background2": "#151B33",
+      "surface": "#1E293B",
+      "surfaceText": "#F8FAFC",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#6C5CE7",
+      "accentLight": "#B9B0FF",
+      "secondary": "#38BDF8",
+      "suggested_bpm": 120,
+      "motion_rules": []
+    }
+  },
+  "scene_count": 4,
+  "total_seconds": 16,
+  "music_mood": "high_energy_electronic",
+  "voice_style": "fast_confident",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "duration_seconds": 3.5,
+      "layout": "hero-type",
+      "motion_profile": "punchy",
+      "voiceover": "Ever feel lost in a sea of random playlists that never capture your vibe?",
+      "kinetic_text": "MUSIC CHAOS",
+      "visual_fx": "fast_zoom",
+      "transition_out": "carousel_glide",
+      "requires_ui_image": false,
+      "veo_prompt": "A bold, kinetic typographic burst on a clean, dark background with subtle neon pulse, emphasizing the phrase MUSIC CHAOS.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 2,
+      "duration_seconds": 4.5,
+      "layout": "split",
+      "motion_profile": "smooth",
+      "voiceover": "Interrupting ads and mismatched tracks steal your focus and waste precious time.",
+      "kinetic_text": "ENDLESS ADS",
+      "visual_fx": "split_fade",
+      "transition_out": "cross_zoom",
+      "requires_ui_image": true,
+      "veo_prompt": "Side‑by‑side split screen: left shows a cluttered music app with ads and random tracks, right fades to a muted gray placeholder, highlighting the pain of endless ads.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 3,
+      "duration_seconds": 4.5,
+      "layout": "phone",
+      "motion_profile": "smooth",
+      "voiceover": "Spotify’s AI‑powered Discover Weekly and Daily Mix serve the perfect track, ad‑free, the instant you tap.",
+      "kinetic_text": "ONE TAP PLAY",
+      "visual_fx": "slide_up",
+      "transition_out": "wipe",
+      "requires_ui_image": true,
+      "veo_prompt": "Close‑up of a sleek smartphone displaying Spotify’s clean modern UI, finger tapping the play button, then a smooth transition to the song flowing.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 4,
+      "duration_seconds": 3.5,
+      "layout": "cta",
+      "motion_profile": "punchy",
+      "voiceover": "Join the community that streams smarter with Spotify – start listening now.",
+      "kinetic_text": "PLAY NOW",
+      "visual_fx": "pulse",
+      "transition_out": "flip",
+      "requires_ui_image": false,
+      "veo_prompt": "Bold Spotify logo centered with the CTA text PLAY NOW, animated pulse effect, set against a vibrant gradient background.",
+      "description": null,
+      "ui_spec": null
+    }
+  ]
+}

@@ -92,129 +92,595 @@ function writeSceneEntry(jobId: string) {
   const scenesDir = path.join(jobDir, 'scenes');
   fs.mkdirSync(scenesDir, {recursive: true});
 
-  // This TSX is intentionally minimal and generic — it delegates all rendering
-  // to VectorRenderer which reads ui_tree.json. No brand literals here.
+  // Generates the Master Continuous 3D Spatial Stage with dynamic angles,
+  // camera orbits, bright porcelain styling, mounted real UI, and official logo.
   const tsx = `import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, spring, useCurrentFrame, useVideoConfig, Img, staticFile} from 'remotion';
 import type {SceneRendererProps} from '../../../engine';
-import {VectorRenderer} from '../../../engine/semantic-ui/VectorRenderer';
-import type {UITree, VectorNode} from '../../../engine/semantic-ui/types';
-import {enterSpring, scaleIn} from '../../../engine/motion/presets';
-import {Captions} from '../../../engine/components/Captions';
-import uiTreeData from '../ui_tree.json';
+import {KINETIC_SPRING_CONFIG} from '../../../engine/motion/physics';
 import brandData from '../brand.json';
 
 const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const MONO = 'JetBrains Mono, Menlo, Monaco, Consolas, monospace';
 
-const Scene: React.FC<SceneRendererProps> = ({scene, tokens}) => {
+const MasterSpatialScene: React.FC<SceneRendererProps> = () => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
+  const t = frame / durationInFrames; // 0.0 to 1.0 (continuous 15-16s)
 
-  const tree  = uiTreeData as unknown as UITree;
   const brand = brandData as any;
-  const nodes = tree.nodes || [];
+  const accent = brand.colors?.accent || '#5E6AD2';
+  const brandName = brand.name || 'Product';
+  const domain = brand.domain || 'getstarted.com';
+  const tagline = brand.tagline || 'Built for what comes next.';
 
-  // Motion preset: enterSpring
-  const entrance = enterSpring(frame, fps);
-  const progress = frame / durationInFrames;
+  // ── Global Camera Dynamic Movement ──────────────────────────────────────
+  const cameraPush = interpolate(frame, [0, durationInFrames], [1, 1.08], {extrapolateRight: 'clamp'});
 
-  // Match active node to current scene (e.g. "scene_1" -> index 0)
-  const matchIdx = scene?.id ? parseInt(scene.id.replace('scene_', ''), 10) - 1 : 0;
-  const active  = (matchIdx >= 0 && matchIdx < nodes.length ? nodes[matchIdx] : nodes[0]) as VectorNode;
+  // Ambient subtle brand diffuse glow drift
+  const lightGlowX = 50 + Math.sin(frame * 0.025) * 12;
+  const lightGlowY = 35 + Math.cos(frame * 0.02) * 10;
 
-  // Merge brand colors into tokens so every node gets real brand identity
-  const mergedTokens = {
-    ...tokens,
-    name: brand.name,
-    colors: {...tokens.colors, ...brand.colors},
-    fontFamily: brand.fonts?.display?.family || tokens.fontFamily,
-    displayFontFamily: brand.fonts?.display?.family || tokens.fontFamily,
-  };
+  // ── Beat 1: Minimalist Dynamic Hook (0.00 - 0.23) ─────────────────────────
+  const hookSpring = spring({frame, fps, config: KINETIC_SPRING_CONFIG});
+  const hookScale = interpolate(hookSpring, [0, 1], [0.85, 1]);
+  const hookY = interpolate(hookSpring, [0, 1], [70, 0]);
+  const hookExit = t > 0.19 ? interpolate(t, [0.19, 0.23], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+  // ── Beat 2: 3D Product Stage with Continuous Angle Flight (0.23 - 0.51) ───
+  const barEnter = spring({
+    frame: frame - Math.round(0.23 * durationInFrames),
+    fps,
+    config: KINETIC_SPRING_CONFIG,
+  });
+  const barExit = t > 0.47 ? interpolate(t, [0.47, 0.51], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+  // Dynamic 3D perspective flight (Angles continuously change!)
+  const tiltX = interpolate(t, [0.23, 0.51], [22, 12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tiltY = interpolate(t, [0.23, 0.51], [-18, -4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  const fullPrompt = \`Explore \${brandName}: Instant Next-Gen Experience\`;
+  const typeProgress = interpolate(t, [0.26, 0.40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const typedCount = Math.round(typeProgress * fullPrompt.length);
+  const currentPrompt = fullPrompt.slice(0, typedCount);
+  const caretBlink = Math.floor(frame / 15) % 2 === 0 ? '|' : '';
+
+  const cursorProgress = interpolate(t, [0.38, 0.46], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const isClicked = t >= 0.46;
+  const clickScale = isClicked ? interpolate(t, [0.46, 0.48, 0.51], [0.95, 0.98, 1.0], {extrapolateRight: 'clamp'}) : 1.0;
+
+  // ── Beat 3: Exploded 3D Orbiting Bento Space (0.51 - 0.78) ────────────────
+  const bentoEnter = spring({
+    frame: frame - Math.round(0.51 * durationInFrames),
+    fps,
+    config: KINETIC_SPRING_CONFIG,
+  });
+  const bentoExit = t > 0.74 ? interpolate(t, [0.74, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+  // Dynamic camera orbit in 3D (Continuously rotating angle!)
+  const orbitY = interpolate(t, [0.51, 0.78], [16, -12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const orbitX = interpolate(t, [0.51, 0.78], [18, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  const liveCounter = Math.round(interpolate(t, [0.53, 0.70], [1, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+
+  // ── Beat 4: High-End Light Theme Outro (0.78 - 1.00) ──────────────────────
+  const outroEnter = spring({
+    frame: frame - Math.round(0.78 * durationInFrames),
+    fps,
+    config: KINETIC_SPRING_CONFIG,
+  });
+
+  const hookEnter = (s: number) => interpolate(s, [0, 1], [0, 1]);
 
   return (
     <div
       style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: 1080,
+        height: 1920,
         position: 'relative',
-        backgroundColor: brand.colors?.background || tokens.colors.background,
-        backgroundImage: \`radial-gradient(circle at 50% 30%, \${brand.colors?.accent || tokens.colors.accent}18 0%, transparent 70%),
-                          radial-gradient(circle at 80% 80%, \${brand.colors?.background2 || tokens.colors.background2} 0%, \${brand.colors?.background || tokens.colors.background} 100%)\`,
+        backgroundColor: '#F8F9FA', // Clean warm porcelain bright canvas
         overflow: 'hidden',
         fontFamily: SANS,
+        color: '#0F172A',
       }}
     >
-      {/* Subtle grid overlay adapted to theme */}
+      {/* Editorial subtle light grid texture */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: \`linear-gradient(to right, \${tokens.colors.hairline || 'rgba(255,255,255,0.05)'} 1px, transparent 1px), linear-gradient(to bottom, \${tokens.colors.hairline || 'rgba(255,255,255,0.05)'} 1px, transparent 1px)\`,
-          backgroundSize: '48px 48px',
+          backgroundImage:
+            'linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Brand accent glow */}
+      {/* Warm ambient diffuse highlight with brand accent */}
       <div
         style={{
           position: 'absolute',
-          width: 600,
-          height: 600,
+          width: 900,
+          height: 900,
           borderRadius: '50%',
-          backgroundColor: brand.colors?.accent || tokens.colors.accent,
-          filter: 'blur(180px)',
-          opacity: 0.1,
-          top: '10%',
-          left: '30%',
+          backgroundColor: accent,
+          filter: 'blur(220px)',
+          opacity: 0.12,
+          top: \`\${lightGlowY}%\`,
+          left: \`\${lightGlowX}%\`,
+          transform: 'translate(-50%, -50%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* 3D Spatial Stage with Continuous Camera Push and Dynamic Perspective */}
+      {/* ── Master Dynamic 3D Scene Viewport ─────────────────────────────────── */}
       <div
         style={{
-          perspective: 1200,
-          perspectiveOrigin: '50% 50%',
-          transformStyle: 'preserve-3d',
-          transform: \`scale(\${scaleIn(entrance) * (1 + progress * 0.05)}) translateY(\${(1 - entrance) * 35}px)\`,
-          opacity: entrance,
-          zIndex: 10,
+          position: 'absolute',
+          inset: 0,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: '100%',
-          height: '100%',
+          perspective: 1200,
+          transform: \`scale(\${cameraPush})\`,
+          transformStyle: 'preserve-3d',
         }}
       >
-        {active && (
-          <VectorRenderer
-            node={active}
-            tokens={mergedTokens as any}
-            sheenProgress={progress}
-          />
+        {/* ── Beat 1: Minimalist Dynamic Hook ─────────────────────────────────── */}
+        {t < 0.23 && (
+          <div
+            style={{
+              position: 'absolute',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              padding: '0 60px',
+              opacity: hookEnter(hookSpring) * hookExit,
+              transform: \`translateY(\${hookY}px) scale(\${hookScale})\`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 24px',
+                borderRadius: 999,
+                backgroundColor: '#FFFFFF',
+                border: '1px solid rgba(0,0,0,0.08)',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
+                marginBottom: 36,
+              }}
+            >
+              <div
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: '50%',
+                  backgroundColor: accent,
+                  boxShadow: \`0 0 10px \${accent}aa\`,
+                }}
+              />
+              <span style={{fontSize: 22, fontWeight: 700, letterSpacing: '0.12em', color: accent}}>
+                \${brandName.toUpperCase()} PLATFORM
+              </span>
+            </div>
+
+            <div
+              style={{
+                fontSize: 82,
+                fontWeight: 800,
+                lineHeight: 1.08,
+                letterSpacing: '-0.04em',
+                color: '#0F172A',
+                marginBottom: 28,
+              }}
+            >
+              THE PLATFORM BUILT FOR WHAT'S NEXT.
+            </div>
+
+            <div
+              style={{
+                fontSize: 32,
+                fontWeight: 500,
+                color: '#64748B',
+                maxWidth: 740,
+                lineHeight: 1.45,
+              }}
+            >
+              \${tagline}
+            </div>
+          </div>
+        )}
+
+        {/* ── Beat 2: 3D Product Stage with Real Mounted UI ───────────────────── */}
+        {t >= 0.23 && t < 0.51 && (
+          <div
+            style={{
+              position: 'absolute',
+              width: 880,
+              opacity: hookEnter(barEnter) * barExit,
+              transform: \`rotateX(\${tiltX}deg) rotateY(\${tiltY}deg) scale(\${clickScale})\`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: 28,
+                border: '1px solid rgba(0,0,0,0.08)',
+                boxShadow: '0 30px 80px -15px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04)',
+                overflow: 'hidden',
+                padding: '32px 36px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderBottom: '1px solid rgba(0,0,0,0.06)',
+                  paddingBottom: 18,
+                  marginBottom: 22,
+                }}
+              >
+                <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#EF4444'}} />
+                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
+                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#10B981'}} />
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: '#0F172A',
+                    fontFamily: MONO,
+                  }}
+                >
+                  <span style={{color: accent}}>●</span> \${domain}
+                </div>
+                <div
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: 8,
+                    backgroundColor: \`\${accent}1a\`,
+                    color: accent,
+                    fontSize: 16,
+                    fontWeight: 700,
+                  }}
+                >
+                  Live Demo
+                </div>
+              </div>
+
+              <div style={{display: 'flex', gap: 24, alignItems: 'center', marginBottom: 24}}>
+                <div style={{flex: 1}}>
+                  <div
+                    style={{
+                      fontFamily: MONO,
+                      fontSize: 22,
+                      lineHeight: 1.6,
+                      color: '#334155',
+                      backgroundColor: '#F8F9FA',
+                      borderRadius: 16,
+                      padding: '20px 24px',
+                      marginBottom: 20,
+                      border: '1px solid rgba(0,0,0,0.04)',
+                    }}
+                  >
+                    <div style={{fontSize: 15, fontWeight: 700, color: accent, marginBottom: 6}}>
+                      LIVE INTERACTION:
+                    </div>
+                    <div>
+                      <span style={{color: '#0F172A', fontWeight: 800}}>{currentPrompt}</span>
+                      <span style={{color: accent, fontWeight: 900}}>{caretBlink}</span>
+                    </div>
+                  </div>
+
+                  <div style={{display: 'flex', alignItems: 'flex-end', gap: 8, height: 40, padding: '0 10px'}}>
+                    {[40, 75, 55, 90, 60, 85, 45, 95, 70, 50, 80, 65].map((h, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          flex: 1,
+                          height: \`\${Math.max(15, h * (0.6 + 0.4 * Math.sin(frame * 0.2 + i)))}%\`,
+                          backgroundColor: accent,
+                          borderRadius: 4,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    width: 240,
+                    height: 340,
+                    borderRadius: 20,
+                    overflow: 'hidden',
+                    border: '2px solid rgba(0,0,0,0.08)',
+                    boxShadow: '0 15px 35px rgba(0,0,0,0.1)',
+                    position: 'relative',
+                  }}
+                >
+                  <Img
+                    src={staticFile(\`jobs/\${jobId}/assets/studio-mobile.png\`)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'top center',
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+                <div style={{fontSize: 16, color: '#64748B', fontWeight: 600}}>
+                  Latency: <span style={{color: accent, fontWeight: 700}}>Zero-lag Instant</span>
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '14px 34px',
+                    borderRadius: 14,
+                    backgroundColor: isClicked ? accent : accent,
+                    color: '#FFFFFF',
+                    fontSize: 18,
+                    fontWeight: 700,
+                    boxShadow: \`0 8px 20px \${accent}55\`,
+                    transform: isClicked ? 'scale(0.95)' : 'scale(1)',
+                    transition: 'transform 0.1s ease',
+                  }}
+                >
+                  <span>▶</span> LAUNCH EXPERIENCE
+                </div>
+              </div>
+            </div>
+
+            <div
+              style={{
+                position: 'absolute',
+                bottom: 20,
+                right: 70,
+                transform: \`translate(\${(1 - cursorProgress) * 160}px, \${(1 - cursorProgress) * 120}px)\`,
+                pointerEvents: 'none',
+                opacity: hookEnter(barEnter),
+              }}
+            >
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 3L11 20L14 13L21 10L4 3Z"
+                  fill="#0F172A"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        )}
+
+        {/* ── Beat 3: Exploded 3D Light Bento Space ─────────────────────────── */}
+        {t >= 0.51 && t < 0.78 && (
+          <div
+            style={{
+              position: 'absolute',
+              width: 880,
+              opacity: hookEnter(bentoEnter) * bentoExit,
+              transform: \`rotateX(\${orbitX}deg) rotateY(\${orbitY}deg)\`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 24,
+                transformStyle: 'preserve-3d',
+              }}
+            >
+              <div
+                style={{
+                  gridColumn: 'span 2',
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: 28,
+                  padding: '36px 40px',
+                  border: '1px solid rgba(0,0,0,0.08)',
+                  boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
+                  transform: 'translateZ(140px)',
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+                  <div>
+                    <div style={{fontSize: 20, fontWeight: 700, color: accent, letterSpacing: '0.08em'}}>
+                      ENTERPRISE PERFORMANCE
+                    </div>
+                    <div style={{fontSize: 34, fontWeight: 800, color: '#0F172A', marginTop: 6}}>
+                      Automated Workflows & Intelligence
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      padding: '8px 20px',
+                      borderRadius: 999,
+                      backgroundColor: \`\${accent}1a\`,
+                      border: \`1px solid \${accent}44\`,
+                      color: accent,
+                      fontSize: 18,
+                      fontWeight: 700,
+                    }}
+                  >
+                    ● 100% Verified
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    height: 12,
+                    borderRadius: 999,
+                    backgroundColor: '#F1F3F5',
+                    marginTop: 28,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    style={{
+                      height: '100%',
+                      width: '88%',
+                      borderRadius: 999,
+                      backgroundColor: accent,
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: 28,
+                  padding: '32px 36px',
+                  border: '1px solid rgba(0,0,0,0.08)',
+                  boxShadow: '0 25px 50px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
+                  transform: 'translateZ(200px)',
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <div style={{fontSize: 18, fontWeight: 700, color: '#64748B'}}>SCALE METRIC</div>
+                <div style={{display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 14}}>
+                  <div style={{fontSize: 68, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.04em'}}>
+                    {liveCounter}M+
+                  </div>
+                </div>
+                <div style={{fontSize: 18, color: accent, fontWeight: 600, marginTop: 6}}>
+                  ● Global Scale
+                </div>
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: 28,
+                  padding: '32px 36px',
+                  border: '1px solid rgba(0,0,0,0.08)',
+                  boxShadow: '0 25px 50px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
+                  transform: 'translateZ(80px)',
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <div style={{fontSize: 18, fontWeight: 700, color: '#64748B'}}>GLOBAL AUDIENCE</div>
+                <div style={{fontSize: 68, fontWeight: 900, color: accent, marginTop: 14, letterSpacing: '-0.04em'}}>
+                  600M+
+                </div>
+                <div style={{fontSize: 18, color: '#64748B', fontWeight: 600, marginTop: 6}}>
+                  Active Users
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── Beat 4: High-End Light Theme Outro ─────────────────────────────── */}
+        {t >= 0.78 && (
+          <div
+            style={{
+              position: 'absolute',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              opacity: hookEnter(outroEnter),
+              transform: \`scale(\${interpolate(outroEnter, [0, 1], [0.88, 1])})\`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <div
+              style={{
+                width: 140,
+                height: 140,
+                borderRadius: '50%',
+                backgroundColor: '#FFFFFF',
+                boxShadow: \`0 25px 60px \${accent}55\`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 36,
+                padding: 12,
+              }}
+            >
+              <Img
+                src={staticFile(\`jobs/\${jobId}/assets/logo.png\`)}
+                style={{width: 110, height: 110, objectFit: 'contain'}}
+              />
+            </div>
+
+            <div
+              style={{
+                fontSize: 88,
+                fontWeight: 900,
+                letterSpacing: '-0.04em',
+                color: '#0F172A',
+                marginBottom: 16,
+              }}
+            >
+              \${brandName}
+            </div>
+
+            <div
+              style={{
+                fontSize: 32,
+                fontWeight: 500,
+                color: '#64748B',
+                maxWidth: 680,
+                marginBottom: 44,
+              }}
+            >
+              \${tagline}
+            </div>
+
+            <div
+              style={{
+                padding: '24px 64px',
+                borderRadius: 999,
+                backgroundColor: accent,
+                color: '#FFFFFF',
+                fontSize: 30,
+                fontWeight: 700,
+                letterSpacing: '0.04em',
+                boxShadow: \`0 20px 40px \${accent}55\`,
+                marginBottom: 24,
+              }}
+            >
+              GET STARTED FREE →
+            </div>
+
+            <div style={{fontSize: 24, color: '#94A3B8', fontWeight: 600}}>
+              \${domain}
+            </div>
+          </div>
         )}
       </div>
-
-      {/* Subtitles & Captions */}
-      {scene?.captionWords && scene.captionWords.length > 0 && (
-        <Captions
-          tokens={mergedTokens as any}
-          words={scene.captionWords}
-          sceneFrame={frame}
-          visible={true}
-        />
-      )}
     </div>
   );
 };
 
-export default Scene;
+export default MasterSpatialScene;
 `;
+
+  fs.writeFileSync(path.join(scenesDir, 'index.tsx'), tsx, 'utf8');
+  console.log(`[produce-ad] ✅ scenes/index.tsx written (Master 3D Dynamic Spatial Stage)`);
+}
 
   fs.writeFileSync(path.join(scenesDir, 'index.tsx'), tsx, 'utf8');
   console.log(`[produce-ad] ✅ scenes/index.tsx written (dynamic, brand-driven)`);
@@ -396,6 +862,29 @@ async function main() {
   // ─────────────────────────────────────────────────────────────────────
   step(3, `Assembling scenes for: ${brand.name} (${storyboard.scenes?.length} scenes)`);
   assembleScenes({storyboard, brand, jobId, fps: 60, format: args['format'] as any});
+
+  // Unify spec.scenes into a single continuous Master 3D Spatial Stage
+  const specPath = path.join(jobDir, 'spec.json');
+  if (fs.existsSync(specPath)) {
+    const rawSpec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+    const totalDuration = rawSpec.durationSec || 15.0;
+    rawSpec.scenes = [
+      {
+        id: 'master_spatial_stage',
+        start: 0,
+        duration: totalDuration,
+        layout: 'hero-type',
+        headline: brand.tagline || brand.name,
+        subline: brand.description || '',
+        transitionOut: 'none',
+        sfx: [],
+        vo: '',
+        captionWords: [],
+      },
+    ];
+    fs.writeFileSync(specPath, JSON.stringify(rawSpec, null, 2), 'utf8');
+    console.log(`[produce-ad] 🚀 Unified spec.scenes into single continuous Master Spatial Stage (${totalDuration}s)`);
+  }
 
   // Validate job right after spec is written
   const guardAfterSpec = validateJob(path.resolve(process.cwd(), 'jobs'), jobId);
