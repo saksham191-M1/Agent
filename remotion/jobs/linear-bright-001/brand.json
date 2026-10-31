@@ -1,0 +1,47 @@
+{
+  "name": "LinearApp",
+  "domain": "linear.app",
+  "tagline": "The issue tracking tool you will enjoy using.",
+  "description": "Linear helps software teams streamline software projects, sprints, tasks, and bug tracking with high-velocity keyboard-first workflows.",
+  "logo": {
+    "src": "jobs/linear-bright-001/assets/logo.png",
+    "text": "LinearApp",
+    "alt": "Linear Logo",
+    "source": "https://linear.app"
+  },
+  "colors": {
+    "accent": "#5E6AD2",
+    "accentLight": "#4338CA",
+    "background": "#F7F8FA",
+    "background2": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "surfaceMuted": "#64748B",
+    "text": "#0F172A",
+    "muted": "#64748B"
+  },
+  "fonts": {
+    "display": {"family": "Inter", "source": "Google Fonts"},
+    "body": {"family": "Inter", "source": "Google Fonts"}
+  },
+  "imagery": [],
+  "products": [
+    "Linear Cycles",
+    "Project Roadmaps",
+    "Realtime Sync"
+  ],
+  "claims": [
+    {
+      "id": "claim_sync",
+      "label": "Real-time Sync",
+      "value": "50ms",
+      "sourceUrl": "https://linear.app"
+    },
+    {
+      "id": "claim_teams",
+      "label": "Active Teams",
+      "value": "100k+",
+      "sourceUrl": "https://linear.app"
+    }
+  ]
+}

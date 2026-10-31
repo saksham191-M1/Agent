@@ -31,235 +31,25 @@
   },
   "scenes": [
     {
-      "id": "scene_1",
+      "id": "master_spatial_stage",
       "start": 0,
-      "duration": 2.8,
+      "duration": 12.0,
       "layout": "hero-type",
       "headline": "THE ISSUE TRACKER YOU ENJOY",
-      "subline": "Built for high-velocity software engineering teams",
-      "caption": "Linear product introduction",
-      "captionWords": [
-        {
-          "word": "The",
-          "start": 6,
-          "end": 20
-        },
-        {
-          "word": "issue",
-          "start": 20,
-          "end": 40
-        },
-        {
-          "word": "tracker",
-          "start": 40,
-          "end": 60
-        },
-        {
-          "word": "you",
-          "start": 60,
-          "end": 80
-        },
-        {
-          "word": "enjoy",
-          "start": 80,
-          "end": 105
-        }
-      ],
+      "subline": "Built for high-velocity software engineering teams with instant keyboard-first workflows.",
       "visual": {
-        "kicker": "LinearApp",
-        "pulseText": "clean_editorial"
-      },
-      "motion": {
-        "enter": "mask_line_rise",
-        "idle": "slow_sway",
-        "exit": "carousel_glide"
-      },
-      "vo": "",
-      "sfx": [
-        {
-          "t": 0.05,
-          "type": "whoosh",
-          "gain": 0.45
-        },
-        {
-          "t": 0.8,
-          "type": "click",
-          "gain": 0.5
-        }
-      ],
-      "transitionOut": "carousel_glide"
-    },
-    {
-      "id": "scene_2",
-      "start": 2.8,
-      "duration": 3.4,
-      "layout": "browser",
-      "headline": "KEYBOARD FIRST COMMAND PALETTE",
-      "subline": "Open with Command K and navigate without touching your mouse",
-      "caption": "Command palette execution",
-      "captionWords": [
-        {
-          "word": "Open",
-          "start": 6,
-          "end": 25
-        },
-        {
-          "word": "with",
-          "start": 25,
-          "end": 45
-        },
-        {
-          "word": "Command",
-          "start": 45,
-          "end": 70
-        },
-        {
-          "word": "K",
-          "start": 70,
-          "end": 100
-        }
-      ],
-      "visual": {
-        "kicker": "LinearApp",
-        "pulseText": "typewriter_action"
-      },
-      "motion": {
-        "enter": "scale_in",
-        "idle": "slow_sway",
-        "exit": "carousel_glide"
-      },
-      "vo": "",
-      "sfx": [
-        {
-          "t": 0.08,
-          "type": "whoosh",
-          "gain": 0.4
-        },
-        {
-          "t": 0.6,
-          "type": "click",
-          "gain": 0.7
-        },
-        {
-          "t": 1.2,
-          "type": "click",
-          "gain": 0.7
-        },
-        {
-          "t": 1.8,
-          "type": "pop",
-          "gain": 0.6
-        }
-      ],
-      "transitionOut": "carousel_glide"
-    },
-    {
-      "id": "scene_3",
-      "start": 6.2,
-      "duration": 3.2,
-      "layout": "split",
-      "headline": "EXPLODED BENTO ARCHITECTURE",
-      "subline": "Cycles and real-time sync with 50ms engine speed",
-      "caption": "Bento capability grid",
-      "captionWords": [
-        {
-          "word": "Streamline",
-          "start": 6,
-          "end": 35
-        },
-        {
-          "word": "cycles",
-          "start": 35,
-          "end": 65
-        },
-        {
-          "word": "and",
-          "start": 65,
-          "end": 85
-        },
-        {
-          "word": "sync",
-          "start": 85,
-          "end": 110
-        }
-      ],
-      "visual": {
-        "kicker": "LinearApp",
-        "pulseText": "bento_layers"
-      },
-      "motion": {
-        "enter": "scale_in",
-        "idle": "slow_sway",
-        "exit": "carousel_glide"
-      },
-      "vo": "",
-      "sfx": [
-        {
-          "t": 0.05,
-          "type": "whoosh",
-          "gain": 0.45
-        },
-        {
-          "t": 0.8,
-          "type": "pop2",
-          "gain": 0.65
-        },
-        {
-          "t": 1.6,
-          "type": "success",
-          "gain": 0.55
-        }
-      ],
-      "transitionOut": "carousel_glide"
-    },
-    {
-      "id": "scene_4",
-      "start": 9.4,
-      "duration": 2.6,
-      "layout": "cta",
-      "headline": "BUILD AT HIGH VELOCITY",
-      "subline": "Visit linear.app to get started free",
-      "caption": "Final call to action",
-      "captionWords": [
-        {
-          "word": "Build",
-          "start": 6,
-          "end": 25
-        },
-        {
-          "word": "with",
-          "start": 25,
-          "end": 45
-        },
-        {
-          "word": "Linear",
-          "start": 45,
-          "end": 75
-        }
-      ],
-      "visual": {
-        "kicker": "LinearApp",
-        "pulseText": "brand_climax"
+        "kicker": "Linear",
+        "pulseText": "continuous_3d_stage"
       },
       "motion": {
         "enter": "mask_line_rise",
         "idle": "slow_sway",
         "exit": "none"
       },
+      "transitionOut": "none",
+      "sfx": [],
       "vo": "",
-      "sfx": [
-        {
-          "t": 0.1,
-          "type": "riser",
-          "gain": 0.55
-        },
-        {
-          "t": 1.6,
-          "type": "logo-sting",
-          "gain": 0.8
-        }
-      ],
-      "transitionOut": "none"
+      "captionWords": []
     }
   ],
   "audio": {
