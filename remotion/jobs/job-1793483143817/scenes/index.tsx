@@ -2,67 +2,48 @@ import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig, Img, staticFile} from 'remotion';
 import type {SceneRendererProps} from '../../../engine';
 import {KINETIC_SPRING_CONFIG} from '../../../engine/motion/physics';
-import brandData from '../brand.json';
 
 const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const MONO = 'JetBrains Mono, Menlo, Monaco, Consolas, monospace';
 
-const SpotifyCarouselStage: React.FC<SceneRendererProps> = () => {
+const SpotifyWrappedKineticStage: React.FC<SceneRendererProps> = () => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
-  const t = frame / durationInFrames; // 0.0 to 1.0 (16.0s total)
+  const t = frame / durationInFrames; // 0.0 to 1.0 (16.0 seconds)
 
-  // ── Global Camera Dynamic Movement ──────────────────────────────────────
-  const cameraZoom = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
+  // ── Bass Shake on Key Beats ──────────────────────────────────────────────
+  const bassHit = (t > 0.04 && t < 0.08) || (t > 0.24 && t < 0.28) || (t > 0.50 && t < 0.54) || (t > 0.76 && t < 0.80);
+  const shakeX = bassHit ? (Math.sin(frame * 1.5) * 8) : 0;
+  const shakeY = bassHit ? (Math.cos(frame * 1.5) * 6) : 0;
 
-  // Ambient emerald and indigo audio glow pulsation
-  const glowPulse = 0.8 + 0.2 * Math.sin(frame * 0.1);
-  const glowX = 50 + Math.sin(frame * 0.03) * 15;
-  const glowY = 40 + Math.cos(frame * 0.02) * 10;
+  // ── Beat 1: Brutalist Kinetic Word Slam (0.00 - 0.25, 0s - 4.0s) ─────────
+  // Words slam in on exact 120bpm beats
+  const word1 = spring({frame: frame - 0, fps, config: {damping: 12, stiffness: 220}});
+  const word2 = spring({frame: frame - 28, fps, config: {damping: 12, stiffness: 220}});
+  const word3 = spring({frame: frame - 56, fps, config: {damping: 12, stiffness: 220}});
+  const word4 = spring({frame: frame - 84, fps, config: {damping: 12, stiffness: 220}});
 
-  // ── Beat 1: Dynamic Soundwave Spectrum Hook (0.00 - 0.22, 0s - 3.5s) ────
-  const hookSpring = spring({frame, fps, config: KINETIC_SPRING_CONFIG});
-  const hookScale = interpolate(hookSpring, [0, 1], [0.82, 1]);
-  const hookExit = t > 0.18 ? interpolate(t, [0.18, 0.22], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+  const beat1Exit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
-  // ── Beat 2: 3D Horizontal Curved Album Carousel Rail (0.22 - 0.52, 3.5s - 8.3s)
-  const carouselEnter = spring({
-    frame: frame - Math.round(0.22 * durationInFrames),
-    fps,
-    config: KINETIC_SPRING_CONFIG,
-  });
-  const carouselExit = t > 0.48 ? interpolate(t, [0.48, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+  // ── Beat 2: Spotify Wrapped Marquee Ticker & Massive Stat (0.25 - 0.50, 4.0s - 8.0s)
+  const beat2Enter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+  const beat2Exit = t > 0.47 ? interpolate(t, [0.47, 0.50], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
-  // Camera tracking glide along 3D horizontal rail
-  const railPanX = interpolate(t, [0.22, 0.52], [140, -140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const railRotateY = interpolate(t, [0.22, 0.52], [-14, 12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const marqueeLeft = (frame * 6) % 1080;
+  const marqueeRight = (frame * 5) % 1080;
+  const statCounter = Math.round(interpolate(t, [0.26, 0.44], [0, 84200], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
-  // ── Beat 3: Glass Media Scrubber & Audio Waveform (0.52 - 0.78, 8.3s - 12.5s)
-  const playerEnter = spring({
-    frame: frame - Math.round(0.52 * durationInFrames),
-    fps,
-    config: KINETIC_SPRING_CONFIG,
-  });
-  const playerExit = t > 0.74 ? interpolate(t, [0.74, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+  // ── Beat 3: Live Karaoke Lyrics Flow (0.50 - 0.76, 8.0s - 12.2s) ──────────
+  const beat3Enter = spring({frame: frame - Math.round(0.50 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+  const beat3Exit = t > 0.73 ? interpolate(t, [0.73, 0.76], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
-  // Camera subtle tilt for player
-  const playerTiltX = interpolate(t, [0.52, 0.78], [14, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const playerTiltY = interpolate(t, [0.52, 0.78], [-10, 4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // Active lyric line illumination
+  const lyric1Active = t >= 0.51 && t < 0.59;
+  const lyric2Active = t >= 0.59 && t < 0.67;
+  const lyric3Active = t >= 0.67 && t < 0.76;
 
-  // Live Scrubber Progress
-  const scrubProgress = interpolate(t, [0.54, 0.74], [0.15, 0.65], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-
-  // ── Beat 4: High-End Neon Brand Outro (0.78 - 1.00, 12.5s - 16.0s) ──────
-  const outroEnter = spring({
-    frame: frame - Math.round(0.78 * durationInFrames),
-    fps,
-    config: KINETIC_SPRING_CONFIG,
-  });
-
-  const hookEnter = (s: number) => interpolate(s, [0, 1], [0, 1]);
-
-  // Audio spectrum frequencies
-  const spectrumHeights = [30, 65, 95, 45, 80, 100, 70, 85, 40, 90, 60, 75, 50, 95, 85, 60, 40, 70];
+  // ── Beat 4: Solid Neon Green Poster Outro (0.76 - 1.00, 12.2s - 16.0s) ───
+  const beat4Enter = spring({frame: frame - Math.round(0.76 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
 
   return (
     <div
@@ -70,507 +51,318 @@ const SpotifyCarouselStage: React.FC<SceneRendererProps> = () => {
         width: 1080,
         height: 1920,
         position: 'relative',
-        backgroundColor: '#090D14', // Sleek Obsidian Studio Dark
+        backgroundColor: t >= 0.76 ? '#00FF7F' : '#000000', // Brutalist Strobe Switch to Neon Green!
         overflow: 'hidden',
         fontFamily: SANS,
-        color: '#FFFFFF',
+        transform: `translate(${shakeX}px, ${shakeY}px)`,
       }}
     >
-      {/* Background Depth Grid */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Vibrant Pulsing Emerald Aurora Ambient */}
-      <div
-        style={{
-          position: 'absolute',
-          width: 950,
-          height: 950,
-          borderRadius: '50%',
-          backgroundColor: '#1DB954',
-          filter: 'blur(260px)',
-          opacity: 0.18 * glowPulse,
-          top: `${glowY}%`,
-          left: `${glowX}%`,
-          transform: 'translate(-50%, -50%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Deep Violet Backlight */}
-      <div
-        style={{
-          position: 'absolute',
-          width: 800,
-          height: 800,
-          borderRadius: '50%',
-          backgroundColor: '#6366F1',
-          filter: 'blur(280px)',
-          opacity: 0.14,
-          bottom: '10%',
-          right: '5%',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* ── Continuous 3D Spatial Canvas ────────────────────────────────────── */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          perspective: 1400,
-          transform: `scale(${cameraZoom})`,
-          transformStyle: 'preserve-3d',
-        }}
-      >
-        {/* ── Beat 1: Dynamic Soundwave Spectrum Hook (0.00 - 0.22) ───────────── */}
-        {t < 0.22 && (
+      {/* ── Beat 1: Brutalist Kinetic Word Slam ────────────────────────────── */}
+      {t < 0.25 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            padding: '0 48px',
+            opacity: beat1Exit,
+            backgroundColor: '#000000',
+          }}
+        >
+          {/* Tagline pill */}
           <div
             style={{
-              position: 'absolute',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              padding: '0 60px',
-              opacity: hookEnter(hookSpring) * hookExit,
-              transform: `scale(${hookScale})`,
-              transformStyle: 'preserve-3d',
+              fontSize: 26,
+              fontWeight: 800,
+              letterSpacing: '0.2em',
+              color: '#00FF7F',
+              marginBottom: 40,
+              textTransform: 'uppercase',
             }}
           >
-            {/* Live Audio Equalizer Spectrum */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                height: 120,
-                marginBottom: 44,
-              }}
-            >
-              {spectrumHeights.map((h, i) => {
-                const dynamicH = Math.max(18, h * (0.4 + 0.6 * Math.sin(frame * 0.22 + i * 0.4)));
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      width: 12,
-                      height: `${dynamicH}%`,
-                      backgroundColor: i % 2 === 0 ? '#1DB954' : '#1ED760',
-                      borderRadius: 999,
-                      boxShadow: '0 0 16px rgba(29, 185, 84, 0.6)',
-                      transition: 'height 0.05s ease',
-                    }}
-                  />
-                );
-              })}
-            </div>
+            ● SPOTIFY WRAPPED MOTION
+          </div>
 
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 700,
-                letterSpacing: '0.24em',
-                color: '#1DB954',
-                marginBottom: 20,
-                textTransform: 'uppercase',
-              }}
-            >
-              Soundtrack Your Life
-            </div>
+          <div
+            style={{
+              fontSize: 120,
+              fontWeight: 900,
+              lineHeight: 0.95,
+              letterSpacing: '-0.05em',
+              color: '#FFFFFF',
+              transform: `translateX(${(1 - word1) * -80}px)`,
+              opacity: word1,
+            }}
+          >
+            NO LIMITS.
+          </div>
 
-            <div
-              style={{
-                fontSize: 88,
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: '-0.04em',
-                color: '#FFFFFF',
-                marginBottom: 24,
-                textShadow: '0 10px 40px rgba(0,0,0,0.5)',
-              }}
-            >
-              ALL YOUR MUSIC. UNLEASHED.
-            </div>
+          <div
+            style={{
+              fontSize: 120,
+              fontWeight: 900,
+              lineHeight: 0.95,
+              letterSpacing: '-0.05em',
+              color: '#00FF7F',
+              marginTop: 16,
+              transform: `translateX(${(1 - word2) * 80}px)`,
+              opacity: word2,
+            }}
+          >
+            ZERO ADS.
+          </div>
 
+          <div
+            style={{
+              fontSize: 120,
+              fontWeight: 900,
+              lineHeight: 0.95,
+              letterSpacing: '-0.05em',
+              color: '#FFFFFF',
+              marginTop: 16,
+              transform: `translateX(${(1 - word3) * -80}px)`,
+              opacity: word3,
+            }}
+          >
+            YOUR TRACKS.
+          </div>
+
+          <div
+            style={{
+              fontSize: 120,
+              fontWeight: 900,
+              lineHeight: 0.95,
+              letterSpacing: '-0.05em',
+              color: '#10B981',
+              marginTop: 16,
+              backgroundColor: '#00FF7F',
+              color: '#000000',
+              display: 'inline-block',
+              padding: '0 16px',
+              transform: `scale(${word4})`,
+              opacity: word4,
+            }}
+          >
+            RIGHT NOW.
+          </div>
+        </div>
+      )}
+
+      {/* ── Beat 2: Spotify Wrapped Marquee & Massive Stat Counter ─────────── */}
+      {t >= 0.25 && t < 0.50 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '80px 0',
+            opacity: interpolate(beat2Enter, [0, 1], [0, 1]) * beat2Exit,
+            backgroundColor: '#0B0F19',
+          }}
+        >
+          {/* Top Scrolling Marquee Ticker */}
+          <div
+            style={{
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              backgroundColor: '#00FF7F',
+              padding: '16px 0',
+              transform: 'rotate(-2deg) scale(1.04)',
+            }}
+          >
             <div
               style={{
                 fontSize: 32,
-                fontWeight: 500,
-                color: '#94A3B8',
-                maxWidth: 720,
-                lineHeight: 1.4,
+                fontWeight: 900,
+                color: '#000000',
+                letterSpacing: '0.08em',
+                transform: `translateX(-${marqueeLeft}px)`,
               }}
             >
-              Over 100M songs, personalized AI mixes, and lossless audio.
+              DISCOVER WEEKLY • DAILY MIX 1 • DAILY MIX 2 • RELEASE RADAR • TOP 50 GLOBAL • TODAY'S TOP HITS • DISCOVER WEEKLY • DAILY MIX 1 •
             </div>
           </div>
-        )}
 
-        {/* ── Beat 2: 3D Horizontal Curved Album Art Carousel (0.22 - 0.52) ───── */}
-        {t >= 0.22 && t < 0.52 && (
-          <div
-            style={{
-              position: 'absolute',
-              width: 1080,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              opacity: hookEnter(carouselEnter) * carouselExit,
-              transform: `translateX(${railPanX}px) rotateY(${railRotateY}deg)`,
-              transformStyle: 'preserve-3d',
-            }}
-          >
-            {/* Carousel Rail Cards */}
+          {/* Central Massive Wrapped Card (Full width bleed) */}
+          <div style={{padding: '0 56px'}}>
+            <div style={{fontSize: 22, fontWeight: 800, color: '#00FF7F', letterSpacing: '0.15em', marginBottom: 12}}>
+              YOUR AUDIO JOURNEY
+            </div>
             <div
               style={{
-                display: 'flex',
-                gap: 40,
-                alignItems: 'center',
-                transformStyle: 'preserve-3d',
+                fontSize: 140,
+                fontWeight: 900,
+                lineHeight: 0.88,
+                letterSpacing: '-0.06em',
+                color: '#FFFFFF',
               }}
             >
-              {/* Card 1: Left Rotated Card */}
-              <div
-                style={{
-                  width: 320,
-                  height: 480,
-                  borderRadius: 24,
-                  backgroundColor: '#1E293B',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
-                  transform: 'rotateY(22deg) translateZ(-60px)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  padding: 24,
-                  opacity: 0.7,
-                }}
-              >
-                <div
-                  style={{
-                    flex: 1,
-                    borderRadius: 16,
-                    backgroundColor: '#0F172A',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: 16,
-                    border: '1px solid rgba(255,255,255,0.06)',
-                  }}
-                >
-                  <span style={{fontSize: 64}}>🔥</span>
-                </div>
-                <div style={{fontSize: 22, fontWeight: 800, color: '#FFFFFF'}}>Today's Top Hits</div>
-                <div style={{fontSize: 16, color: '#94A3B8', marginTop: 4}}>32M Followers</div>
-              </div>
-
-              {/* Card 2: Center Primary Hero Card (Mounted Real Spotify App UI) */}
-              <div
-                style={{
-                  width: 380,
-                  height: 600,
-                  borderRadius: 32,
-                  backgroundColor: '#121824',
-                  border: '2px solid rgba(29, 185, 84, 0.4)',
-                  boxShadow: '0 35px 90px rgba(0,0,0,0.6), 0 0 40px rgba(29, 185, 84, 0.25)',
-                  transform: 'translateZ(120px)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  padding: 20,
-                  position: 'relative',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 16,
-                    right: 16,
-                    zIndex: 10,
-                    padding: '6px 14px',
-                    borderRadius: 999,
-                    backgroundColor: '#1DB954',
-                    color: '#000000',
-                    fontSize: 14,
-                    fontWeight: 800,
-                  }}
-                >
-                  ● NOW PLAYING
-                </div>
-
-                <div
-                  style={{
-                    flex: 1,
-                    borderRadius: 22,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    marginBottom: 16,
-                    position: 'relative',
-                  }}
-                >
-                  <Img
-                    src={staticFile('jobs/job-1793483143817/assets/studio-mobile.png')}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'top center',
-                    }}
-                  />
-                </div>
-
-                <div style={{fontSize: 26, fontWeight: 900, color: '#FFFFFF'}}>Discover Weekly</div>
-                <div style={{fontSize: 18, color: '#1DB954', fontWeight: 700, marginTop: 4}}>
-                  Updated Every Monday
-                </div>
-              </div>
-
-              {/* Card 3: Right Rotated Card */}
-              <div
-                style={{
-                  width: 320,
-                  height: 480,
-                  borderRadius: 24,
-                  backgroundColor: '#1E293B',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
-                  transform: 'rotateY(-22deg) translateZ(-60px)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  padding: 24,
-                  opacity: 0.7,
-                }}
-              >
-                <div
-                  style={{
-                    flex: 1,
-                    borderRadius: 16,
-                    backgroundColor: '#0F172A',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: 16,
-                    border: '1px solid rgba(255,255,255,0.06)',
-                  }}
-                >
-                  <span style={{fontSize: 64}}>🎧</span>
-                </div>
-                <div style={{fontSize: 22, fontWeight: 800, color: '#FFFFFF'}}>Chill Tracks & Lo-Fi</div>
-                <div style={{fontSize: 16, color: '#94A3B8', marginTop: 4}}>Personalized Vibe</div>
-              </div>
+              {statCounter.toLocaleString()}
             </div>
-          </div>
-        )}
+            <div style={{fontSize: 36, fontWeight: 800, color: '#94A3B8', marginTop: 16}}>
+              MINUTES STREAMED THIS YEAR
+            </div>
 
-        {/* ── Beat 3: Glass Media Scrubber & Audio Waveform (0.52 - 0.78) ──────── */}
-        {t >= 0.52 && t < 0.78 && (
-          <div
-            style={{
-              position: 'absolute',
-              width: 860,
-              opacity: hookEnter(playerEnter) * playerExit,
-              transform: `rotateX(${playerTiltX}deg) rotateY(${playerTiltY}deg)`,
-              transformStyle: 'preserve-3d',
-            }}
-          >
-            {/* Floating Glassmorphic Player Card */}
             <div
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                backdropFilter: 'blur(30px)',
-                borderRadius: 36,
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                boxShadow: '0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2)',
-                padding: '44px 48px',
-                transformStyle: 'preserve-3d',
+                display: 'inline-block',
+                marginTop: 28,
+                padding: '12px 28px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(0, 255, 127, 0.15)',
+                border: '1.5px solid #00FF7F',
+                color: '#00FF7F',
+                fontSize: 22,
+                fontWeight: 800,
               }}
             >
-              {/* Header Badges */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 36,
-                }}
-              >
-                <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-                  <div
-                    style={{
-                      width: 14,
-                      height: 14,
-                      borderRadius: '50%',
-                      backgroundColor: '#1DB954',
-                      boxShadow: '0 0 12px #1DB954',
-                    }}
-                  />
-                  <span style={{fontSize: 20, fontWeight: 700, color: '#1DB954', letterSpacing: '0.1em'}}>
-                    HIGH-FIDELITY STREAMING
-                  </span>
-                </div>
-                <div
-                  style={{
-                    padding: '8px 18px',
-                    borderRadius: 999,
-                    backgroundColor: 'rgba(255,255,255,0.08)',
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: '#FFFFFF',
-                  }}
-                >
-                  Dolby Atmos • 320 kbps
-                </div>
-              </div>
-
-              {/* Track Metadata */}
-              <div style={{display: 'flex', alignItems: 'center', gap: 28, marginBottom: 36}}>
-                <div
-                  style={{
-                    width: 110,
-                    height: 110,
-                    borderRadius: 22,
-                    backgroundColor: '#1DB954',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 12px 30px rgba(29, 185, 84, 0.35)',
-                  }}
-                >
-                  <span style={{fontSize: 54}}>🎵</span>
-                </div>
-                <div>
-                  <div style={{fontSize: 42, fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.02em'}}>
-                    Discover Weekly Mix
-                  </div>
-                  <div style={{fontSize: 24, fontWeight: 500, color: '#94A3B8', marginTop: 6}}>
-                    Curated for you • Daily Refresh
-                  </div>
-                </div>
-              </div>
-
-              {/* Interactive Scrubber Track */}
-              <div style={{marginBottom: 28}}>
-                <div
-                  style={{
-                    position: 'relative',
-                    height: 10,
-                    borderRadius: 999,
-                    backgroundColor: 'rgba(255,255,255,0.12)',
-                    overflow: 'visible',
-                  }}
-                >
-                  <div
-                    style={{
-                      height: '100%',
-                      width: `${scrubProgress * 100}%`,
-                      backgroundColor: '#1DB954',
-                      borderRadius: 999,
-                      boxShadow: '0 0 14px rgba(29, 185, 84, 0.8)',
-                    }}
-                  />
-                  {/* Scrubber Playhead Knob */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '50%',
-                      left: `${scrubProgress * 100}%`,
-                      transform: 'translate(-50%, -50%)',
-                      width: 24,
-                      height: 24,
-                      borderRadius: '50%',
-                      backgroundColor: '#FFFFFF',
-                      boxShadow: '0 0 15px rgba(255,255,255,0.8)',
-                    }}
-                  />
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginTop: 14,
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: '#94A3B8',
-                    fontFamily: MONO,
-                  }}
-                >
-                  <span>1:28</span>
-                  <span>3:45</span>
-                </div>
-              </div>
-
-              {/* Controls Bar */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 40,
-                }}
-              >
-                <span style={{fontSize: 32, color: '#94A3B8'}}>⏮</span>
-                <div
-                  style={{
-                    width: 76,
-                    height: 76,
-                    borderRadius: '50%',
-                    backgroundColor: '#1DB954',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#000000',
-                    fontSize: 32,
-                    boxShadow: '0 0 25px rgba(29, 185, 84, 0.5)',
-                  }}
-                >
-                  ❚❚
-                </div>
-                <span style={{fontSize: 32, color: '#94A3B8'}}>⏭</span>
-              </div>
+              ★ TOP 0.1% GLOBAL LISTENER
             </div>
           </div>
-        )}
 
-        {/* ── Beat 4: High-End Neon Brand Outro (0.78 - 1.00) ────────────────── */}
-        {t >= 0.78 && (
+          {/* Bottom Scrolling Marquee Ticker */}
           <div
             style={{
-              position: 'absolute',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              opacity: hookEnter(outroEnter),
-              transform: `scale(${interpolate(outroEnter, [0, 1], [0.88, 1])})`,
-              transformStyle: 'preserve-3d',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              backgroundColor: '#FFFFFF',
+              padding: '16px 0',
+              transform: 'rotate(2deg) scale(1.04)',
             }}
           >
-            {/* Glowing Spotify Official 256px Logo */}
             <div
               style={{
-                width: 150,
-                height: 150,
+                fontSize: 32,
+                fontWeight: 900,
+                color: '#000000',
+                letterSpacing: '0.08em',
+                transform: `translateX(${marqueeRight - 500}px)`,
+              }}
+            >
+              100M+ SONGS • LOSSLESS AUDIO • DOLBY ATMOS • PODCASTS • HI-FI STREAMING • 100M+ SONGS • LOSSLESS AUDIO •
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Beat 3: Live Karaoke Lyrics Flow (Spotify Real Live Lyrics) ─────── */}
+      {t >= 0.50 && t < 0.76 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            padding: '0 64px',
+            backgroundColor: '#111827',
+            opacity: interpolate(beat3Enter, [0, 1], [0, 1]) * beat3Exit,
+          }}
+        >
+          {/* Header indicator */}
+          <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 60}}>
+            <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#00FF7F', boxShadow: '0 0 16px #00FF7F'}} />
+            <span style={{fontSize: 22, fontWeight: 800, color: '#00FF7F', letterSpacing: '0.12em'}}>
+              LIVE SYNCED LYRICS
+            </span>
+          </div>
+
+          {/* Lyric Line 1 */}
+          <div
+            style={{
+              fontSize: 64,
+              fontWeight: 900,
+              lineHeight: 1.15,
+              letterSpacing: '-0.03em',
+              color: lyric1Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)',
+              transform: `scale(${lyric1Active ? 1.04 : 1.0})`,
+              transition: 'all 0.1s ease',
+              marginBottom: 44,
+            }}
+          >
+            "Turn the volume all the way up."
+          </div>
+
+          {/* Lyric Line 2 */}
+          <div
+            style={{
+              fontSize: 64,
+              fontWeight: 900,
+              lineHeight: 1.15,
+              letterSpacing: '-0.03em',
+              color: lyric2Active ? '#00FF7F' : 'rgba(255,255,255,0.2)',
+              transform: `scale(${lyric2Active ? 1.04 : 1.0})`,
+              transition: 'all 0.1s ease',
+              marginBottom: 44,
+            }}
+          >
+            "Every beat tailored to your mind."
+          </div>
+
+          {/* Lyric Line 3 */}
+          <div
+            style={{
+              fontSize: 64,
+              fontWeight: 900,
+              lineHeight: 1.15,
+              letterSpacing: '-0.03em',
+              color: lyric3Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)',
+              transform: `scale(${lyric3Active ? 1.04 : 1.0})`,
+              transition: 'all 0.1s ease',
+            }}
+          >
+            "Soundtrack every single moment."
+          </div>
+        </div>
+      )}
+
+      {/* ── Beat 4: Solid Neon Green Poster Outro (Brutalist Poster Impact) ──── */}
+      {t >= 0.76 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '100px 60px',
+            backgroundColor: '#00FF7F', // Solid Shock Neon Green
+            opacity: interpolate(beat4Enter, [0, 1], [0, 1]),
+            transform: `scale(${interpolate(beat4Enter, [0, 1], [0.92, 1])})`,
+          }}
+        >
+          {/* Top Brand Tag */}
+          <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+            <div style={{fontSize: 28, fontWeight: 900, color: '#000000', letterSpacing: '-0.02em'}}>
+              SPOTIFY PREMIUM
+            </div>
+            <div
+              style={{
+                padding: '8px 20px',
+                borderRadius: 999,
+                backgroundColor: '#000000',
+                color: '#00FF7F',
+                fontSize: 18,
+                fontWeight: 900,
+              }}
+            >
+              FREE FOREVER
+            </div>
+          </div>
+
+          {/* Center Brand Slam */}
+          <div>
+            {/* Official 256px Spotify Logo in Black Circle */}
+            <div
+              style={{
+                width: 140,
+                height: 140,
                 borderRadius: '50%',
-                backgroundColor: 'rgba(29, 185, 84, 0.1)',
-                border: '2px solid rgba(29, 185, 84, 0.4)',
-                boxShadow: '0 0 60px rgba(29, 185, 84, 0.4)',
+                backgroundColor: '#000000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -580,59 +372,64 @@ const SpotifyCarouselStage: React.FC<SceneRendererProps> = () => {
             >
               <Img
                 src={staticFile('jobs/job-1793483143817/assets/logo.png')}
-                style={{width: 110, height: 110, objectFit: 'contain'}}
+                style={{width: 100, height: 100, objectFit: 'contain'}}
               />
             </div>
 
             <div
               style={{
-                fontSize: 88,
+                fontSize: 110,
                 fontWeight: 900,
-                letterSpacing: '-0.04em',
-                color: '#FFFFFF',
-                marginBottom: 16,
-                textShadow: '0 0 40px rgba(29, 185, 84, 0.3)',
+                lineHeight: 0.9,
+                letterSpacing: '-0.06em',
+                color: '#000000',
+                marginBottom: 20,
               }}
             >
-              Spotify
+              READY TO LISTEN?
             </div>
 
             <div
               style={{
                 fontSize: 34,
-                fontWeight: 500,
-                color: '#94A3B8',
-                maxWidth: 680,
-                marginBottom: 44,
+                fontWeight: 700,
+                color: '#064E3B',
+                lineHeight: 1.35,
+                maxWidth: 800,
               }}
             >
-              Listening is everything. Start streaming free today.
-            </div>
-
-            <div
-              style={{
-                padding: '24px 68px',
-                borderRadius: 999,
-                backgroundColor: '#1DB954',
-                color: '#000000',
-                fontSize: 30,
-                fontWeight: 800,
-                letterSpacing: '0.04em',
-                boxShadow: '0 0 40px rgba(29, 185, 84, 0.6)',
-                marginBottom: 24,
-              }}
-            >
-              GET SPOTIFY FREE →
-            </div>
-
-            <div style={{fontSize: 24, color: '#64748B', fontWeight: 600}}>
-              spotify.com
+              Join over 600 million people streaming without limits.
             </div>
           </div>
-        )}
-      </div>
+
+          {/* Bottom Massive Action Block */}
+          <div>
+            <div
+              style={{
+                width: '100%',
+                padding: '30px 0',
+                borderRadius: 24,
+                backgroundColor: '#000000',
+                color: '#00FF7F',
+                fontSize: 34,
+                fontWeight: 900,
+                textAlign: 'center',
+                letterSpacing: '0.04em',
+                boxShadow: '0 25px 60px rgba(0,0,0,0.3)',
+                marginBottom: 20,
+              }}
+            >
+              START FREE NOW →
+            </div>
+
+            <div style={{textAlign: 'center', fontSize: 24, color: '#064E3B', fontWeight: 800}}>
+              spotify.com • Terms apply
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
-export default SpotifyCarouselStage;
+export default SpotifyWrappedKineticStage;
