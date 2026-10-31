@@ -1,0 +1,51 @@
+{
+  "name": "JioHotstar",
+  "domain": "jiohotstar.com",
+  "tagline": "Live Cricket, Blockbuster Cinema & Global Originals",
+  "description": "India's premier streaming platform delivering live 4K cricket, blockbuster cinema, Disney+, HBO, and regional entertainment.",
+  "products": [
+    "JioHotstar"
+  ],
+  "logo": {
+    "src": "jobs/jiohotstar-001/assets/logo.png",
+    "text": "JioHotstar",
+    "alt": "JioHotstar Logo",
+    "source": ""
+  },
+  "colors": {
+    "accent": "#0066FF",
+    "accentLight": "#FFA500",
+    "background": "#F8F9FA",
+    "background2": "#EDF2F7",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "surfaceMuted": "#64748B"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [],
+  "claims": [
+    {
+      "id": "scale",
+      "label": "Live Stream Scale",
+      "value": "50M+ Concurrent Streamers",
+      "sourceUrl": "jiohotstar.com"
+    },
+    {
+      "id": "quality",
+      "label": "Stream Quality",
+      "value": "4K Ultra HD & Dolby Atmos",
+      "sourceUrl": "jiohotstar.com"
+    }
+  ]
+}

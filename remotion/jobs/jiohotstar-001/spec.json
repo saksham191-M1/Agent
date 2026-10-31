@@ -1,0 +1,89 @@
+{
+  "brand": "JioHotstar",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 15,
+  "bpm": 128,
+  "palette": {
+    "background": "#F8F9FA",
+    "background2": "#EDF2F7",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "accent": "#0066FF",
+    "accentLight": "#FFA500",
+    "secondary": "#10B981",
+    "isLightTheme": true
+  },
+  "mlMatch": {
+    "category": "streaming_entertainment",
+    "template": "dribbble_spatial_continuous",
+    "source": "dribbble_spatial_continuous",
+    "score": 0.98
+  },
+  "scenes": [
+    {
+      "id": "master_spatial_stage",
+      "start": 0,
+      "duration": 15,
+      "layout": "hero-type",
+      "headline": "INDIA'S STREAMING TITAN",
+      "subline": "Every match, every blockbuster, zero lag in 4K Ultra HD.",
+      "visual": {
+        "kicker": "JioHotstar",
+        "pulseText": "continuous_3d_stage"
+      },
+      "motion": {
+        "enter": "mask_line_rise",
+        "idle": "slow_sway",
+        "exit": "none"
+      },
+      "vo": "",
+      "sfx": [],
+      "captionWords": [],
+      "transitionOut": "none"
+    }
+  ],
+  "audio": {
+    "assetsRoot": "jobs/jiohotstar-001/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "volume": 0.22,
+      "mood": "upbeat_electronic"
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.05
+    },
+    "sfx": {
+      "click": "audio/click.wav",
+      "whoosh": "audio/whoosh.wav",
+      "pop": "audio/pop.wav",
+      "pop2": "audio/pop.wav",
+      "tick": "audio/click.wav",
+      "riser": "audio/riser.wav",
+      "success": "audio/pop.wav",
+      "logoSting": "audio/logo-sting.wav",
+      "roomTone": "audio/room-tone.wav"
+    },
+    "sfxFiles": {
+      "click": "audio/click.wav",
+      "whoosh": "audio/whoosh.wav",
+      "pop": "audio/pop.wav",
+      "pop2": "audio/pop.wav",
+      "tick": "audio/click.wav",
+      "riser": "audio/riser.wav",
+      "success": "audio/pop.wav",
+      "logoSting": "audio/logo-sting.wav",
+      "roomTone": "audio/room-tone.wav"
+    },
+    "duck": 0.3
+  }
+}
