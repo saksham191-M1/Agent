@@ -1,0 +1,113 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "t0": 0,
+      "t1": 3,
+      "role": "hook",
+      "source": "motion-graphic",
+      "visual": "hero-type",
+      "headline": "CODE SLUGGISH",
+      "subline": "Stuck waiting for compile loops or endless interview prep?",
+      "onScreenText": "Dark tech lab environment with flowing",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.45
+        },
+        {
+          "t": 2.16,
+          "type": "tick",
+          "gain": 0.6
+        }
+      ],
+      "transitionOut": "carousel_glide",
+      "camera": null
+    },
+    {
+      "n": 2,
+      "t0": 3,
+      "t1": 7.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "split",
+      "headline": "ONE LINE DEPLOY",
+      "subline": "Run a single command, and LeetCode spins up a full practice environment",
+      "onScreenText": "Screen split: left side shows terminal",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "cross_zoom",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 7.5,
+      "t1": 11.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "big-number",
+      "headline": "SEE IT LIVE",
+      "subline": "Explore LeetCode in action, powering interview preparation for developers worldwide.",
+      "onScreenText": "Large, clean numeric placeholder morphing into",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.45
+        },
+        {
+          "t": 1.6,
+          "type": "pop2",
+          "gain": 0.75
+        },
+        {
+          "t": 3.4,
+          "type": "success",
+          "gain": 0.55
+        }
+      ],
+      "transitionOut": "wipe",
+      "camera": null
+    },
+    {
+      "n": 4,
+      "t0": 11.5,
+      "t1": 15,
+      "role": "cta",
+      "source": "motion-graphic",
+      "visual": "cta",
+      "headline": "START NOW",
+      "subline": "Install the LeetCode CLI via npm and start mastering algorithms today.",
+      "onScreenText": "LeetCode logo centered with an npm",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        },
+        {
+          "t": 0.2,
+          "type": "riser",
+          "gain": 0.65
+        },
+        {
+          "t": 2.8,
+          "type": "logo-sting",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "none",
+      "camera": null
+    }
+  ]
+}

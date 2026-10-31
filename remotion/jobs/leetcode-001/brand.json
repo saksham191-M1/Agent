@@ -1,0 +1,45 @@
+{
+  "name": "LeetCode",
+  "domain": "leetcode.com",
+  "tagline": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring",
+  "description": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring.",
+  "products": [
+    "LeetCode"
+  ],
+  "logo": {
+    "src": "jobs/leetcode-001/assets/logo.png",
+    "text": "LeetCode",
+    "alt": "LeetCode Logo",
+    "source": ""
+  },
+  "colors": {
+    "accent": "#FFA116",
+    "accentLight": "#FBBF24",
+    "background": "#F8F9FA",
+    "background2": "#EDF2F7",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "surfaceMuted": "#64748B"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [],
+  "claims": [
+    {
+      "id": "main",
+      "label": "LeetCode Platform",
+      "value": "See it in action",
+      "sourceUrl": ""
+    }
+  ]
+}

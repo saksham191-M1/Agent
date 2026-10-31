@@ -1,0 +1,84 @@
+{
+  "brandId": "leetcode.com",
+  "worldBounds": {
+    "width": 1080,
+    "height": 1920,
+    "depth": 2000
+  },
+  "nodes": [
+    {
+      "id": "node_hook_0",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "phrase_flash",
+      "words": [
+        "CODE SLUGGISH",
+        "THE WORLD'S LEADING PLATFORM FOR CODING INTERVIEW PREP, ALGORITHM PRACTICE, AND TECHNICAL HIRING"
+      ],
+      "text": "CODE SLUGGISH",
+      "subtext": "Stuck waiting for compile loops or endless interview prep?",
+      "fontSize": 96
+    },
+    {
+      "id": "node_bento_1",
+      "type": "bento_grid",
+      "position3D": [
+        0,
+        0,
+        90
+      ],
+      "rotationDeg": [
+        14,
+        -8,
+        0
+      ],
+      "columns": 2,
+      "cards": [
+        {
+          "id": "bento_0",
+          "title": "LeetCode",
+          "subtitle": "Run a single command, and LeetCode spins",
+          "icon": "🤖",
+          "metric": "10x faster",
+          "colSpan": 2
+        }
+      ]
+    },
+    {
+      "id": "node_metric_2",
+      "type": "metric_card",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "label": "LeetCode Platform",
+      "value": "See it in action",
+      "delta": "",
+      "chartPoints": [],
+      "accentColor": "#6366F1"
+    },
+    {
+      "id": "node_cta_3",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "word_carousel",
+      "words": [
+        "START NOW",
+        "LEETCODE",
+        "START NOW"
+      ],
+      "text": "START NOW",
+      "subtext": "Install the LeetCode CLI via npm and start mastering algorithms today.",
+      "fontSize": 88
+    }
+  ]
+}

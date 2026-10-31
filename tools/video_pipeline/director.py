@@ -82,6 +82,24 @@ def openai_adapter(
     }
 
     resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+    if resp.status_code == 429 and "groq.com" in base_url and model != "qwen/qwen3.8-27b":
+        print(f"[Director] Groq TPM limit on {model}. Retrying with fast candidate qwen/qwen3.8-27b...")
+        payload["model"] = "qwen/qwen3.8-27b"
+        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+
+    if resp.status_code == 429 and os.getenv("GEMINI_API_KEY"):
+        print(f"[Director] Groq rate limited. Falling back to Gemini adapter...")
+        gemini_model = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+        return gemini_adapter(
+            base_url="https://generativelanguage.googleapis.com",
+            api_key=os.getenv("GEMINI_API_KEY"),
+            model=gemini_model,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temperature=temperature,
+            timeout=timeout
+        )
+
     if resp.status_code != 200:
         raise DirectorError(f"OpenAI endpoint ({url}) returned status {resp.status_code}: {resp.text[:300]}")
 

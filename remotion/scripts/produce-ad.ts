@@ -281,6 +281,13 @@ async function main() {
       if (cached) {
         console.log(`[produce-ad] ⚡ Found existing saved brand tokens for "${name}" in cache.`);
         brand = {...cached};
+        if (brand.claims && Array.isArray(brand.claims)) {
+          brand.claims = brand.claims.map(c => 
+            c.label?.trim().toLowerCase() === brand.name?.trim().toLowerCase()
+              ? {...c, label: `${brand.name} Platform`}
+              : c
+          );
+        }
       } else {
         brand = {
           name,
@@ -292,7 +299,7 @@ async function main() {
           colors: {accent: '#6366F1', accentLight: '#818CF8', background: '#09090B', background2: '#18181B', text: '#F9FAFB', muted: '#9CA3AF', surface: '#18181B', surfaceText: '#FFFFFF', surfaceMuted: '#6B7280'},
           fonts: {display: {family: 'Inter, sans-serif', source: 'Google Fonts'}, body: {family: 'Inter, sans-serif', source: 'Google Fonts'}},
           imagery: [],
-          claims: [{id: 'main', label: name, value: 'See it in action', sourceUrl: ''}],
+          claims: [{id: 'main', label: `${name} Platform`, value: 'See it in action', sourceUrl: ''}],
         };
         saveBrandToCache(name, brand);
       }
