@@ -7,84 +7,52 @@ import brandData from '../brand.json';
 const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const MONO = 'JetBrains Mono, Menlo, Monaco, Consolas, monospace';
 
-const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
+const SpotifyCarouselStage: React.FC<SceneRendererProps> = () => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
-  const t = frame / durationInFrames; // 0.0 to 1.0 (16.0 seconds total)
+  const t = frame / durationInFrames; // 0.0 to 1.0 (16.0s total)
 
   // ── Global Camera Dynamic Movement ──────────────────────────────────────
-  const cameraPush = interpolate(frame, [0, durationInFrames], [1, 1.08], {extrapolateRight: 'clamp'});
+  const cameraZoom = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
 
-  // Ambient subtle Spotify green & cyan diffuse glow drift
-  const lightGlowX = 50 + Math.sin(frame * 0.025) * 12;
-  const lightGlowY = 35 + Math.cos(frame * 0.02) * 10;
+  // Ambient emerald and indigo audio glow pulsation
+  const glowPulse = 0.8 + 0.2 * Math.sin(frame * 0.1);
+  const glowX = 50 + Math.sin(frame * 0.03) * 15;
+  const glowY = 40 + Math.cos(frame * 0.02) * 10;
 
-  // ── Beat 1: Minimalist Light Hook (0.00 - 0.23, 0s - 3.7s) ─────────────
-  const hookSpring = spring({
-    frame,
+  // ── Beat 1: Dynamic Soundwave Spectrum Hook (0.00 - 0.22, 0s - 3.5s) ────
+  const hookSpring = spring({frame, fps, config: KINETIC_SPRING_CONFIG});
+  const hookScale = interpolate(hookSpring, [0, 1], [0.82, 1]);
+  const hookExit = t > 0.18 ? interpolate(t, [0.18, 0.22], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+  // ── Beat 2: 3D Horizontal Curved Album Carousel Rail (0.22 - 0.52, 3.5s - 8.3s)
+  const carouselEnter = spring({
+    frame: frame - Math.round(0.22 * durationInFrames),
     fps,
     config: KINETIC_SPRING_CONFIG,
   });
-  const hookScale = interpolate(hookSpring, [0, 1], [0.85, 1]);
-  const hookY = interpolate(hookSpring, [0, 1], [70, 0]);
-  const hookExit = t > 0.19
-    ? interpolate(t, [0.19, 0.23], [1, 0], {extrapolateRight: 'clamp'})
-    : 1;
+  const carouselExit = t > 0.48 ? interpolate(t, [0.48, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
-  // ── Beat 2: 3D Pure White Live Player & App UI (0.23 - 0.51, 3.7s - 8.2s) ──
-  const barEnter = spring({
-    frame: frame - Math.round(0.23 * durationInFrames),
+  // Camera tracking glide along 3D horizontal rail
+  const railPanX = interpolate(t, [0.22, 0.52], [140, -140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const railRotateY = interpolate(t, [0.22, 0.52], [-14, 12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  // ── Beat 3: Glass Media Scrubber & Audio Waveform (0.52 - 0.78, 8.3s - 12.5s)
+  const playerEnter = spring({
+    frame: frame - Math.round(0.52 * durationInFrames),
     fps,
     config: KINETIC_SPRING_CONFIG,
   });
-  const barExit = t > 0.47
-    ? interpolate(t, [0.47, 0.51], [1, 0], {extrapolateRight: 'clamp'})
-    : 1;
+  const playerExit = t > 0.74 ? interpolate(t, [0.74, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
-  // 3D Isometric Tilt angles (Continuous flight & perspective rotation!)
-  const tiltX = interpolate(t, [0.23, 0.51], [22, 12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const tiltY = interpolate(t, [0.23, 0.51], [-18, -4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // Camera subtle tilt for player
+  const playerTiltX = interpolate(t, [0.52, 0.78], [14, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const playerTiltY = interpolate(t, [0.52, 0.78], [-10, 4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-  // Typewriter for search track
-  const fullPrompt = 'Discover Weekly: Fresh Daily Beats';
-  const typeProgress = interpolate(t, [0.26, 0.40], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const typedCount = Math.round(typeProgress * fullPrompt.length);
-  const currentPrompt = fullPrompt.slice(0, typedCount);
-  const caretBlink = Math.floor(frame / 15) % 2 === 0 ? '|' : '';
+  // Live Scrubber Progress
+  const scrubProgress = interpolate(t, [0.54, 0.74], [0.15, 0.65], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-  // Interactive Cursor in 3D
-  const cursorProgress = interpolate(t, [0.38, 0.46], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const isClicked = t >= 0.46;
-  const clickScale = isClicked
-    ? interpolate(t, [0.46, 0.48, 0.51], [0.95, 0.98, 1.0], {extrapolateRight: 'clamp'})
-    : 1.0;
-
-  // ── Beat 3: Exploded 3D Light Bento Space (0.51 - 0.78, 8.2s - 12.5s) ────
-  const bentoEnter = spring({
-    frame: frame - Math.round(0.51 * durationInFrames),
-    fps,
-    config: KINETIC_SPRING_CONFIG,
-  });
-  const bentoExit = t > 0.74
-    ? interpolate(t, [0.74, 0.78], [1, 0], {extrapolateRight: 'clamp'})
-    : 1;
-
-  // Kinetic camera orbit around 3D widgets (Dynamic angle rotation!)
-  const orbitY = interpolate(t, [0.51, 0.78], [16, -12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const orbitX = interpolate(t, [0.51, 0.78], [18, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-
-  // Live Catalog Ticker: 0 -> 100M
-  const millionTicker = Math.round(
-    interpolate(t, [0.53, 0.70], [1, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
-  );
-
-  // ── Beat 4: High-End Light Theme Outro (0.78 - 1.00, 12.5s - 16.0s) ──────
+  // ── Beat 4: High-End Neon Brand Outro (0.78 - 1.00, 12.5s - 16.0s) ──────
   const outroEnter = spring({
     frame: frame - Math.round(0.78 * durationInFrames),
     fps,
@@ -93,65 +61,67 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
 
   const hookEnter = (s: number) => interpolate(s, [0, 1], [0, 1]);
 
+  // Audio spectrum frequencies
+  const spectrumHeights = [30, 65, 95, 45, 80, 100, 70, 85, 40, 90, 60, 75, 50, 95, 85, 60, 40, 70];
+
   return (
     <div
       style={{
         width: 1080,
         height: 1920,
         position: 'relative',
-        backgroundColor: '#F8F9FA', // Clean warm porcelain bright canvas
+        backgroundColor: '#090D14', // Sleek Obsidian Studio Dark
         overflow: 'hidden',
         fontFamily: SANS,
-        color: '#0F172A',
+        color: '#FFFFFF',
       }}
     >
-      {/* Editorial subtle light grid texture */}
+      {/* Background Depth Grid */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           backgroundImage:
-            'linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
+            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Warm ambient diffuse highlight (Spotify Emerald #1DB954) */}
+      {/* Vibrant Pulsing Emerald Aurora Ambient */}
       <div
         style={{
           position: 'absolute',
-          width: 900,
-          height: 900,
+          width: 950,
+          height: 950,
           borderRadius: '50%',
           backgroundColor: '#1DB954',
-          filter: 'blur(220px)',
-          opacity: 0.12,
-          top: `${lightGlowY}%`,
-          left: `${lightGlowX}%`,
+          filter: 'blur(260px)',
+          opacity: 0.18 * glowPulse,
+          top: `${glowY}%`,
+          left: `${glowX}%`,
           transform: 'translate(-50%, -50%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Secondary cyan/sky subtle glow */}
+      {/* Deep Violet Backlight */}
       <div
         style={{
           position: 'absolute',
-          width: 700,
-          height: 700,
+          width: 800,
+          height: 800,
           borderRadius: '50%',
-          backgroundColor: '#38BDF8',
-          filter: 'blur(240px)',
-          opacity: 0.08,
-          top: '75%',
-          left: '25%',
-          transform: 'translate(-50%, -50%)',
+          backgroundColor: '#6366F1',
+          filter: 'blur(280px)',
+          opacity: 0.14,
+          bottom: '10%',
+          right: '5%',
           pointerEvents: 'none',
         }}
       />
 
-      {/* ── Master Dynamic 3D Scene Viewport ─────────────────────────────────── */}
+      {/* ── Continuous 3D Spatial Canvas ────────────────────────────────────── */}
       <div
         style={{
           position: 'absolute',
@@ -159,13 +129,13 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          perspective: 1200,
-          transform: `scale(${cameraPush})`,
+          perspective: 1400,
+          transform: `scale(${cameraZoom})`,
           transformStyle: 'preserve-3d',
         }}
       >
-        {/* ── Beat 1: Minimalist Dynamic Hook ─────────────────────────────────── */}
-        {t < 0.23 && (
+        {/* ── Beat 1: Dynamic Soundwave Spectrum Hook (0.00 - 0.22) ───────────── */}
+        {t < 0.22 && (
           <div
             style={{
               position: 'absolute',
@@ -176,184 +146,178 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
               textAlign: 'center',
               padding: '0 60px',
               opacity: hookEnter(hookSpring) * hookExit,
-              transform: `translateY(${hookY}px) scale(${hookScale})`,
+              transform: `scale(${hookScale})`,
               transformStyle: 'preserve-3d',
             }}
           >
-            {/* Pill Kicker Badge */}
+            {/* Live Audio Equalizer Spectrum */}
             <div
               style={{
-                display: 'inline-flex',
+                display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                padding: '10px 24px',
-                borderRadius: 999,
-                backgroundColor: '#FFFFFF',
-                border: '1px solid rgba(0,0,0,0.08)',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
-                marginBottom: 36,
+                height: 120,
+                marginBottom: 44,
               }}
             >
-              <div
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: '50%',
-                  backgroundColor: '#1DB954',
-                  boxShadow: '0 0 10px rgba(29, 185, 84, 0.7)',
-                }}
-              />
-              <span style={{fontSize: 22, fontWeight: 700, letterSpacing: '0.12em', color: '#1DB954'}}>
-                AUDIO & MUSIC STREAMING
-              </span>
+              {spectrumHeights.map((h, i) => {
+                const dynamicH = Math.max(18, h * (0.4 + 0.6 * Math.sin(frame * 0.22 + i * 0.4)));
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      width: 12,
+                      height: `${dynamicH}%`,
+                      backgroundColor: i % 2 === 0 ? '#1DB954' : '#1ED760',
+                      borderRadius: 999,
+                      boxShadow: '0 0 16px rgba(29, 185, 84, 0.6)',
+                      transition: 'height 0.05s ease',
+                    }}
+                  />
+                );
+              })}
             </div>
 
-            {/* Bold Crisp Headline */}
             <div
               style={{
-                fontSize: 82,
-                fontWeight: 800,
-                lineHeight: 1.08,
-                letterSpacing: '-0.04em',
-                color: '#0F172A',
-                marginBottom: 28,
+                fontSize: 22,
+                fontWeight: 700,
+                letterSpacing: '0.24em',
+                color: '#1DB954',
+                marginBottom: 20,
+                textTransform: 'uppercase',
               }}
             >
-              EVERY TRACK. EVERY VIBE.
+              Soundtrack Your Life
             </div>
 
-            {/* Editorial Subtext */}
+            <div
+              style={{
+                fontSize: 88,
+                fontWeight: 900,
+                lineHeight: 1.05,
+                letterSpacing: '-0.04em',
+                color: '#FFFFFF',
+                marginBottom: 24,
+                textShadow: '0 10px 40px rgba(0,0,0,0.5)',
+              }}
+            >
+              ALL YOUR MUSIC. UNLEASHED.
+            </div>
+
             <div
               style={{
                 fontSize: 32,
                 fontWeight: 500,
-                color: '#64748B',
-                maxWidth: 740,
-                lineHeight: 1.45,
+                color: '#94A3B8',
+                maxWidth: 720,
+                lineHeight: 1.4,
               }}
             >
-              Over 100 million songs, personalized playlists, and lossless podcasts. Right at your fingertips.
+              Over 100M songs, personalized AI mixes, and lossless audio.
             </div>
           </div>
         )}
 
-        {/* ── Beat 2: 3D Pure White Live Player & Real App UI ─────────────────── */}
-        {t >= 0.23 && t < 0.51 && (
+        {/* ── Beat 2: 3D Horizontal Curved Album Art Carousel (0.22 - 0.52) ───── */}
+        {t >= 0.22 && t < 0.52 && (
           <div
             style={{
               position: 'absolute',
-              width: 880,
-              opacity: hookEnter(barEnter) * barExit,
-              transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${clickScale})`,
+              width: 1080,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: hookEnter(carouselEnter) * carouselExit,
+              transform: `translateX(${railPanX}px) rotateY(${railRotateY}deg)`,
               transformStyle: 'preserve-3d',
             }}
           >
-            {/* Floating 3D Porcelain Window */}
+            {/* Carousel Rail Cards */}
             <div
               style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: 28,
-                border: '1px solid rgba(0,0,0,0.08)',
-                boxShadow: '0 30px 80px -15px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04)',
-                overflow: 'hidden',
-                padding: '32px 36px',
+                display: 'flex',
+                gap: 40,
+                alignItems: 'center',
+                transformStyle: 'preserve-3d',
               }}
             >
-              {/* Window Header */}
+              {/* Card 1: Left Rotated Card */}
               <div
                 style={{
+                  width: 320,
+                  height: 480,
+                  borderRadius: 24,
+                  backgroundColor: '#1E293B',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+                  transform: 'rotateY(22deg) translateZ(-60px)',
+                  overflow: 'hidden',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  borderBottom: '1px solid rgba(0,0,0,0.06)',
-                  paddingBottom: 18,
-                  marginBottom: 22,
+                  flexDirection: 'column',
+                  padding: 24,
+                  opacity: 0.7,
                 }}
               >
-                <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
-                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#EF4444'}} />
-                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
-                  <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: '#10B981'}} />
-                </div>
                 <div
                   style={{
+                    flex: 1,
+                    borderRadius: 16,
+                    backgroundColor: '#0F172A',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 8,
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: '#0F172A',
-                    fontFamily: MONO,
+                    justifyContent: 'center',
+                    marginBottom: 16,
+                    border: '1px solid rgba(255,255,255,0.06)',
                   }}
                 >
-                  <span style={{color: '#1DB954'}}>●</span> open.spotify.com
+                  <span style={{fontSize: 64}}>🔥</span>
                 </div>
-                <div
-                  style={{
-                    padding: '6px 14px',
-                    borderRadius: 8,
-                    backgroundColor: 'rgba(29, 185, 84, 0.12)',
-                    color: '#15803D',
-                    fontSize: 16,
-                    fontWeight: 700,
-                  }}
-                >
-                  Hi-Fi Audio
-                </div>
+                <div style={{fontSize: 22, fontWeight: 800, color: '#FFFFFF'}}>Today's Top Hits</div>
+                <div style={{fontSize: 16, color: '#94A3B8', marginTop: 4}}>32M Followers</div>
               </div>
 
-              {/* Inside Window: Split Between Typewriter & Real Crawled Mobile App Screen */}
-              <div style={{display: 'flex', gap: 24, alignItems: 'center', marginBottom: 24}}>
-                {/* Left Column: Interactive Typewriter & Playlist Info */}
-                <div style={{flex: 1}}>
-                  <div
-                    style={{
-                      fontFamily: MONO,
-                      fontSize: 22,
-                      lineHeight: 1.6,
-                      color: '#334155',
-                      backgroundColor: '#F8F9FA',
-                      borderRadius: 16,
-                      padding: '20px 24px',
-                      marginBottom: 20,
-                      border: '1px solid rgba(0,0,0,0.04)',
-                    }}
-                  >
-                    <div style={{fontSize: 15, fontWeight: 700, color: '#1DB954', marginBottom: 6}}>
-                      NOW STREAMING:
-                    </div>
-                    <div>
-                      <span style={{color: '#0F172A', fontWeight: 800}}>{currentPrompt}</span>
-                      <span style={{color: '#1DB954', fontWeight: 900}}>{caretBlink}</span>
-                    </div>
-                  </div>
-
-                  {/* Equalizer Bars Simulation */}
-                  <div style={{display: 'flex', alignItems: 'flex-end', gap: 8, height: 50, padding: '0 10px'}}>
-                    {[40, 75, 55, 90, 60, 85, 45, 95, 70, 50, 80, 65].map((h, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          flex: 1,
-                          height: `${Math.max(15, h * (0.6 + 0.4 * Math.sin(frame * 0.2 + i)))}%`,
-                          backgroundColor: '#1DB954',
-                          borderRadius: 4,
-                          transition: 'height 0.05s ease',
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right Column: Mounted Real Crawled Spotify Mobile UI */}
+              {/* Card 2: Center Primary Hero Card (Mounted Real Spotify App UI) */}
+              <div
+                style={{
+                  width: 380,
+                  height: 600,
+                  borderRadius: 32,
+                  backgroundColor: '#121824',
+                  border: '2px solid rgba(29, 185, 84, 0.4)',
+                  boxShadow: '0 35px 90px rgba(0,0,0,0.6), 0 0 40px rgba(29, 185, 84, 0.25)',
+                  transform: 'translateZ(120px)',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  padding: 20,
+                  position: 'relative',
+                }}
+              >
                 <div
                   style={{
-                    width: 240,
-                    height: 340,
-                    borderRadius: 20,
+                    position: 'absolute',
+                    top: 16,
+                    right: 16,
+                    zIndex: 10,
+                    padding: '6px 14px',
+                    borderRadius: 999,
+                    backgroundColor: '#1DB954',
+                    color: '#000000',
+                    fontSize: 14,
+                    fontWeight: 800,
+                  }}
+                >
+                  ● NOW PLAYING
+                </div>
+
+                <div
+                  style={{
+                    flex: 1,
+                    borderRadius: 22,
                     overflow: 'hidden',
-                    border: '2px solid rgba(0,0,0,0.08)',
-                    boxShadow: '0 15px 35px rgba(0,0,0,0.1)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    marginBottom: 16,
                     position: 'relative',
                   }}
                 >
@@ -367,185 +331,223 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
                     }}
                   />
                 </div>
+
+                <div style={{fontSize: 26, fontWeight: 900, color: '#FFFFFF'}}>Discover Weekly</div>
+                <div style={{fontSize: 18, color: '#1DB954', fontWeight: 700, marginTop: 4}}>
+                  Updated Every Monday
+                </div>
               </div>
 
-              {/* Action Buttons Row with Clickable Run */}
-              <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-                <div style={{fontSize: 16, color: '#64748B', fontWeight: 600}}>
-                  Audio Quality: <span style={{color: '#1DB954', fontWeight: 700}}>Lossless 320kbps</span>
-                </div>
-
+              {/* Card 3: Right Rotated Card */}
+              <div
+                style={{
+                  width: 320,
+                  height: 480,
+                  borderRadius: 24,
+                  backgroundColor: '#1E293B',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+                  transform: 'rotateY(-22deg) translateZ(-60px)',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  padding: 24,
+                  opacity: 0.7,
+                }}
+              >
                 <div
                   style={{
+                    flex: 1,
+                    borderRadius: 16,
+                    backgroundColor: '#0F172A',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 10,
-                    padding: '14px 34px',
-                    borderRadius: 14,
-                    backgroundColor: isClicked ? '#15803D' : '#1DB954',
-                    color: '#FFFFFF',
-                    fontSize: 18,
-                    fontWeight: 700,
-                    boxShadow: '0 8px 20px rgba(29, 185, 84, 0.35)',
-                    transform: isClicked ? 'scale(0.95)' : 'scale(1)',
-                    transition: 'transform 0.1s ease',
+                    justifyContent: 'center',
+                    marginBottom: 16,
+                    border: '1px solid rgba(255,255,255,0.06)',
                   }}
                 >
-                  <span>▶</span> PLAY NOW
+                  <span style={{fontSize: 64}}>🎧</span>
                 </div>
+                <div style={{fontSize: 22, fontWeight: 800, color: '#FFFFFF'}}>Chill Tracks & Lo-Fi</div>
+                <div style={{fontSize: 16, color: '#94A3B8', marginTop: 4}}>Personalized Vibe</div>
               </div>
-            </div>
-
-            {/* Target-Locked SVG Cursor */}
-            <div
-              style={{
-                position: 'absolute',
-                bottom: 20,
-                right: 70,
-                transform: `translate(${(1 - cursorProgress) * 160}px, ${(1 - cursorProgress) * 120}px)`,
-                pointerEvents: 'none',
-                opacity: hookEnter(barEnter),
-              }}
-            >
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 3L11 20L14 13L21 10L4 3Z"
-                  fill="#0F172A"
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                />
-              </svg>
             </div>
           </div>
         )}
 
-        {/* ── Beat 3: Exploded 3D Light Bento Space ─────────────────────────── */}
-        {t >= 0.51 && t < 0.78 && (
+        {/* ── Beat 3: Glass Media Scrubber & Audio Waveform (0.52 - 0.78) ──────── */}
+        {t >= 0.52 && t < 0.78 && (
           <div
             style={{
               position: 'absolute',
-              width: 880,
-              opacity: hookEnter(bentoEnter) * bentoExit,
-              transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`,
+              width: 860,
+              opacity: hookEnter(playerEnter) * playerExit,
+              transform: `rotateX(${playerTiltX}deg) rotateY(${playerTiltY}deg)`,
               transformStyle: 'preserve-3d',
             }}
           >
-            {/* Bento Grid Layout in Light Mode */}
+            {/* Floating Glassmorphic Player Card */}
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 24,
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backdropFilter: 'blur(30px)',
+                borderRadius: 36,
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                boxShadow: '0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2)',
+                padding: '44px 48px',
                 transformStyle: 'preserve-3d',
               }}
             >
-              {/* Card 1: Elevated Layer at Z: 140px */}
+              {/* Header Badges */}
               <div
                 style={{
-                  gridColumn: 'span 2',
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: 28,
-                  padding: '36px 40px',
-                  border: '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
-                  transform: 'translateZ(140px)',
-                  transformStyle: 'preserve-3d',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: 36,
                 }}
               >
-                <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-                  <div>
-                    <div style={{fontSize: 20, fontWeight: 700, color: '#1DB954', letterSpacing: '0.08em'}}>
-                      AI PERSONALIZED STREAMING
-                    </div>
-                    <div style={{fontSize: 34, fontWeight: 800, color: '#0F172A', marginTop: 6}}>
-                      Discover Weekly & Daily Mix
-                    </div>
-                  </div>
+                <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
                   <div
                     style={{
-                      padding: '8px 20px',
-                      borderRadius: 999,
-                      backgroundColor: 'rgba(29, 185, 84, 0.12)',
-                      border: '1px solid rgba(29, 185, 84, 0.3)',
-                      color: '#15803D',
-                      fontSize: 18,
-                      fontWeight: 700,
+                      width: 14,
+                      height: 14,
+                      borderRadius: '50%',
+                      backgroundColor: '#1DB954',
+                      boxShadow: '0 0 12px #1DB954',
                     }}
-                  >
-                    ● 100% Ad-Free
-                  </div>
+                  />
+                  <span style={{fontSize: 20, fontWeight: 700, color: '#1DB954', letterSpacing: '0.1em'}}>
+                    HIGH-FIDELITY STREAMING
+                  </span>
                 </div>
-
-                {/* Progress track */}
                 <div
                   style={{
-                    height: 12,
+                    padding: '8px 18px',
                     borderRadius: 999,
-                    backgroundColor: '#F1F3F5',
-                    marginTop: 28,
-                    overflow: 'hidden',
+                    backgroundColor: 'rgba(255,255,255,0.08)',
+                    border: '1px solid rgba(255,255,255,0.15)',
+                    fontSize: 16,
+                    fontWeight: 700,
+                    color: '#FFFFFF',
+                  }}
+                >
+                  Dolby Atmos • 320 kbps
+                </div>
+              </div>
+
+              {/* Track Metadata */}
+              <div style={{display: 'flex', alignItems: 'center', gap: 28, marginBottom: 36}}>
+                <div
+                  style={{
+                    width: 110,
+                    height: 110,
+                    borderRadius: 22,
+                    backgroundColor: '#1DB954',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 12px 30px rgba(29, 185, 84, 0.35)',
+                  }}
+                >
+                  <span style={{fontSize: 54}}>🎵</span>
+                </div>
+                <div>
+                  <div style={{fontSize: 42, fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.02em'}}>
+                    Discover Weekly Mix
+                  </div>
+                  <div style={{fontSize: 24, fontWeight: 500, color: '#94A3B8', marginTop: 6}}>
+                    Curated for you • Daily Refresh
+                  </div>
+                </div>
+              </div>
+
+              {/* Interactive Scrubber Track */}
+              <div style={{marginBottom: 28}}>
+                <div
+                  style={{
+                    position: 'relative',
+                    height: 10,
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(255,255,255,0.12)',
+                    overflow: 'visible',
                   }}
                 >
                   <div
                     style={{
                       height: '100%',
-                      width: '92%',
-                      borderRadius: 999,
+                      width: `${scrubProgress * 100}%`,
                       backgroundColor: '#1DB954',
+                      borderRadius: 999,
+                      boxShadow: '0 0 14px rgba(29, 185, 84, 0.8)',
+                    }}
+                  />
+                  {/* Scrubber Playhead Knob */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: `${scrubProgress * 100}%`,
+                      transform: 'translate(-50%, -50%)',
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      backgroundColor: '#FFFFFF',
+                      boxShadow: '0 0 15px rgba(255,255,255,0.8)',
                     }}
                   />
                 </div>
-              </div>
 
-              {/* Card 2: Catalog Size at Z: 200px */}
-              <div
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: 28,
-                  padding: '32px 36px',
-                  border: '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: '0 25px 50px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
-                  transform: 'translateZ(200px)',
-                  transformStyle: 'preserve-3d',
-                }}
-              >
-                <div style={{fontSize: 18, fontWeight: 700, color: '#64748B'}}>TOTAL SONGS</div>
-                <div style={{display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 14}}>
-                  <div style={{fontSize: 68, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.04em'}}>
-                    {millionTicker}M+
-                  </div>
-                </div>
-                <div style={{fontSize: 18, color: '#1DB954', fontWeight: 600, marginTop: 6}}>
-                  ● Global Catalog
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    marginTop: 14,
+                    fontSize: 18,
+                    fontWeight: 600,
+                    color: '#94A3B8',
+                    fontFamily: MONO,
+                  }}
+                >
+                  <span>1:28</span>
+                  <span>3:45</span>
                 </div>
               </div>
 
-              {/* Card 3: Global Audience at Z: 80px */}
+              {/* Controls Bar */}
               <div
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: 28,
-                  padding: '32px 36px',
-                  border: '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: '0 25px 50px -15px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04)',
-                  transform: 'translateZ(80px)',
-                  transformStyle: 'preserve-3d',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 40,
                 }}
               >
-                <div style={{fontSize: 18, fontWeight: 700, color: '#64748B'}}>GLOBAL LISTENERS</div>
-                <div style={{fontSize: 68, fontWeight: 900, color: '#1DB954', marginTop: 14, letterSpacing: '-0.04em'}}>
-                  600M+
+                <span style={{fontSize: 32, color: '#94A3B8'}}>⏮</span>
+                <div
+                  style={{
+                    width: 76,
+                    height: 76,
+                    borderRadius: '50%',
+                    backgroundColor: '#1DB954',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#000000',
+                    fontSize: 32,
+                    boxShadow: '0 0 25px rgba(29, 185, 84, 0.5)',
+                  }}
+                >
+                  ❚❚
                 </div>
-                <div style={{fontSize: 18, color: '#64748B', fontWeight: 600, marginTop: 6}}>
-                  Active Music Lovers
-                </div>
+                <span style={{fontSize: 32, color: '#94A3B8'}}>⏭</span>
               </div>
             </div>
           </div>
         )}
 
-        {/* ── Beat 4: High-End Light Theme Outro ─────────────────────────────── */}
+        {/* ── Beat 4: High-End Neon Brand Outro (0.78 - 1.00) ────────────────── */}
         {t >= 0.78 && (
           <div
             style={{
@@ -560,19 +562,20 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
               transformStyle: 'preserve-3d',
             }}
           >
-            {/* Spotify Official High-Res 256px Logo */}
+            {/* Glowing Spotify Official 256px Logo */}
             <div
               style={{
-                width: 140,
-                height: 140,
+                width: 150,
+                height: 150,
                 borderRadius: '50%',
-                backgroundColor: '#FFFFFF',
-                boxShadow: '0 25px 60px rgba(29, 185, 84, 0.35)',
+                backgroundColor: 'rgba(29, 185, 84, 0.1)',
+                border: '2px solid rgba(29, 185, 84, 0.4)',
+                boxShadow: '0 0 60px rgba(29, 185, 84, 0.4)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: 36,
-                padding: 12,
+                padding: 16,
               }}
             >
               <Img
@@ -581,50 +584,48 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
               />
             </div>
 
-            {/* Brand Title */}
             <div
               style={{
                 fontSize: 88,
                 fontWeight: 900,
                 letterSpacing: '-0.04em',
-                color: '#0F172A',
+                color: '#FFFFFF',
                 marginBottom: 16,
+                textShadow: '0 0 40px rgba(29, 185, 84, 0.3)',
               }}
             >
               Spotify
             </div>
 
-            {/* Clean Tagline */}
             <div
               style={{
-                fontSize: 32,
+                fontSize: 34,
                 fontWeight: 500,
-                color: '#64748B',
+                color: '#94A3B8',
                 maxWidth: 680,
                 marginBottom: 44,
               }}
             >
-              Listening is everything. Millions of songs and podcasts.
+              Listening is everything. Start streaming free today.
             </div>
 
-            {/* High-Contrast Action Button */}
             <div
               style={{
-                padding: '24px 64px',
+                padding: '24px 68px',
                 borderRadius: 999,
                 backgroundColor: '#1DB954',
-                color: '#FFFFFF',
+                color: '#000000',
                 fontSize: 30,
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '0.04em',
-                boxShadow: '0 20px 40px rgba(29, 185, 84, 0.35)',
+                boxShadow: '0 0 40px rgba(29, 185, 84, 0.6)',
                 marginBottom: 24,
               }}
             >
               GET SPOTIFY FREE →
             </div>
 
-            <div style={{fontSize: 24, color: '#94A3B8', fontWeight: 600}}>
+            <div style={{fontSize: 24, color: '#64748B', fontWeight: 600}}>
               spotify.com
             </div>
           </div>
@@ -634,4 +635,4 @@ const SpotifyBrightScene: React.FC<SceneRendererProps> = () => {
   );
 };
 
-export default SpotifyBrightScene;
+export default SpotifyCarouselStage;
