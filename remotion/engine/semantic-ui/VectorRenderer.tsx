@@ -626,6 +626,7 @@ export const VectorRenderer: React.FC<VectorRendererProps> = ({
             greeting={phonNode.greeting}
             prompt={phonNode.prompt}
             search={phonNode.search}
+            imageSrc={phonNode.imageSrc}
             navTabs={phonNode.navTabs}
             headerBg={phonNode.headerBg}
             headerColor={phonNode.headerColor}

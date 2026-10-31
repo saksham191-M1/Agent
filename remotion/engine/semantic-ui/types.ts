@@ -114,6 +114,7 @@ export interface PhoneMockupNode extends BaseVectorNode {
   prompt: string;
   search: string;
   items: { label: string; icon: string }[];
+  imageSrc?: string;
   navTabs?: string[];
   headerBg?: string;
   headerColor?: string;
@@ -144,6 +145,7 @@ export interface BrowserMockupNode extends BaseVectorNode {
   detail: string;
   location: string;
   cards: { label: string; detail: string; action: string; icon: string }[];
+  imageSrc?: string;
   showCursor?: boolean;
 }
 

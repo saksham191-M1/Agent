@@ -147,11 +147,13 @@ function getRotatedProducts(products: string[], idx: number, count: number): str
   return [...products.slice(offset), ...products.slice(0, offset)].slice(0, count);
 }
 
-function makePhoneNode(brand: BrandJson, scene: any, category: ProductCategory, idx: number): VectorNode {
+function makePhoneNode(brand: BrandJson, scene: any, category: ProductCategory, idx: number, jobId?: string): VectorNode {
   const fallbackNav = categoryFallbackNav(category);
   const icons = categoryIcons(category);
   const pool = brand.products.length >= 4 ? brand.products : [...brand.products, ...fallbackNav];
   const items = getRotatedProducts(pool, idx, 4);
+
+  const hasMobileScreenshot = Boolean(jobId && fs.existsSync(path.resolve(process.cwd(), 'jobs', jobId, 'assets', 'studio-mobile.png')));
 
   return {
     id: `node_phone_${idx}`,
@@ -161,6 +163,7 @@ function makePhoneNode(brand: BrandJson, scene: any, category: ProductCategory, 
     greeting: `Welcome to ${brand.name}`,
     prompt: scene.voiceover?.slice(0, 60) || brand.tagline,
     search: `Search ${brand.name}...`,
+    imageSrc: hasMobileScreenshot ? `jobs/${jobId}/assets/studio-mobile.png` : undefined,
     items: items.map((p, i) => ({
       label: p,
       icon: icons[i] || '●',
@@ -168,11 +171,13 @@ function makePhoneNode(brand: BrandJson, scene: any, category: ProductCategory, 
   } as VectorNode;
 }
 
-function makeBrowserNode(brand: BrandJson, scene: any, category: ProductCategory, idx: number): VectorNode {
+function makeBrowserNode(brand: BrandJson, scene: any, category: ProductCategory, idx: number, jobId?: string): VectorNode {
   const fallbackCards = categoryFallbackNav(category);
   const pool = brand.products.length > 0 ? brand.products : fallbackCards;
   const cards = getRotatedProducts(pool, idx, 3);
   const icons = categoryIcons(category);
+
+  const hasHeroScreenshot = Boolean(jobId && fs.existsSync(path.resolve(process.cwd(), 'jobs', jobId, 'assets', 'studio-hero.png')));
 
   return {
     id: `node_browser_${idx}`,
@@ -182,6 +187,7 @@ function makeBrowserNode(brand: BrandJson, scene: any, category: ProductCategory
     title: scene.voiceover?.split('.')[0] || `${brand.name} Studio`,
     detail: brand.tagline,
     location: brand.domain,
+    imageSrc: hasHeroScreenshot ? `jobs/${jobId}/assets/studio-hero.png` : undefined,
     cards: cards.map((p, i) => ({
       label: p,
       detail: brand.tagline,
@@ -517,11 +523,11 @@ export function assembleScenes(opts: AssembleOptions): {uiTree: UITree; spec: an
     }
     // 4. Phone Mockup
     else if (sceneLayout === 'phone' || sceneLayout === 'phone_mockup') {
-      node = makePhoneNode(brand, scene, category, idx);
+      node = makePhoneNode(brand, scene, category, idx, jobId);
     }
     // 5. Browser Mockup
     else if (sceneLayout === 'browser' || sceneLayout === 'browser_mockup') {
-      node = makeBrowserNode(brand, scene, category, idx);
+      node = makeBrowserNode(brand, scene, category, idx, jobId);
     }
     // 6. Split / Bento Grid
     else if (sceneLayout === 'split' || sceneLayout === 'bento' || sceneLayout === 'bento_grid') {

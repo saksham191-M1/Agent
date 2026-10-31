@@ -89,6 +89,28 @@ interface DOMHints {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
+// Download official high-resolution brand favicon / logo
+// ──────────────────────────────────────────────────────────────────────────────
+
+async function downloadOfficialFavicon(domain: string, destPath: string): Promise<boolean> {
+  const url = `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
+  return new Promise<boolean>((resolve) => {
+    https.get(url, (res) => {
+      if (res.statusCode === 200) {
+        const fileStream = fs.createWriteStream(destPath);
+        res.pipe(fileStream);
+        fileStream.on('finish', () => {
+          fileStream.close();
+          resolve(true);
+        });
+      } else {
+        resolve(false);
+      }
+    }).on('error', () => resolve(false));
+  });
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
 // Vision analysis via CodeCraft / OpenAI compatible Vision API
 // ──────────────────────────────────────────────────────────────────────────────
 
@@ -314,10 +336,23 @@ export async function scrapeBrand(targetUrl: string, jobId: string): Promise<Bra
   const cached = getCachedBrand(domain);
   if (cached) {
     console.log(`[Brand Ingest] 📦 Found existing saved brand tokens for "${cached.name}" (${domain}) in cache.`);
+    const logoPngPath = path.join(assetsDir, 'logo.png');
+    const publicLogoPngPath = path.join(publicAssetsDir, 'logo.png');
+    const logoSvgPath = path.join(assetsDir, 'logo.svg');
+    const publicLogoSvgPath = path.join(publicAssetsDir, 'logo.svg');
+
+    // Download official 256px logo if not already present
+    if (!fs.existsSync(logoPngPath) || fs.statSync(logoPngPath).size < 1000) {
+      await downloadOfficialFavicon(domain, logoPngPath);
+      if (fs.existsSync(logoPngPath)) {
+        fs.copyFileSync(logoPngPath, publicLogoPngPath);
+      }
+    }
+
     const brand: BrandJson = {
       ...cached,
       logo: {
-        src: `jobs/${jobId}/assets/logo.svg`,
+        src: `jobs/${jobId}/assets/logo.png`,
         text: cached.name,
         alt: `${cached.name} Logo`,
         source: targetUrl,
@@ -329,10 +364,8 @@ export async function scrapeBrand(targetUrl: string, jobId: string): Promise<Bra
       <text x="100" y="38" font-family="system-ui,sans-serif" font-size="24" font-weight="800"
             text-anchor="middle" fill="${brand.colors?.accent || '#6366F1'}">${brand.name}</text>
     </svg>`;
-    fs.writeFileSync(path.join(assetsDir, 'logo.svg'), logoSvgContent, 'utf8');
-    fs.writeFileSync(path.join(publicAssetsDir, 'logo.svg'), logoSvgContent, 'utf8');
-    fs.writeFileSync(path.join(assetsDir, 'logo.png'), logoSvgContent, 'utf8');
-    fs.writeFileSync(path.join(publicAssetsDir, 'logo.png'), logoSvgContent, 'utf8');
+    fs.writeFileSync(logoSvgPath, logoSvgContent, 'utf8');
+    fs.writeFileSync(publicLogoSvgPath, logoSvgContent, 'utf8');
 
     const brandOutPath = path.join(jobDir, 'brand.json');
     fs.writeFileSync(brandOutPath, JSON.stringify(brand, null, 2), 'utf8');
@@ -614,6 +647,18 @@ export async function scrapeBrand(targetUrl: string, jobId: string): Promise<Bra
     bg2: isSiteDark ? '#141418' : '#F4F4F5',
   };
 
+  const logoPngPath = path.join(assetsDir, 'logo.png');
+  const publicLogoPngPath = path.join(publicAssetsDir, 'logo.png');
+  const logoSvgPath = path.join(assetsDir, 'logo.svg');
+  const publicLogoSvgPath = path.join(publicAssetsDir, 'logo.svg');
+
+  // Try downloading official high-res 256px logo
+  const gotFavicon = await downloadOfficialFavicon(domain, logoPngPath);
+  if (gotFavicon && fs.existsSync(logoPngPath)) {
+    fs.copyFileSync(logoPngPath, publicLogoPngPath);
+    console.log(`[Playwright Ingest] 🎯 Successfully downloaded official 256px logo for ${domain}`);
+  }
+
   const logoSvgContent = isYouTube
     ? OFFICIAL_YOUTUBE_SVG
     : (extractedLogoSvg || `<svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
@@ -622,12 +667,14 @@ export async function scrapeBrand(targetUrl: string, jobId: string): Promise<Bra
               text-anchor="middle" fill="${colorKit.accent}">${inferredName}</text>
       </svg>`);
 
-  const logoSvgPath = path.join(assetsDir, 'logo.svg');
-  const publicLogoSvgPath = path.join(publicAssetsDir, 'logo.svg');
   fs.writeFileSync(logoSvgPath, logoSvgContent, 'utf8');
   fs.writeFileSync(publicLogoSvgPath, logoSvgContent, 'utf8');
-  fs.writeFileSync(path.join(assetsDir, 'logo.png'), logoSvgContent, 'utf8');
-  fs.writeFileSync(path.join(publicAssetsDir, 'logo.png'), logoSvgContent, 'utf8');
+
+  // If favicon download failed, fallback to SVG content in PNG
+  if (!fs.existsSync(logoPngPath) || fs.statSync(logoPngPath).size === 0) {
+    fs.writeFileSync(logoPngPath, logoSvgContent, 'utf8');
+    fs.writeFileSync(publicLogoPngPath, logoSvgContent, 'utf8');
+  }
 
   // ── Vision UI Analysis ────────────────────────────────────────────────────
   let uiDesc: UIDescription | null = null;
@@ -742,7 +789,7 @@ export async function scrapeBrand(targetUrl: string, jobId: string): Promise<Bra
     description: extractedDesc || `${inferredName} is a modern product trusted by millions.`,
     products: distinctProducts,
     logo: {
-      src: `jobs/${jobId}/assets/logo.svg`,
+      src: fs.existsSync(logoPngPath) ? `jobs/${jobId}/assets/logo.png` : `jobs/${jobId}/assets/logo.svg`,
       text: inferredName,
       alt: `${inferredName} Logo`,
       source: targetUrl,

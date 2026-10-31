@@ -273,9 +273,10 @@ async function main() {
     step(1, `Scrape skipped — loading existing brand.json`);
     brand = JSON.parse(fs.readFileSync(brandPath, 'utf8'));
   } else {
-    step(1, `Resolving brand tokens for ${url || name}`);
-    if (url) {
-      brand = await scrapeBrand(url, jobId);
+    const targetUrl = url || (name ? (name.includes('.') ? `https://${name}` : `https://${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`) : '');
+    step(1, `Resolving brand tokens and UI capture for ${targetUrl || name}`);
+    if (targetUrl) {
+      brand = await scrapeBrand(targetUrl, jobId);
     } else {
       const cached = getCachedBrand(name);
       if (cached) {

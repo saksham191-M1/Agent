@@ -1,5 +1,5 @@
 import React from 'react';
-import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, useCurrentFrame, useVideoConfig, Img, staticFile} from 'remotion';
 import type {Tokens} from '../types';
 import {Glyph} from './Glyph';
 import {enterSpring, scaleIn} from '../motion/presets';
@@ -14,6 +14,7 @@ interface PhoneMockupProps {
   greeting: string;
   prompt: string;
   search: string;
+  imageSrc?: string;
   navTabs?: string[];
   headerBg?: string;
   headerColor?: string;
@@ -30,6 +31,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
   greeting,
   prompt,
   search,
+  imageSrc,
   navTabs,
   headerBg,
   headerColor,
@@ -127,7 +129,36 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
           <span style={{marginLeft: 'auto', fontSize: 13, color: activeHeaderColor, opacity: 0.8}}>9:41</span>
         </div>
 
-        {/* Phone Body Content */}
+        {/* Phone Body Content: Real Interface Screenshot if available, else synthetic fallback */}
+        {imageSrc ? (
+          <div style={{position: 'relative', width: '100%', height: 'calc(100% - 52px)', overflow: 'hidden'}}>
+            <Img
+              src={staticFile(imageSrc)}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'top center',
+              }}
+            />
+            {showRipple && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '40%',
+                  left: '50%',
+                  width: 70,
+                  height: 70,
+                  borderRadius: '50%',
+                  background: `${tokens.colors.accent}44`,
+                  border: `2px solid ${tokens.colors.accent}`,
+                  transform: `translate(-50%, -50%) scale(${rippleScale})`,
+                  opacity: rippleOpacity,
+                }}
+              />
+            )}
+          </div>
+        ) : (
         <div style={{padding: 18}}>
           {screenType === 'checkout' ? (
             <div>
@@ -281,6 +312,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
             </div>
           )}
         </div>
+        )}
 
         {/* Bottom Nav Bar with Brand Nav Tabs (only when navTabs provided) */}
         {activeTabs.length > 0 && (
