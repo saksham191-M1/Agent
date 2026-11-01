@@ -1596,5 +1596,145 @@
       }
     ],
     "what_it_does": "Ad-free streaming, personalized mixes, and offline playback"
+  },
+  "netflix.com": {
+    "name": "Netflix",
+    "domain": "netflix.com",
+    "tagline": "Unlimited movies, TV shows, and more.",
+    "description": "Watch anywhere. Cancel anytime. Stream award-winning Netflix originals, movies, and TV shows in 4K HDR with Dolby Atmos.",
+    "products": [
+      "Netflix Originals",
+      "4K Ultra HD & Dolby Atmos",
+      "Offline Downloads",
+      "Multi-Device Streaming"
+    ],
+    "logo": {
+      "src": "jobs/netflix-ad-001/assets/logo.png",
+      "text": "Netflix",
+      "alt": "Netflix Logo",
+      "source": "https://netflix.com"
+    },
+    "meta": {
+      "paletteSource": "brand-tinted"
+    },
+    "colors": {
+      "accent": "#E50914",
+      "accentLight": "#FF1E27",
+      "background": "#170a0b",
+      "background2": "#0D0709",
+      "text": "#FFFFFF",
+      "muted": "#94A3B8",
+      "surface": "#1F1214",
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#94A3B8"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/netflix-ad-001/assets/studio-hero.png",
+        "alt": "Netflix 4K Streaming Showcase",
+        "source": "https://netflix.com"
+      }
+    ],
+    "claims": [
+      {
+        "id": "quality",
+        "label": "Streaming Quality",
+        "value": "4K Ultra HD & Spatial Audio",
+        "sourceUrl": "https://netflix.com"
+      },
+      {
+        "id": "access",
+        "label": "Offline Mode",
+        "value": "Download & Watch Anywhere",
+        "sourceUrl": "https://netflix.com"
+      },
+      {
+        "id": "originals",
+        "label": "Original Content",
+        "value": "Award-Winning Originals",
+        "sourceUrl": "https://netflix.com"
+      }
+    ],
+    "what_it_does": "Unlimited movies, TV shows, and award-winning originals in 4K Ultra HD"
+  },
+  "netflix": {
+    "name": "Netflix",
+    "domain": "netflix.com",
+    "tagline": "Unlimited movies, TV shows, and more.",
+    "description": "Watch anywhere. Cancel anytime. Stream award-winning Netflix originals, movies, and TV shows in 4K HDR with Dolby Atmos.",
+    "products": [
+      "Netflix Originals",
+      "4K Ultra HD & Dolby Atmos",
+      "Offline Downloads",
+      "Multi-Device Streaming"
+    ],
+    "logo": {
+      "src": "jobs/netflix-ad-001/assets/logo.png",
+      "text": "Netflix",
+      "alt": "Netflix Logo",
+      "source": "https://netflix.com"
+    },
+    "meta": {
+      "paletteSource": "brand-tinted"
+    },
+    "colors": {
+      "accent": "#E50914",
+      "accentLight": "#FF1E27",
+      "background": "#170a0b",
+      "background2": "#0D0709",
+      "text": "#FFFFFF",
+      "muted": "#94A3B8",
+      "surface": "#1F1214",
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#94A3B8"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/netflix-ad-001/assets/studio-hero.png",
+        "alt": "Netflix 4K Streaming Showcase",
+        "source": "https://netflix.com"
+      }
+    ],
+    "claims": [
+      {
+        "id": "quality",
+        "label": "Streaming Quality",
+        "value": "4K Ultra HD & Spatial Audio",
+        "sourceUrl": "https://netflix.com"
+      },
+      {
+        "id": "access",
+        "label": "Offline Mode",
+        "value": "Download & Watch Anywhere",
+        "sourceUrl": "https://netflix.com"
+      },
+      {
+        "id": "originals",
+        "label": "Original Content",
+        "value": "Award-Winning Originals",
+        "sourceUrl": "https://netflix.com"
+      }
+    ],
+    "what_it_does": "Unlimited movies, TV shows, and award-winning originals in 4K Ultra HD"
   }
 }
