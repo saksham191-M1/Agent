@@ -50,6 +50,43 @@ function parseArgs(): Record<string, string> {
 // Helpers
 // ──────────────────────────────────────────────────────────────────────────────
 
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = (hex || '').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+  const num = parseInt(full, 16);
+  if (isNaN(num)) return [99, 102, 241];
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+function deriveBrandTintedPalette(accentHex: string, mode: 'bright' | 'dark') {
+  const [r, g, b] = hexToRgb(accentHex);
+  if (mode === 'bright') {
+    const toHex = (c: number) => Math.round(255 * 0.965 + c * 0.035).toString(16).padStart(2, '0');
+    const toHex2 = (c: number) => Math.round(255 * 0.92 + c * 0.08).toString(16).padStart(2, '0');
+    return {
+      background: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
+      background2: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
+      surface: '#FFFFFF',
+      surfaceText: '#0F172A',
+      surfaceMuted: '#64748B',
+      text: '#0F172A',
+      muted: '#64748B'
+    };
+  } else {
+    const toHex = (c: number) => Math.max(6, Math.round(7 * 0.94 + c * 0.06)).toString(16).padStart(2, '0');
+    const toHex2 = (c: number) => Math.max(12, Math.round(14 * 0.90 + c * 0.10)).toString(16).padStart(2, '0');
+    return {
+      background: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
+      background2: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
+      surface: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
+      surfaceText: '#FFFFFF',
+      surfaceMuted: '#9CA3AF',
+      text: '#F9FAFB',
+      muted: '#9CA3AF'
+    };
+  }
+}
+
 const VENV_PYTHON = path.resolve(
   process.cwd(),
   '..',   // go up from remotion/ to jarvis/
@@ -235,31 +272,23 @@ async function main() {
 
   // Apply explicit CLI theme override if requested
   if (themeArg === 'light' || themeArg === 'bright') {
-    console.log(`[produce-ad] ☀️  Enforcing pure Light/Bright Mode (warm porcelain #F8F9FA, slate text #0F172A)`);
+    const accent = brand.colors?.accent || '#5E6AD2';
+    const tinted = deriveBrandTintedPalette(accent, 'bright');
+    console.log(`[produce-ad] ☀️  Enforcing Brand-Adaptive Bright Mode: bg=${tinted.background} (tinted with ${accent})`);
     brand.colors = {
-      accent: brand.colors?.accent || '#5E6AD2',
+      accent,
       accentLight: brand.colors?.accentLight || '#818CF8',
-      background: '#F8F9FA',
-      background2: '#EDF2F7',
-      text: '#0F172A',
-      muted: '#64748B',
-      surface: '#FFFFFF',
-      surfaceText: '#0F172A',
-      surfaceMuted: '#64748B'
+      ...tinted
     };
     fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
   } else if (themeArg === 'dark') {
-    console.log(`[produce-ad] 🌙 Enforcing Dark Mode (obsidian #09090B, slate surface #18181B)`);
+    const accent = brand.colors?.accent || '#6366F1';
+    const tinted = deriveBrandTintedPalette(accent, 'dark');
+    console.log(`[produce-ad] 🌙 Enforcing Brand-Adaptive Dark Mode: bg=${tinted.background} (tinted with ${accent})`);
     brand.colors = {
-      accent: brand.colors?.accent || '#6366F1',
+      accent,
       accentLight: brand.colors?.accentLight || '#818CF8',
-      background: '#09090B',
-      background2: '#18181B',
-      text: '#F9FAFB',
-      muted: '#9CA3AF',
-      surface: '#18181B',
-      surfaceText: '#FFFFFF',
-      surfaceMuted: '#6B7280'
+      ...tinted
     };
     fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
   }

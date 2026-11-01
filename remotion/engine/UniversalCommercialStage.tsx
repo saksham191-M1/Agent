@@ -173,11 +173,11 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   // 2. DEVELOPER & SAAS ARCHETYPE (3D Porcelain Spatial Stage)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'developer_saas') {
-    const isLight = spec?.palette?.isLightTheme || brand.colors?.background === '#F8F9FA' || brand.colors?.background === '#FAF9F5';
-    const stageBg = isLight ? '#F8F9FA' : '#0A0E17';
+    const isLight = spec?.palette?.isLightTheme ?? (brand.colors?.background ? brand.colors.background.toLowerCase() !== '#000000' && !brand.colors.background.toLowerCase().startsWith('#0') && !brand.colors.background.toLowerCase().startsWith('#1') : false);
+    const stageBg = brand.colors?.background || (isLight ? '#FAF9F5' : '#0A0E17');
     const textPrimary = isLight ? '#0F172A' : '#FFFFFF';
     const textSecondary = isLight ? '#64748B' : '#94A3B8';
-    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)';
+    const cardBg = isLight ? (brand.colors?.surface || '#FFFFFF') : (brand.colors?.surface || 'rgba(255, 255, 255, 0.05)');
     const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1.5px solid rgba(255, 255, 255, 0.12)';
 
     const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
@@ -297,7 +297,7 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   // 3. UNIVERSAL BRAND HERO & ALL OTHER CATEGORIES (The Bulletproof Engine)
   // ──────────────────────────────────────────────────────────────────────────
   const isLight = spec?.palette?.isLightTheme ?? (brand.colors?.background ? brand.colors.background.toLowerCase() !== '#000000' && brand.colors.background.toLowerCase() !== '#09090b' && brand.colors.background.toLowerCase() !== '#0a0e17' : false);
-  const heroBg = isLight ? (brand.colors?.background || '#F8F9FA') : '#0A0E17';
+  const heroBg = brand.colors?.background || (isLight ? '#FAF9F5' : '#0A0E17');
   const heroCardBg = isLight ? '#FFFFFF' : '#121724';
   const heroTextPrimary = isLight ? '#0F172A' : '#FFFFFF';
   const heroTextSecondary = isLight ? '#64748B' : '#94A3B8';
