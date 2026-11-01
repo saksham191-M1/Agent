@@ -124,7 +124,7 @@
           "technical",
           "minimal"
         ],
-        "vo_instruction": "State developer frustration or benchmark latency problem with surgical precision."
+        "vo_instruction": "State the core problem, friction, or cognitive load with precision."
       },
       {
         "role": "demo",
@@ -137,7 +137,7 @@
           "technical",
           "smooth"
         ],
-        "vo_instruction": "Walk through the CLI command, API snippet, or terminal deployment workflow."
+        "vo_instruction": "Demonstrate the product's actual superpower in action\u2014writing, coding, reasoning, or analyzing complex work."
       },
       {
         "role": "proof",
@@ -150,7 +150,7 @@
           "minimal",
           "punchy"
         ],
-        "vo_instruction": "State concrete performance metric, global edge count, or active production scale."
+        "vo_instruction": "State verified capability, context window, or core differentiator without inventing numbers."
       },
       {
         "role": "cta",
@@ -162,7 +162,7 @@
           "minimal",
           "technical"
         ],
-        "vo_instruction": "Direct developer call to action: install via npm/brew or read the documentation."
+        "vo_instruction": "Direct, clear call to action to start for free and visit the official website."
       }
     ]
   },

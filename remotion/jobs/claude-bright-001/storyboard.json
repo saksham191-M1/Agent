@@ -7,9 +7,9 @@
       "role": "hook",
       "source": "motion-graphic",
       "visual": "hero-type",
-      "headline": "LATENCY KILLS",
-      "subline": "Developers waste seconds waiting on flaky AI prompts, throttling productivity.",
-      "onScreenText": "Dark tech lab backdrop with neon",
+      "headline": "OVERWHELMED BY DATA",
+      "subline": "Complex projects demand a partner that can handle massive context without slowing",
+      "onScreenText": "A sleek, dark‑mode workspace with floating",
       "dialogue": "",
       "sfx": [
         {
@@ -32,10 +32,31 @@
       "t1": 7.5,
       "role": "feature",
       "source": "motion-graphic",
+      "visual": "split",
+      "headline": "WRITE CODE ANALYZE",
+      "subline": "Claude writes, debugs, and analyzes in real time, turning a 200K token",
+      "onScreenText": "Left panel shows a long markdown",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "cross_zoom",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 7.5,
+      "t1": 11.5,
+      "role": "feature",
+      "source": "motion-graphic",
       "visual": "browser",
-      "headline": "ONE LINE DEPLOY",
-      "subline": "Run a single CLI command, paste the API key, and Claude spins",
-      "onScreenText": "Clean modern UI showing a terminal",
+      "headline": "ARTIFACTS GUARANTEED",
+      "subline": "Trusted by professionals, Claude delivers artifact generation and flawless reasoning across every",
+      "onScreenText": "Desktop browser view of Claude's dashboard",
       "dialogue": "",
       "sfx": [
         {
@@ -53,41 +74,15 @@
       "camera": null
     },
     {
-      "n": 3,
-      "t0": 7.5,
-      "t1": 11.5,
-      "role": "feature",
-      "source": "motion-graphic",
-      "visual": "browser",
-      "headline": "200K TOKENS",
-      "subline": "Over 200K tokens per request, zero‑config scaling, and real‑time analysis across every",
-      "onScreenText": "Animated metric overlay on the dashboard:",
-      "dialogue": "",
-      "sfx": [
-        {
-          "t": 0.1,
-          "type": "pop",
-          "gain": 0.85
-        },
-        {
-          "t": 0.9,
-          "type": "click",
-          "gain": 0.8
-        }
-      ],
-      "transitionOut": "cross_zoom",
-      "camera": null
-    },
-    {
       "n": 4,
       "t0": 11.5,
       "t1": 15,
       "role": "cta",
       "source": "motion-graphic",
       "visual": "cta",
-      "headline": "GET STARTED",
-      "subline": "Install Claude via npm or brew now, and read the docs to",
-      "onScreenText": "Brand lockup with Claude logo, npm",
+      "headline": "START FOR FREE",
+      "subline": "Start for free today at claude.ai and unleash the power of limitless",
+      "onScreenText": "Centered product logo with a clean",
       "dialogue": "",
       "sfx": [
         {

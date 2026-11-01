@@ -7,7 +7,7 @@ import storyboardData from '../storyboard.json';
 const Scene: React.FC = () => (
   <UniversalCommercialStage
     jobId="claude-bright-001"
-    archetype="universal_brand_hero"
+    archetype="developer_saas"
     brand={brandData as any}
     spec={specData as any}
     storyboard={storyboardData as any}

@@ -16,51 +16,53 @@
       ],
       "effect": "phrase_flash",
       "words": [
-        "LATENCY KILLS",
+        "OVERWHELMED BY DATA",
         "WRITING, CODE, REASONING, AND LONG DOCUMENTS"
       ],
-      "text": "LATENCY KILLS",
-      "subtext": "Developers waste seconds waiting on flaky AI prompts, throttling productivity.",
+      "text": "OVERWHELMED BY DATA",
+      "subtext": "Complex projects demand a partner that can handle massive context without slowin",
       "fontSize": 96
     },
     {
-      "id": "node_browser_1",
-      "type": "browser_mockup",
+      "id": "node_bento_1",
+      "type": "bento_grid",
       "position3D": [
         0,
-        10,
-        60
+        0,
+        90
       ],
       "rotationDeg": [
-        16,
-        -10,
+        14,
+        -8,
         0
       ],
-      "title": "Run a single CLI command, paste the API key, and Claude spins up instantly on the global edge",
-      "detail": "Writing, code, reasoning, and long documents.",
-      "location": "claude.ai",
-      "imageSrc": "jobs/claude-bright-001/assets/studio-hero.png",
+      "columns": 2,
       "cards": [
         {
-          "label": "Interactive Artifacts Canvas",
-          "detail": "Writing, code, reasoning, and long documents.",
-          "action": "Open →",
-          "icon": "▶"
+          "id": "bento_0",
+          "title": "Interactive Artifacts Canvas",
+          "subtitle": "Claude writes, debugs, and analyzes in r",
+          "icon": "🛍",
+          "metric": "10x faster",
+          "colSpan": 2
         },
         {
-          "label": "Nuanced Writing & Editing",
-          "detail": "Writing, code, reasoning, and long documents.",
-          "action": "Open →",
-          "icon": "🎬"
+          "id": "bento_1",
+          "title": "Nuanced Writing & Editing",
+          "subtitle": "Claude writes, debugs, and analyzes in r",
+          "icon": "❤️",
+          "metric": "0ms latency",
+          "colSpan": 1
         },
         {
-          "label": "Full-Stack Code Generation",
-          "detail": "Writing, code, reasoning, and long documents.",
-          "action": "Open →",
-          "icon": "⭐"
+          "id": "bento_2",
+          "title": "Full-Stack Code Generation",
+          "subtitle": "Claude writes, debugs, and analyzes in r",
+          "icon": "🎁",
+          "metric": "99.9% uptime",
+          "colSpan": 1
         }
-      ],
-      "showCursor": true
+      ]
     },
     {
       "id": "node_browser_2",
@@ -75,7 +77,7 @@
         -10,
         0
       ],
-      "title": "Over 200K tokens per request, zero‑config scaling, and real‑time analysis across every region",
+      "title": "Trusted by professionals, Claude delivers artifact generation and flawless reasoning across every workflow",
       "detail": "Writing, code, reasoning, and long documents.",
       "location": "claude.ai",
       "imageSrc": "jobs/claude-bright-001/assets/studio-hero.png",
@@ -84,19 +86,19 @@
           "label": "200K Context Document Analysis",
           "detail": "Writing, code, reasoning, and long documents.",
           "action": "Open →",
-          "icon": "▶"
+          "icon": "🛍"
         },
         {
           "label": "Interactive Artifacts Canvas",
           "detail": "Writing, code, reasoning, and long documents.",
           "action": "Open →",
-          "icon": "🎬"
+          "icon": "❤️"
         },
         {
           "label": "Nuanced Writing & Editing",
           "detail": "Writing, code, reasoning, and long documents.",
           "action": "Open →",
-          "icon": "⭐"
+          "icon": "🎁"
         }
       ],
       "showCursor": true
@@ -111,12 +113,12 @@
       ],
       "effect": "word_carousel",
       "words": [
-        "GET STARTED",
+        "START FOR FREE",
         "CLAUDE",
-        "GET STARTED"
+        "START FOR FREE"
       ],
-      "text": "GET STARTED",
-      "subtext": "Install Claude via npm or brew now, and read the docs to unleash AI‑powered writ",
+      "text": "START FOR FREE",
+      "subtext": "Start for free today at claude.ai and unleash the power of limitless writing and",
       "fontSize": 88
     }
   ]
