@@ -93,9 +93,24 @@ function writeSceneEntry(jobId: string, brand: BrandJson, archetype: VisualArche
   const scenesDir = path.join(jobDir, 'scenes');
   fs.mkdirSync(scenesDir, {recursive: true});
 
-  const tsx = generateArchetypeScene(jobId, brand, archetype);
+  const tsx = `import React from 'react';
+import {UniversalCommercialStage} from '../../../engine/UniversalCommercialStage';
+import brandData from '../brand.json';
+import specData from '../spec.json';
+
+const Scene: React.FC = () => (
+  <UniversalCommercialStage
+    jobId="${jobId}"
+    archetype="${archetype}"
+    brand={brandData as any}
+    spec={specData as any}
+  />
+);
+
+export default Scene;
+`;
   fs.writeFileSync(path.join(scenesDir, 'index.tsx'), tsx, 'utf8');
-  console.log(`[produce-ad] ✅ scenes/index.tsx written (${archetype} visual archetype)`);
+  console.log(`[produce-ad] ✅ scenes/index.tsx written (Universal Commercial Stage: ${archetype})`);
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -188,7 +203,7 @@ async function main() {
   }
   console.log(`[produce-ad] Brand: ${brand.name} (${brand.domain}) accent=${brand.colors.accent}`);
 
-  const selectedArchetype = detectArchetype(name, url, brand, templateArg);
+  let selectedArchetype = detectArchetype(name, url, brand, templateArg);
   banner(`🎨 VISUAL ARCHETYPE SELECTED: [${selectedArchetype.toUpperCase()}] for ${brand.name || name}`);
 
   // Apply explicit CLI theme override if requested
@@ -271,6 +286,11 @@ async function main() {
   const actualStoryboardPath = (skipBrain && fs.existsSync(opusStoryboardPath)) ? opusStoryboardPath : storyboardPath;
   const storyboard = JSON.parse(fs.readFileSync(actualStoryboardPath, 'utf8'));
   console.log(`[produce-ad] ✅ Storyboard: ${storyboard.scenes?.length} scenes, template="${storyboard.selected_template}"`);
+
+  if (storyboard.visual_archetype) {
+    selectedArchetype = detectArchetype(name, url, brand, storyboard.visual_archetype);
+    console.log(`[produce-ad] 🤖 LLM Director refined archetype to: [${selectedArchetype.toUpperCase()}]`);
+  }
 
   // ─────────────────────────────────────────────────────────────────────
   // Step 3: Assemble scenes → ui_tree.json + spec.json

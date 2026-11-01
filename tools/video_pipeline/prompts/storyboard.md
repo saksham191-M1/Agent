@@ -25,12 +25,26 @@ Your task is to craft a high-impact, brand-authentic video ad storyboard based o
    - Select motion profile matching the product tone: `playful`, `premium`, `technical`, `aggressive`, `minimal`, `smooth`, `punchy`.
    - Select smooth cinematic transitions: `carousel_glide`, `cross_zoom`, `wipe`, `flip`.
 
+## 5. Visual Archetype Resource Catalog
+Select the single best `visual_archetype` from our design system menu for this product:
+- `audio_music`: Music, podcasts, audiobooks, sound tools. (Brutalist kinetic typography slam, dual marquee ribbons, karaoke lyrics).
+- `video_streaming`: OTT, movies, live sports, gaming streams. (Cinematic arena letterbox flares, 3D curved billboard, 4K Dolby Atmos badge).
+- `ecommerce_delivery`: Food delivery, quick commerce, grocery, retail. (Rapid 10-min hook, 3D mobile mockup, live GPS delivery route polyline & timer).
+- `fintech_security`: Stock brokers, trading, crypto, payments, banking, wealth. (Obsidian glassmorphism, live SVG bezier profit chart, 256-bit vault cards).
+- `education_gamified`: EdTech, language learning, skill training, quizzes. (30-day streak fire, interactive 3D quiz card, XP leaderboard progress).
+- `fitness_health`: Fitness apps, gym, biometrics, wearables, athletics. (High-octane biometric pulse, live BPM heart-rate, GPS activity card, calorie ring burst).
+- `travel_hospitality`: Hotels, homestays, flights, vacation rentals, tourism. (Wanderlust hook, 3D luxury property showcase, superhost badge, curated stays).
+- `social_community`: Chat, messaging, forums, dating, social networks. (3D floating haptic chat stream with reaction emojis, live active member counter).
+- `developer_saas`: Developer tools, cloud infrastructure, APIs, DevOps, IDEs. (Porcelain 3D spatial stage, continuous orbital pan, command palette, syntax typing).
+- `universal_brand_hero`: For literally ANY other product, luxury goods, hardware, automotive, or unclassified brands. (High-end 3D metallic spotlight showcase, brand accent flare, Swiss display typography).
+
 ## Required JSON Schema
 Return a JSON object conforming to:
 ```json
 {
   "product_name": "Product Name",
   "selected_template": "Name of Narrative Arc",
+  "visual_archetype": "audio_music | video_streaming | ecommerce_delivery | fintech_security | education_gamified | fitness_health | travel_hospitality | social_community | developer_saas | universal_brand_hero",
   "narrative_type": "id_of_narrative_arc",
   "matched_opus_category": "MOTION",
   "scene_count": 4,

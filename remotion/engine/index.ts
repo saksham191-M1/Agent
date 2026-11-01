@@ -48,6 +48,8 @@ export * from './effectcraft/ecproj-builder';
 // Software Walkthrough Engine Subsystem (Screen Studio / Arcade Mode)
 export * from './walkthrough/types';
 export * from './walkthrough/auto-zoom';
+export {UniversalCommercialStage} from './UniversalCommercialStage';
+export type {UniversalCommercialStageProps} from './UniversalCommercialStage';
 export * from './walkthrough/motor-physics';
 export * from './walkthrough/voice-aligner';
 export * from './walkthrough/WalkthroughViewport';

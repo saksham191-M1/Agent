@@ -107,6 +107,7 @@ class StoryboardDirectorSpec(BaseModel):
     product_name: str
     narrative_type: str
     selected_template: Optional[str] = Field(default=None, description="Template name or narrative title")
+    visual_archetype: Optional[str] = Field(default=None, description="Selected visual archetype from design menu")
     matched_opus_category: Optional[str] = Field(default="MOTION", description="Primary opus category")
     aesthetic: Optional[Dict[str, Any]] = Field(default=None, description="Brand visual aesthetic parameters")
     ml_match: Optional[Dict[str, Any]] = Field(default=None, description="ML matching metadata")

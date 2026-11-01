@@ -1,0 +1,307 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig, Img, staticFile} from 'remotion';
+import type {BrandJson} from './types';
+import type {VisualArchetype} from '../scripts/archetypes/types';
+import {KINETIC_SPRING_CONFIG} from './motion/physics';
+
+const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const MONO = 'JetBrains Mono, Menlo, Monaco, Consolas, monospace';
+
+export interface UniversalCommercialStageProps {
+  jobId: string;
+  archetype?: VisualArchetype;
+  brand: BrandJson;
+  spec?: any;
+}
+
+export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> = ({
+  jobId,
+  archetype = 'universal_brand_hero',
+  brand,
+  spec,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  const t = frame / durationInFrames; // 0.0 to 1.0 (continuous 15-16s)
+
+  const accent = brand.colors?.accent || '#3B82F6';
+  const brandName = brand.name || 'Brand';
+  const domain = brand.domain || 'getstarted.com';
+  const tagline = brand.tagline || `${brandName} — Built for what's next.`;
+  const description = brand.description || `Discover the power of ${brandName}.`;
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // 1. AUDIO & MUSIC ARCHETYPE (Spotify Wrapped Style)
+  // ──────────────────────────────────────────────────────────────────────────
+  if (archetype === 'audio_music') {
+    const bassHit = (t > 0.04 && t < 0.08) || (t > 0.24 && t < 0.28) || (t > 0.50 && t < 0.54) || (t > 0.76 && t < 0.80);
+    const shakeX = bassHit ? Math.sin(frame * 1.5) * 8 : 0;
+    const shakeY = bassHit ? Math.cos(frame * 1.5) * 6 : 0;
+
+    const word1 = spring({frame: frame - 0, fps, config: {damping: 12, stiffness: 220}});
+    const word2 = spring({frame: frame - 28, fps, config: {damping: 12, stiffness: 220}});
+    const word3 = spring({frame: frame - 56, fps, config: {damping: 12, stiffness: 220}});
+    const word4 = spring({frame: frame - 84, fps, config: {damping: 12, stiffness: 220}});
+    const beat1Exit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+    const beat2Enter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const beat2Exit = t > 0.47 ? interpolate(t, [0.47, 0.50], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const marqueeLeft = (frame * 6) % 1080;
+    const marqueeRight = (frame * 5) % 1080;
+    const statCounter = Math.round(interpolate(t, [0.26, 0.44], [0, 84200], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+
+    const beat3Enter = spring({frame: frame - Math.round(0.50 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const beat3Exit = t > 0.73 ? interpolate(t, [0.73, 0.76], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const lyric1Active = t >= 0.51 && t < 0.59;
+    const lyric2Active = t >= 0.59 && t < 0.67;
+    const lyric3Active = t >= 0.67 && t < 0.76;
+
+    const beat4Enter = spring({frame: frame - Math.round(0.76 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
+
+    return (
+      <div
+        style={{
+          width: 1080,
+          height: 1920,
+          position: 'relative',
+          backgroundColor: t >= 0.76 ? accent : '#000000',
+          overflow: 'hidden',
+          fontFamily: SANS,
+          transform: `translate(${shakeX}px, ${shakeY}px)`,
+        }}
+      >
+        {t < 0.25 && (
+          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 48px', opacity: beat1Exit, backgroundColor: '#000000'}}>
+            <div style={{fontSize: 26, fontWeight: 800, letterSpacing: '0.2em', color: accent, marginBottom: 40, textTransform: 'uppercase'}}>
+              ● {brandName.toUpperCase()} WRAPPED MOTION
+            </div>
+            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', transform: `translateX(${(1 - word1) * -80}px)`, opacity: word1}}>NO LIMITS.</div>
+            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: accent, marginTop: 16, transform: `translateX(${(1 - word2) * 80}px)`, opacity: word2}}>ZERO ADS.</div>
+            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', marginTop: 16, transform: `translateX(${(1 - word3) * -80}px)`, opacity: word3}}>YOUR TRACKS.</div>
+            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', marginTop: 16, backgroundColor: accent, color: '#000000', display: 'inline-block', padding: '0 16px', transform: `scale(${word4})`, opacity: word4}}>RIGHT NOW.</div>
+          </div>
+        )}
+        {t >= 0.25 && t < 0.50 && (
+          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '80px 0', opacity: interpolate(beat2Enter, [0, 1], [0, 1]) * beat2Exit, backgroundColor: '#0B0F19'}}>
+            <div style={{whiteSpace: 'nowrap', overflow: 'hidden', backgroundColor: accent, padding: '16px 0', transform: 'rotate(-2deg) scale(1.04)'}}>
+              <div style={{fontSize: 32, fontWeight: 900, color: '#000000', letterSpacing: '0.08em', transform: `translateX(-${marqueeLeft}px)`}}>
+                DISCOVER WEEKLY • DAILY MIX 1 • DAILY MIX 2 • RELEASE RADAR • TOP 50 GLOBAL • TODAY'S TOP HITS •
+              </div>
+            </div>
+            <div style={{padding: '0 56px'}}>
+              <div style={{fontSize: 22, fontWeight: 800, color: accent, letterSpacing: '0.15em', marginBottom: 12}}>YOUR AUDIO JOURNEY</div>
+              <div style={{fontSize: 140, fontWeight: 900, lineHeight: 0.88, letterSpacing: '-0.06em', color: '#FFFFFF'}}>{statCounter.toLocaleString()}</div>
+              <div style={{fontSize: 36, fontWeight: 800, color: '#94A3B8', marginTop: 16}}>MINUTES STREAMED THIS YEAR</div>
+              <div style={{display: 'inline-block', marginTop: 28, padding: '12px 28px', borderRadius: 999, backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `1.5px solid ${accent}`, color: accent, fontSize: 22, fontWeight: 800}}>
+                ★ TOP 0.1% GLOBAL LISTENER
+              </div>
+            </div>
+            <div style={{whiteSpace: 'nowrap', overflow: 'hidden', backgroundColor: '#FFFFFF', padding: '16px 0', transform: 'rotate(2deg) scale(1.04)'}}>
+              <div style={{fontSize: 32, fontWeight: 900, color: '#000000', letterSpacing: '0.08em', transform: `translateX(${marqueeRight - 500}px)`}}>
+                100M+ SONGS • LOSSLESS AUDIO • DOLBY ATMOS • PODCASTS • HI-FI STREAMING •
+              </div>
+            </div>
+          </div>
+        )}
+        {t >= 0.50 && t < 0.76 && (
+          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', backgroundColor: '#111827', opacity: interpolate(beat3Enter, [0, 1], [0, 1]) * beat3Exit}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 60}}>
+              <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: accent, boxShadow: `0 0 16px ${accent}`}} />
+              <span style={{fontSize: 22, fontWeight: 800, color: accent, letterSpacing: '0.12em'}}>LIVE SYNCED LYRICS</span>
+            </div>
+            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric1Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)', transform: `scale(${lyric1Active ? 1.04 : 1.0})`, marginBottom: 44}}>
+              "Turn the volume all the way up."
+            </div>
+            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric2Active ? accent : 'rgba(255,255,255,0.2)', transform: `scale(${lyric2Active ? 1.04 : 1.0})`, marginBottom: 44}}>
+              "Every beat tailored to your mind."
+            </div>
+            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric3Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)', transform: `scale(${lyric3Active ? 1.04 : 1.0})`}}>
+              "Soundtrack every single moment."
+            </div>
+          </div>
+        )}
+        {t >= 0.76 && (
+          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '96px 64px 80px', backgroundColor: accent, opacity: interpolate(beat4Enter, [0, 1], [0, 1])}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <span style={{fontSize: 28, fontWeight: 900, color: '#000000', letterSpacing: '0.04em'}}>{brandName.toUpperCase()} PREMIUM</span>
+              <span style={{fontSize: 18, fontWeight: 900, color: '#FFFFFF', backgroundColor: '#000000', padding: '8px 18px', borderRadius: 999}}>FREE FOREVER</span>
+            </div>
+            <div>
+              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 48, padding: 16}}>
+                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
+              </div>
+              <div style={{fontSize: 110, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: '#000000'}}>READY TO LISTEN?</div>
+              <div style={{fontSize: 32, fontWeight: 700, lineHeight: 1.3, color: '#000000', marginTop: 24, maxWidth: 820}}>
+                Join over 600 million people streaming without limits.
+              </div>
+            </div>
+            <div>
+              <div style={{width: '100%', padding: '30px 0', backgroundColor: '#000000', color: accent, borderRadius: 24, fontSize: 32, fontWeight: 900, textAlign: 'center', letterSpacing: '0.08em', boxShadow: '0 20px 40px rgba(0,0,0,0.25)'}}>
+                START FREE NOW →
+              </div>
+              <div style={{textAlign: 'center', marginTop: 24, fontSize: 22, fontWeight: 700, color: '#000000'}}>{domain} • Terms apply</div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // 2. DEVELOPER & SAAS ARCHETYPE (3D Porcelain Spatial Stage)
+  // ──────────────────────────────────────────────────────────────────────────
+  if (archetype === 'developer_saas') {
+    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
+    const barEnter = spring({frame: frame - 6, fps, config: KINETIC_SPRING_CONFIG});
+    const barExit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+    const mockupEnter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const mockupExit = t > 0.49 ? interpolate(t, [0.49, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const orbitX = interpolate(t, [0.25, 0.52], [14, 8], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const orbitY = interpolate(t, [0.25, 0.52], [-18, -4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+    const bentoEnter = spring({frame: frame - Math.round(0.52 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const bentoExit = t > 0.75 ? interpolate(t, [0.75, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const liveCounter = Math.round(interpolate(t, [0.54, 0.72], [10, 250], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+
+    const outroEnter = spring({frame: frame - Math.round(0.78 * durationInFrames), fps, config: {damping: 15, stiffness: 180}});
+
+    return (
+      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: '#F8F9FA', overflow: 'hidden', fontFamily: SANS}}>
+        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
+          {t < 0.25 && (
+            <div style={{position: 'absolute', width: 860, opacity: barEnter * barExit, transform: `translateY(${(1 - barEnter) * 60}px)`, backgroundColor: '#FFFFFF', borderRadius: 24, padding: '24px 32px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 30px 70px -15px rgba(0,0,0,0.12)'}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+                <div style={{width: 48, height: 48, borderRadius: 12, backgroundColor: `${accent}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 22, fontWeight: 900}}>⌘</div>
+                <div style={{flex: 1}}>
+                  <div style={{fontSize: 28, fontWeight: 700, color: '#0F172A'}}>Instant Software Intelligence</div>
+                  <div style={{fontSize: 18, color: '#64748B', marginTop: 4, fontFamily: MONO}}>Querying production cluster...</div>
+                </div>
+                <div style={{padding: '8px 18px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 16, fontWeight: 700}}>READY</div>
+              </div>
+            </div>
+          )}
+          {t >= 0.25 && t < 0.52 && (
+            <div style={{position: 'absolute', width: 900, opacity: mockupEnter * mockupExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
+              <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '28px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 40px 90px -20px rgba(0,0,0,0.18)'}}>
+                <div style={{width: '100%', height: 480, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
+                  <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
+                </div>
+              </div>
+            </div>
+          )}
+          {t >= 0.52 && t < 0.78 && (
+            <div style={{position: 'absolute', width: 880, opacity: bentoEnter * bentoExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
+              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
+                <div style={{gridColumn: 'span 2', backgroundColor: '#FFFFFF', borderRadius: 28, padding: '36px 40px', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1)', transform: 'translateZ(140px)'}}>
+                  <div style={{fontSize: 34, fontWeight: 800, color: '#0F172A'}}>Automated CI/CD & Deployments</div>
+                </div>
+                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1px solid rgba(0,0,0,0.08)', transform: 'translateZ(190px)'}}>
+                  <div style={{fontSize: 68, fontWeight: 900, color: '#0F172A'}}>{liveCounter}k+</div>
+                  <div style={{fontSize: 18, color: accent, fontWeight: 600}}>● Deployments / sec</div>
+                </div>
+                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1px solid rgba(0,0,0,0.08)', transform: 'translateZ(90px)'}}>
+                  <div style={{fontSize: 68, fontWeight: 900, color: accent}}>5M+</div>
+                  <div style={{fontSize: 18, color: '#64748B', fontWeight: 600}}>Active Engineers</div>
+                </div>
+              </div>
+            </div>
+          )}
+          {t >= 0.78 && (
+            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', opacity: outroEnter}}>
+              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#FFFFFF', boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 12}}>
+                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 110, height: 110, objectFit: 'contain'}} />
+              </div>
+              <div style={{fontSize: 88, fontWeight: 900, color: '#0F172A', marginBottom: 16}}>{brandName}</div>
+              <div style={{fontSize: 32, fontWeight: 500, color: '#64748B', maxWidth: 680, marginBottom: 44}}>{tagline}</div>
+              <div style={{padding: '24px 64px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 30, fontWeight: 700}}>START BUILDING FREE →</div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // 3. UNIVERSAL BRAND HERO & ALL OTHER CATEGORIES (The Bulletproof Engine)
+  // ──────────────────────────────────────────────────────────────────────────
+  const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
+  const hookEnter = spring({frame: frame - 4, fps, config: {damping: 12, stiffness: 200}});
+  const hookExit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+
+  const showcaseEnter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+  const showcaseExit = t > 0.49 ? interpolate(t, [0.49, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+  const orbitX = interpolate(t, [0.25, 0.52], [12, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const orbitY = interpolate(t, [0.25, 0.52], [-16, 4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  const bentoEnter = spring({frame: frame - Math.round(0.52 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+  const bentoExit = t > 0.74 ? interpolate(t, [0.74, 0.77], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+  const liveMetricCounter = Math.round(interpolate(t, [0.54, 0.72], [10, 99], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+
+  const outroEnter = spring({frame: frame - Math.round(0.77 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
+
+  return (
+    <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: '#0A0E17', overflow: 'hidden', fontFamily: SANS}}>
+      <div style={{position: 'absolute', top: '-15%', left: '50%', transform: 'translateX(-50%)', width: 960, height: 960, borderRadius: '50%', background: `radial-gradient(circle, ${accent}26 0%, rgba(10,14,23,0) 70%)`}} />
+      <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
+        {t < 0.25 && (
+          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: hookEnter * hookExit}}>
+            <div style={{alignSelf: 'flex-start', padding: '10px 24px', borderRadius: 999, backgroundColor: `${accent}22`, border: `1.5px solid ${accent}`, color: accent, fontSize: 20, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 36, textTransform: 'uppercase'}}>
+              ● OFFICIAL SPOTLIGHT
+            </div>
+            <div style={{fontSize: 96, fontWeight: 900, lineHeight: 0.96, color: '#FFFFFF', letterSpacing: '-0.04em'}}>{brandName.toUpperCase()}</div>
+            <div style={{fontSize: 54, fontWeight: 800, lineHeight: 1.15, color: accent, marginTop: 20, maxWidth: 900}}>{tagline}</div>
+            <div style={{fontSize: 28, fontWeight: 500, lineHeight: 1.4, color: '#94A3B8', marginTop: 28, maxWidth: 820}}>{description}</div>
+          </div>
+        )}
+        {t >= 0.25 && t < 0.52 && (
+          <div style={{position: 'absolute', width: 900, opacity: showcaseEnter * showcaseExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
+            <div style={{backgroundColor: '#121724', borderRadius: 36, padding: '32px', border: '1.5px solid rgba(255,255,255,0.1)', boxShadow: `0 40px 100px -20px rgba(0,0,0,0.8), 0 0 40px ${accent}22`}}>
+              <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                  <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#EF4444'}} />
+                  <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
+                  <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#10B981'}} />
+                  <span style={{marginLeft: 14, fontSize: 16, color: '#94A3B8', fontFamily: MONO}}>{domain}</span>
+                </div>
+                <div style={{padding: '6px 16px', borderRadius: 999, backgroundColor: `${accent}22`, color: accent, fontSize: 14, fontWeight: 800}}>LIVE EXPERIENCE</div>
+              </div>
+              <div style={{width: '100%', height: 520, borderRadius: 20, overflow: 'hidden', position: 'relative', border: '1px solid rgba(255,255,255,0.08)'}}>
+                <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
+              </div>
+            </div>
+          </div>
+        )}
+        {t >= 0.52 && t < 0.77 && (
+          <div style={{position: 'absolute', width: 880, opacity: bentoEnter * bentoExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
+            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
+              <div style={{gridColumn: 'span 2', backgroundColor: '#121724', borderRadius: 32, padding: '40px 44px', border: '1.5px solid rgba(255,255,255,0.08)', transform: 'translateZ(140px)'}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em'}}>CORE VALUE</div>
+                <div style={{fontSize: 36, fontWeight: 900, color: '#FFFFFF', marginTop: 8}}>Designed for Seamless Perfection</div>
+              </div>
+              <div style={{backgroundColor: '#121724', borderRadius: 28, padding: '36px', border: '1.5px solid rgba(255,255,255,0.08)', transform: 'translateZ(190px)'}}>
+                <div style={{fontSize: 18, fontWeight: 700, color: '#94A3B8'}}>SATISFACTION SCORE</div>
+                <div style={{fontSize: 68, fontWeight: 900, color: '#FFFFFF', marginTop: 14}}>{liveMetricCounter}%+</div>
+              </div>
+              <div style={{backgroundColor: '#121724', borderRadius: 28, padding: '36px', border: '1.5px solid rgba(255,255,255,0.08)', transform: 'translateZ(90px)'}}>
+                <div style={{fontSize: 18, fontWeight: 700, color: '#94A3B8'}}>GLOBAL PRESENCE</div>
+                <div style={{fontSize: 68, fontWeight: 900, color: accent, marginTop: 14}}>GLOBAL</div>
+              </div>
+            </div>
+          </div>
+        )}
+        {t >= 0.77 && (
+          <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', opacity: outroEnter}}>
+            <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#121724', border: `2.5px solid ${accent}`, boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 16}}>
+              <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
+            </div>
+            <div style={{fontSize: 88, fontWeight: 900, letterSpacing: '-0.04em', color: '#FFFFFF', marginBottom: 16}}>{brandName}</div>
+            <div style={{fontSize: 32, fontWeight: 500, color: '#94A3B8', maxWidth: 720, marginBottom: 44}}>{tagline}</div>
+            <div style={{padding: '24px 64px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 30, fontWeight: 800}}>EXPERIENCE NOW →</div>
+            <div style={{fontSize: 24, color: '#64748B', fontWeight: 600, marginTop: 20}}>{domain}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
