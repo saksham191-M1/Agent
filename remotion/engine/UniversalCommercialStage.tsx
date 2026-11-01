@@ -170,30 +170,15 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 2. DEVELOPER & SAAS ARCHETYPE (3D Porcelain Spatial Stage / Hybrid Contrast)
+  // 2. DEVELOPER & SAAS ARCHETYPE (3D Porcelain Spatial Stage)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'developer_saas') {
-    const isHybrid = (brand as any).themeMode === 'hybrid' || (brand.colors as any)?.themeMode === 'hybrid' || (brand.colors?.background === '#090D16' && brand.colors?.background2 === '#FAF9F5');
-    const isLightOnly = !isHybrid && (spec?.palette?.isLightTheme || brand.colors?.background === '#F8F9FA' || brand.colors?.background === '#FAF9F5');
-
-    // Dynamic Hybrid Stage Background:
-    // Scene 1 (t < 0.25): Dark Obsidian (#0A0E17) - Tense, high stakes problem
-    // Scene 2 & 3 (0.25 <= t < 0.78): Warm Porcelain (#FAF9F5) - Luminous clarity & solution
-    // Scene 4 (t >= 0.78): Deep Slate (#0A0E17) - Premium contrast resolution
-    const stageBg = isHybrid 
-      ? (t < 0.25 ? '#0A0E17' : (t < 0.78 ? '#FAF9F5' : '#0A0E17'))
-      : (isLightOnly ? '#F8F9FA' : '#0A0E17');
-
-    const s1TextPrimary = (isHybrid || !isLightOnly) ? '#FFFFFF' : '#0F172A';
-    const s1TextSecondary = (isHybrid || !isLightOnly) ? '#94A3B8' : '#64748B';
-    const s1CardBg = (isHybrid || !isLightOnly) ? 'rgba(255, 255, 255, 0.05)' : '#FFFFFF';
-    const s1CardBorder = (isHybrid || !isLightOnly) ? '1.5px solid rgba(255, 255, 255, 0.12)' : '1.5px solid rgba(0,0,0,0.08)';
-    const s1CardTextColor = (isHybrid || !isLightOnly) ? '#F1F5F9' : '#0F172A';
-    const s1BadgeText = isHybrid ? '● THE FRICTION POINT' : `● ${brandName.toUpperCase()} INTELLIGENCE`;
-
-    const s4TextPrimary = (isHybrid || !isLightOnly) ? '#FFFFFF' : '#0F172A';
-    const s4TextSecondary = (isHybrid || !isLightOnly) ? '#94A3B8' : '#64748B';
-    const s4DomainColor = (isHybrid || !isLightOnly) ? '#94A3B8' : '#64748B';
+    const isLight = spec?.palette?.isLightTheme || brand.colors?.background === '#F8F9FA' || brand.colors?.background === '#FAF9F5';
+    const stageBg = isLight ? '#F8F9FA' : '#0A0E17';
+    const textPrimary = isLight ? '#0F172A' : '#FFFFFF';
+    const textSecondary = isLight ? '#64748B' : '#94A3B8';
+    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)';
+    const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1.5px solid rgba(255, 255, 255, 0.12)';
 
     const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
     const barEnter = spring({frame: frame - 6, fps, config: KINETIC_SPRING_CONFIG});
@@ -216,24 +201,24 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
     const verifiedLabel2 = brand.claims?.[1]?.label || "Interactive Canvas";
 
     return (
-      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: stageBg, overflow: 'hidden', fontFamily: SANS, transition: 'background-color 0.3s ease'}}>
+      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: stageBg, overflow: 'hidden', fontFamily: SANS}}>
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
           {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
           {t < 0.25 && (
             <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: barEnter * barExit, transform: `translateY(${(1 - barEnter) * 50}px)`}}>
-              <div style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderRadius: 999, backgroundColor: isHybrid ? 'rgba(239, 68, 68, 0.15)' : `${accent}18`, border: isHybrid ? '1.5px solid #EF4444' : `1.5px solid ${accent}`, color: isHybrid ? '#F87171' : accent, fontSize: 22, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 36, textTransform: 'uppercase'}}>
-                {s1BadgeText}
+              <div style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderRadius: 999, backgroundColor: `${accent}18`, border: `1.5px solid ${accent}`, color: accent, fontSize: 22, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 36, textTransform: 'uppercase'}}>
+                ● {brandName.toUpperCase()} INTELLIGENCE
               </div>
-              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, color: s1TextPrimary, letterSpacing: '-0.04em'}}>
+              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, color: textPrimary, letterSpacing: '-0.04em'}}>
                 {s1.headline || brandName.toUpperCase()}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, lineHeight: 1.35, color: s1TextSecondary, marginTop: 24, maxWidth: 920}}>
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, lineHeight: 1.35, color: textSecondary, marginTop: 24, maxWidth: 920}}>
                 {s1.subtext || tagline}
               </div>
-              <div style={{marginTop: 48, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 16, backgroundColor: s1CardBg, borderRadius: 20, padding: '16px 28px', border: s1CardBorder, boxShadow: '0 20px 50px -10px rgba(0,0,0,0.2)'}}>
-                <div style={{width: 40, height: 40, borderRadius: 10, backgroundColor: isHybrid ? 'rgba(239,68,68,0.2)' : `${accent}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: isHybrid ? '#F87171' : accent, fontSize: 20, fontWeight: 900}}>{isHybrid ? '⚠️' : '⌘'}</div>
-                <div style={{fontSize: 22, fontWeight: 700, color: s1CardTextColor}}>{brand.what_it_is || "Writing, code, analysis, and long documents"}</div>
-                <div style={{padding: '6px 14px', borderRadius: 999, backgroundColor: isHybrid ? '#EF4444' : accent, color: '#FFFFFF', fontSize: 14, fontWeight: 800}}>{isHybrid ? 'LIMIT EXCEEDED' : 'READY'}</div>
+              <div style={{marginTop: 48, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 16, backgroundColor: cardBg, borderRadius: 20, padding: '16px 28px', border: cardBorder, boxShadow: isLight ? '0 20px 50px -10px rgba(0,0,0,0.1)' : '0 20px 50px -10px rgba(0,0,0,0.3)'}}>
+                <div style={{width: 40, height: 40, borderRadius: 10, backgroundColor: `${accent}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 20, fontWeight: 900}}>⌘</div>
+                <div style={{fontSize: 22, fontWeight: 700, color: textPrimary}}>{brand.what_it_is || "Writing, code, analysis, and long documents"}</div>
+                <div style={{padding: '6px 14px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 14, fontWeight: 800}}>READY</div>
               </div>
             </div>
           )}
@@ -245,16 +230,16 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
                 <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8}}>
                   INTERACTIVE WORKFLOW
                 </div>
-                <div style={{fontSize: 52, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.03em'}}>
+                <div style={{fontSize: 52, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
                   {s2.headline || "INTERACTIVE ARTIFACTS"}
                 </div>
                 {s2.subtext && (
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: '#64748B', marginTop: 8}}>
+                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>
                     {s2.subtext}
                   </div>
                 )}
               </div>
-              <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '24px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 40px 90px -20px rgba(0,0,0,0.18)'}}>
+              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px', border: cardBorder, boxShadow: isLight ? '0 40px 90px -20px rgba(0,0,0,0.18)' : '0 40px 90px -20px rgba(0,0,0,0.5)'}}>
                 <div style={{width: '100%', height: 460, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
                   <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
                 </div>
@@ -266,18 +251,18 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
           {t >= 0.52 && t < 0.78 && (
             <div style={{position: 'absolute', width: 880, opacity: bentoEnter * bentoExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
               <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
-                <div style={{gridColumn: 'span 2', backgroundColor: '#FFFFFF', borderRadius: 28, padding: '36px 40px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1)', transform: 'translateZ(140px)'}}>
+                <div style={{gridColumn: 'span 2', backgroundColor: cardBg, borderRadius: 28, padding: '36px 40px', border: cardBorder, boxShadow: isLight ? '0 25px 60px -15px rgba(0,0,0,0.1)' : '0 25px 60px -15px rgba(0,0,0,0.3)', transform: 'translateZ(140px)'}}>
                   <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase'}}>CORE CAPABILITY</div>
-                  <div style={{fontSize: 44, fontWeight: 900, color: '#0F172A', marginTop: 8}}>{s3.headline || "VERIFIED INTELLIGENCE"}</div>
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: '#64748B', marginTop: 8}}>{s3.subtext || "Nuanced writing, complex coding, and deep reasoning"}</div>
+                  <div style={{fontSize: 44, fontWeight: 900, color: textPrimary, marginTop: 8}}>{s3.headline || "VERIFIED INTELLIGENCE"}</div>
+                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>{s3.subtext || "Nuanced writing, complex coding, and deep reasoning"}</div>
                 </div>
-                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1.5px solid rgba(0,0,0,0.08)', transform: 'translateZ(190px)'}}>
-                  <div style={{fontSize: 56, fontWeight: 900, color: '#0F172A'}}>{verifiedStat1}</div>
+                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '32px 36px', border: cardBorder, transform: 'translateZ(190px)'}}>
+                  <div style={{fontSize: 56, fontWeight: 900, color: textPrimary}}>{verifiedStat1}</div>
                   <div style={{fontSize: 20, color: accent, fontWeight: 700, marginTop: 8}}>● {verifiedLabel1}</div>
                 </div>
-                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1.5px solid rgba(0,0,0,0.08)', transform: 'translateZ(90px)'}}>
+                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '32px 36px', border: cardBorder, transform: 'translateZ(90px)'}}>
                   <div style={{fontSize: 48, fontWeight: 900, color: accent}}>{verifiedStat2}</div>
-                  <div style={{fontSize: 20, color: '#64748B', fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
+                  <div style={{fontSize: 20, color: textSecondary, fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
                 </div>
               </div>
             </div>
@@ -286,19 +271,19 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
           {/* Scene 4: Outro CTA (Button >= 40px) */}
           {t >= 0.78 && (
             <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter}}>
-              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: isHybrid ? '#0F172A' : '#FFFFFF', border: isHybrid ? `2px solid ${accent}` : 'none', boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 12}}>
+              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: cardBg, boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 12}}>
                 <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 110, height: 110, objectFit: 'contain'}} />
               </div>
-              <div style={{fontSize: 92, fontWeight: 900, color: s4TextPrimary, letterSpacing: '-0.04em', marginBottom: 16}}>
+              <div style={{fontSize: 92, fontWeight: 900, color: textPrimary, letterSpacing: '-0.04em', marginBottom: 16}}>
                 {s4.headline || brandName}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: s4TextSecondary, maxWidth: 720, marginBottom: 44, lineHeight: 1.35}}>
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 720, marginBottom: 44, lineHeight: 1.35}}>
                 {s4.subtext || tagline}
               </div>
               <div style={{padding: '26px 72px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 800, letterSpacing: '0.04em', boxShadow: `0 20px 40px ${accent}44`}}>
                 {s4.raw?.button || "START BUILDING FREE →"}
               </div>
-              <div style={{fontSize: 24, color: s4DomainColor, fontWeight: 600, marginTop: 24}}>
+              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>
                 {domain}
               </div>
             </div>
@@ -311,15 +296,12 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   // ──────────────────────────────────────────────────────────────────────────
   // 3. UNIVERSAL BRAND HERO & ALL OTHER CATEGORIES (The Bulletproof Engine)
   // ──────────────────────────────────────────────────────────────────────────
-  const isHybridHero = (brand as any).themeMode === 'hybrid' || (brand.colors as any)?.themeMode === 'hybrid' || (brand.colors?.background === '#090D16' && brand.colors?.background2 === '#FAF9F5');
-  const isLight = !isHybridHero && (spec?.palette?.isLightTheme ?? (brand.colors?.background ? brand.colors.background.toLowerCase() !== '#000000' && brand.colors.background.toLowerCase() !== '#09090b' && brand.colors.background.toLowerCase() !== '#0a0e17' : false));
-  const heroBg = isHybridHero
-    ? (t < 0.25 ? '#0A0E17' : (t < 0.78 ? '#FAF9F5' : '#0A0E17'))
-    : (isLight ? (brand.colors?.background || '#F8F9FA') : '#0A0E17');
-  const heroCardBg = (isHybridHero ? (t >= 0.25 && t < 0.78) : isLight) ? '#FFFFFF' : '#121724';
-  const heroTextPrimary = (isHybridHero ? (t >= 0.25 && t < 0.78) : isLight) ? '#0F172A' : '#FFFFFF';
-  const heroTextSecondary = (isHybridHero ? (t >= 0.25 && t < 0.78) : isLight) ? '#64748B' : '#94A3B8';
-  const heroBorder = (isHybridHero ? (t >= 0.25 && t < 0.78) : isLight) ? '1.5px solid rgba(0,0,0,0.08)' : '1.5px solid rgba(255,255,255,0.1)';
+  const isLight = spec?.palette?.isLightTheme ?? (brand.colors?.background ? brand.colors.background.toLowerCase() !== '#000000' && brand.colors.background.toLowerCase() !== '#09090b' && brand.colors.background.toLowerCase() !== '#0a0e17' : false);
+  const heroBg = isLight ? (brand.colors?.background || '#F8F9FA') : '#0A0E17';
+  const heroCardBg = isLight ? '#FFFFFF' : '#121724';
+  const heroTextPrimary = isLight ? '#0F172A' : '#FFFFFF';
+  const heroTextSecondary = isLight ? '#64748B' : '#94A3B8';
+  const heroBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1.5px solid rgba(255,255,255,0.1)';
 
   const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
   const hookEnter = spring({frame: frame - 4, fps, config: {damping: 12, stiffness: 200}});

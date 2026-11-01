@@ -262,21 +262,6 @@ async function main() {
       surfaceMuted: '#6B7280'
     };
     fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
-  } else if (themeArg === 'hybrid') {
-    console.log(`[produce-ad] 🌓 Enforcing Hybrid Contrast Theme (Dark Problem Hook -> Warm Porcelain Solution)`);
-    brand.colors = {
-      accent: brand.colors?.accent || '#D97706',
-      accentLight: brand.colors?.accentLight || '#F59E0B',
-      background: '#090D16',
-      background2: '#FAF9F5',
-      text: '#0F172A',
-      muted: '#64748B',
-      surface: '#FFFFFF',
-      surfaceText: '#0F172A',
-      surfaceMuted: '#64748B'
-    };
-    (brand as any).themeMode = 'hybrid';
-    fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
   }
 
   // ─────────────────────────────────────────────────────────────────────
