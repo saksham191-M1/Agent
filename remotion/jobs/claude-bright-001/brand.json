@@ -1,0 +1,53 @@
+{
+  "name": "Claude",
+  "domain": "claude.ai",
+  "tagline": "Next-generation AI assistant by Anthropic.",
+  "description": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+  "products": [
+    "Claude 3.5 Sonnet",
+    "Artifacts Interactive Canvas",
+    "Computer Use"
+  ],
+  "logo": {
+    "src": "jobs/claude-bright-001/assets/logo.png",
+    "text": "Claude",
+    "alt": "Claude Logo",
+    "source": "https://claude.com"
+  },
+  "colors": {
+    "accent": "#D97706",
+    "accentLight": "#F59E0B",
+    "background": "#F8F9FA",
+    "background2": "#EDF2F7",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "surface": "#1E293B",
+    "surfaceText": "#F8FAFC",
+    "surfaceMuted": "#64748B"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [],
+  "claims": [
+    {
+      "id": "sonnet",
+      "label": "Frontier Intelligence",
+      "value": "Claude 3.5 Sonnet",
+      "sourceUrl": "https://claude.ai"
+    },
+    {
+      "id": "benchmark",
+      "label": "Coding Benchmark",
+      "value": "#1 Ranked Model",
+      "sourceUrl": "https://claude.ai"
+    }
+  ]
+}

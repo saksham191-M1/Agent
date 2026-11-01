@@ -1,0 +1,100 @@
+{
+  "brandId": "claude.ai",
+  "worldBounds": {
+    "width": 1080,
+    "height": 1920,
+    "depth": 2000
+  },
+  "nodes": [
+    {
+      "id": "node_hook_0",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "phrase_flash",
+      "words": [
+        "ULTRA LOW LATENCY",
+        "NEXT-GENERATION AI ASSISTANT BY ANTHROPIC"
+      ],
+      "text": "ULTRA LOW LATENCY",
+      "subtext": "Tired of latency spikes and endless config files? Your code deserves an assistan",
+      "fontSize": 96
+    },
+    {
+      "id": "node_bento_1",
+      "type": "bento_grid",
+      "position3D": [
+        0,
+        0,
+        90
+      ],
+      "rotationDeg": [
+        14,
+        -8,
+        0
+      ],
+      "columns": 2,
+      "cards": [
+        {
+          "id": "bento_0",
+          "title": "Claude 3.5 Sonnet",
+          "subtitle": "Run a single CLI command, paste an API s",
+          "icon": "🤖",
+          "metric": "10x faster",
+          "colSpan": 2
+        },
+        {
+          "id": "bento_1",
+          "title": "Artifacts Interactive Canvas",
+          "subtitle": "Run a single CLI command, paste an API s",
+          "icon": "💡",
+          "metric": "0ms latency",
+          "colSpan": 1
+        },
+        {
+          "id": "bento_2",
+          "title": "Computer Use",
+          "subtitle": "Run a single CLI command, paste an API s",
+          "icon": "🔮",
+          "metric": "99.9% uptime",
+          "colSpan": 1
+        }
+      ]
+    },
+    {
+      "id": "node_metric_2",
+      "type": "metric_card",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "label": "Frontier Intelligence",
+      "value": "Claude 3.5 Sonnet",
+      "delta": "",
+      "chartPoints": [],
+      "accentColor": "#D97706"
+    },
+    {
+      "id": "node_cta_3",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "word_carousel",
+      "words": [
+        "GET STARTED",
+        "CLAUDE",
+        "GET STARTED"
+      ],
+      "text": "GET STARTED",
+      "subtext": "Install Claude today via npm or brew, and dive into the docs to start building s",
+      "fontSize": 88
+    }
+  ]
+}

@@ -3,149 +3,157 @@ import type {AdSpec, BrandJson, SceneRenderer} from '../engine';
 import brand0 from './agency-motion-001/brand.json';
 import spec0 from './agency-motion-001/spec.json';
 import {default as scene0} from './agency-motion-001/scenes';
-import brand1 from './demo-cinematic-app/brand.json';
-import spec1 from './demo-cinematic-app/spec.json';
-import {default as scene1} from './demo-cinematic-app/scenes';
-import brand2 from './demo-remotion-skills/brand.json';
-import spec2 from './demo-remotion-skills/spec.json';
-import {default as scene2} from './demo-remotion-skills/scenes';
-import brand3 from './demo-rendervid-analytics/brand.json';
-import spec3 from './demo-rendervid-analytics/spec.json';
-import {default as scene3} from './demo-rendervid-analytics/scenes';
-import brand4 from './figma-001/brand.json';
-import spec4 from './figma-001/spec.json';
-import {default as scene4} from './figma-001/scenes';
-import brand5 from './flipkart-001/brand.json';
-import spec5 from './flipkart-001/spec.json';
-import {default as scene5} from './flipkart-001/scenes';
-import brand6 from './instagram-001/brand.json';
-import spec6 from './instagram-001/spec.json';
-import {default as scene6} from './instagram-001/scenes';
-import brand7 from './jiohotstar-001/brand.json';
-import spec7 from './jiohotstar-001/spec.json';
-import {default as scene7} from './jiohotstar-001/scenes';
-import brand8 from './leetcode-001/brand.json';
-import spec8 from './leetcode-001/spec.json';
-import {default as scene8} from './leetcode-001/scenes';
-import brand9 from './linear-bright-001/brand.json';
-import spec9 from './linear-bright-001/spec.json';
-import {default as scene9} from './linear-bright-001/scenes';
-import brand10 from './motion-swell-clone/brand.json';
-import spec10 from './motion-swell-clone/spec.json';
-import {default as scene10} from './motion-swell-clone/scenes';
-import brand11 from './promo-chatgpt-saas/brand.json';
-import spec11 from './promo-chatgpt-saas/spec.json';
-import {default as scene11} from './promo-chatgpt-saas/scenes';
-import brand12 from './promo-gemini-agent/brand.json';
-import spec12 from './promo-gemini-agent/spec.json';
-import {default as scene12} from './promo-gemini-agent/scenes';
-import brand13 from './promo-linear-final/brand.json';
-import spec13 from './promo-linear-final/spec.json';
-import {default as scene13} from './promo-linear-final/scenes';
-import brand14 from './promo-youtube-saas/brand.json';
-import spec14 from './promo-youtube-saas/spec.json';
-import {default as scene14} from './promo-youtube-saas/scenes';
-import brand15 from './raycast-001/brand.json';
-import spec15 from './raycast-001/spec.json';
-import {default as scene15} from './raycast-001/scenes';
-import brand16 from './reddit-001/brand.json';
-import spec16 from './reddit-001/spec.json';
-import {default as scene16} from './reddit-001/scenes';
-import brand17 from './sample-promo-prisma/brand.json';
-import spec17 from './sample-promo-prisma/spec.json';
-import {default as scene17} from './sample-promo-prisma/scenes';
-import brand18 from './sample-promo-resend/brand.json';
-import spec18 from './sample-promo-resend/spec.json';
-import {default as scene18} from './sample-promo-resend/scenes';
-import brand19 from './sample-promo-supabase/brand.json';
-import spec19 from './sample-promo-supabase/spec.json';
-import {default as scene19} from './sample-promo-supabase/scenes';
-import brand20 from './skillme-003/brand.json';
-import spec20 from './skillme-003/spec.json';
-import {default as scene20} from './skillme-003/scenes';
-import brand21 from './skillme-004/brand.json';
-import spec21 from './skillme-004/spec.json';
-import {default as scene21} from './skillme-004/scenes';
-import brand22 from './supabase-001/brand.json';
-import spec22 from './supabase-001/spec.json';
-import {default as scene22} from './supabase-001/scenes';
-import brand23 from './swiggy-001/brand.json';
-import spec23 from './swiggy-001/spec.json';
-import {default as scene23} from './swiggy-001/scenes';
-import brand24 from './test-brand-002/brand.json';
-import spec24 from './test-brand-002/spec.json';
-import {default as scene24} from './test-brand-002/scenes';
-import brand25 from './test-promo-001/brand.json';
-import spec25 from './test-promo-001/spec.json';
-import {default as scene25} from './test-promo-001/scenes';
-import brand26 from './test-swiggy-new/brand.json';
-import spec26 from './test-swiggy-new/spec.json';
-import {default as scene26} from './test-swiggy-new/scenes';
-import brand27 from './test-swiggy-scraped/brand.json';
-import spec27 from './test-swiggy-scraped/spec.json';
-import {default as scene27} from './test-swiggy-scraped/scenes';
-import brand28 from './test-walkthrough-001/brand.json';
-import spec28 from './test-walkthrough-001/spec.json';
-import {default as scene28} from './test-walkthrough-001/scenes';
-import brand29 from './test-wired-gemini/brand.json';
-import spec29 from './test-wired-gemini/spec.json';
-import {default as scene29} from './test-wired-gemini/scenes';
-import brand30 from './vercel-001/brand.json';
-import spec30 from './vercel-001/spec.json';
-import {default as scene30} from './vercel-001/scenes';
-import brand31 from './walkthrough-demo-001/brand.json';
-import spec31 from './walkthrough-demo-001/spec.json';
-import {default as scene31} from './walkthrough-demo-001/scenes';
-import brand32 from './zerodha-001/brand.json';
-import spec32 from './zerodha-001/spec.json';
-import {default as scene32} from './zerodha-001/scenes';
-import brand33 from './zerodha-002/brand.json';
-import spec33 from './zerodha-002/spec.json';
-import {default as scene33} from './zerodha-002/scenes';
-import brand34 from './zomato-001/brand.json';
-import spec34 from './zomato-001/spec.json';
-import {default as scene34} from './zomato-001/scenes';
-import brand35 from './zomato-002/brand.json';
-import spec35 from './zomato-002/spec.json';
-import {default as scene35} from './zomato-002/scenes';
+import brand1 from './claude-bright-001/brand.json';
+import spec1 from './claude-bright-001/spec.json';
+import {default as scene1} from './claude-bright-001/scenes';
+import brand2 from './demo-cinematic-app/brand.json';
+import spec2 from './demo-cinematic-app/spec.json';
+import {default as scene2} from './demo-cinematic-app/scenes';
+import brand3 from './demo-remotion-skills/brand.json';
+import spec3 from './demo-remotion-skills/spec.json';
+import {default as scene3} from './demo-remotion-skills/scenes';
+import brand4 from './demo-rendervid-analytics/brand.json';
+import spec4 from './demo-rendervid-analytics/spec.json';
+import {default as scene4} from './demo-rendervid-analytics/scenes';
+import brand5 from './figma-001/brand.json';
+import spec5 from './figma-001/spec.json';
+import {default as scene5} from './figma-001/scenes';
+import brand6 from './flipkart-001/brand.json';
+import spec6 from './flipkart-001/spec.json';
+import {default as scene6} from './flipkart-001/scenes';
+import brand7 from './instagram-001/brand.json';
+import spec7 from './instagram-001/spec.json';
+import {default as scene7} from './instagram-001/scenes';
+import brand8 from './jiohotstar-001/brand.json';
+import spec8 from './jiohotstar-001/spec.json';
+import {default as scene8} from './jiohotstar-001/scenes';
+import brand9 from './job-1793483143817/brand.json';
+import spec9 from './job-1793483143817/spec.json';
+import {default as scene9} from './job-1793483143817/scenes';
+import brand10 from './leetcode-001/brand.json';
+import spec10 from './leetcode-001/spec.json';
+import {default as scene10} from './leetcode-001/scenes';
+import brand11 from './linear-bright-001/brand.json';
+import spec11 from './linear-bright-001/spec.json';
+import {default as scene11} from './linear-bright-001/scenes';
+import brand12 from './motion-swell-clone/brand.json';
+import spec12 from './motion-swell-clone/spec.json';
+import {default as scene12} from './motion-swell-clone/scenes';
+import brand13 from './promo-chatgpt-saas/brand.json';
+import spec13 from './promo-chatgpt-saas/spec.json';
+import {default as scene13} from './promo-chatgpt-saas/scenes';
+import brand14 from './promo-gemini-agent/brand.json';
+import spec14 from './promo-gemini-agent/spec.json';
+import {default as scene14} from './promo-gemini-agent/scenes';
+import brand15 from './promo-linear-final/brand.json';
+import spec15 from './promo-linear-final/spec.json';
+import {default as scene15} from './promo-linear-final/scenes';
+import brand16 from './promo-youtube-saas/brand.json';
+import spec16 from './promo-youtube-saas/spec.json';
+import {default as scene16} from './promo-youtube-saas/scenes';
+import brand17 from './raycast-001/brand.json';
+import spec17 from './raycast-001/spec.json';
+import {default as scene17} from './raycast-001/scenes';
+import brand18 from './reddit-001/brand.json';
+import spec18 from './reddit-001/spec.json';
+import {default as scene18} from './reddit-001/scenes';
+import brand19 from './sample-promo-prisma/brand.json';
+import spec19 from './sample-promo-prisma/spec.json';
+import {default as scene19} from './sample-promo-prisma/scenes';
+import brand20 from './sample-promo-resend/brand.json';
+import spec20 from './sample-promo-resend/spec.json';
+import {default as scene20} from './sample-promo-resend/scenes';
+import brand21 from './sample-promo-supabase/brand.json';
+import spec21 from './sample-promo-supabase/spec.json';
+import {default as scene21} from './sample-promo-supabase/scenes';
+import brand22 from './skillme-003/brand.json';
+import spec22 from './skillme-003/spec.json';
+import {default as scene22} from './skillme-003/scenes';
+import brand23 from './skillme-004/brand.json';
+import spec23 from './skillme-004/spec.json';
+import {default as scene23} from './skillme-004/scenes';
+import brand24 from './supabase-001/brand.json';
+import spec24 from './supabase-001/spec.json';
+import {default as scene24} from './supabase-001/scenes';
+import brand25 from './swiggy-001/brand.json';
+import spec25 from './swiggy-001/spec.json';
+import {default as scene25} from './swiggy-001/scenes';
+import brand26 from './test-brand-002/brand.json';
+import spec26 from './test-brand-002/spec.json';
+import {default as scene26} from './test-brand-002/scenes';
+import brand27 from './test-promo-001/brand.json';
+import spec27 from './test-promo-001/spec.json';
+import {default as scene27} from './test-promo-001/scenes';
+import brand28 from './test-swiggy-new/brand.json';
+import spec28 from './test-swiggy-new/spec.json';
+import {default as scene28} from './test-swiggy-new/scenes';
+import brand29 from './test-swiggy-scraped/brand.json';
+import spec29 from './test-swiggy-scraped/spec.json';
+import {default as scene29} from './test-swiggy-scraped/scenes';
+import brand30 from './test-walkthrough-001/brand.json';
+import spec30 from './test-walkthrough-001/spec.json';
+import {default as scene30} from './test-walkthrough-001/scenes';
+import brand31 from './test-wired-gemini/brand.json';
+import spec31 from './test-wired-gemini/spec.json';
+import {default as scene31} from './test-wired-gemini/scenes';
+import brand32 from './vercel-001/brand.json';
+import spec32 from './vercel-001/spec.json';
+import {default as scene32} from './vercel-001/scenes';
+import brand33 from './walkthrough-demo-001/brand.json';
+import spec33 from './walkthrough-demo-001/spec.json';
+import {default as scene33} from './walkthrough-demo-001/scenes';
+import brand34 from './zerodha-001/brand.json';
+import spec34 from './zerodha-001/spec.json';
+import {default as scene34} from './zerodha-001/scenes';
+import brand35 from './zerodha-002/brand.json';
+import spec35 from './zerodha-002/spec.json';
+import {default as scene35} from './zerodha-002/scenes';
+import brand36 from './zomato-001/brand.json';
+import spec36 from './zomato-001/spec.json';
+import {default as scene36} from './zomato-001/scenes';
+import brand37 from './zomato-002/brand.json';
+import spec37 from './zomato-002/spec.json';
+import {default as scene37} from './zomato-002/scenes';
 
 type GeneratedJobDefinition = {id: string; brand: BrandJson; spec: AdSpec; renderScene: SceneRenderer};
 
 export const generatedJobs: Record<string, GeneratedJobDefinition> = {
   'agency-motion-001': {id: 'agency-motion-001', brand: brand0 as BrandJson, spec: spec0 as AdSpec, renderScene: scene0},
-  'demo-cinematic-app': {id: 'demo-cinematic-app', brand: brand1 as BrandJson, spec: spec1 as AdSpec, renderScene: scene1},
-  'demo-remotion-skills': {id: 'demo-remotion-skills', brand: brand2 as BrandJson, spec: spec2 as AdSpec, renderScene: scene2},
-  'demo-rendervid-analytics': {id: 'demo-rendervid-analytics', brand: brand3 as BrandJson, spec: spec3 as AdSpec, renderScene: scene3},
-  'figma-001': {id: 'figma-001', brand: brand4 as BrandJson, spec: spec4 as AdSpec, renderScene: scene4},
-  'flipkart-001': {id: 'flipkart-001', brand: brand5 as BrandJson, spec: spec5 as AdSpec, renderScene: scene5},
-  'instagram-001': {id: 'instagram-001', brand: brand6 as BrandJson, spec: spec6 as AdSpec, renderScene: scene6},
-  'jiohotstar-001': {id: 'jiohotstar-001', brand: brand7 as BrandJson, spec: spec7 as AdSpec, renderScene: scene7},
-  'leetcode-001': {id: 'leetcode-001', brand: brand8 as BrandJson, spec: spec8 as AdSpec, renderScene: scene8},
-  'linear-bright-001': {id: 'linear-bright-001', brand: brand9 as BrandJson, spec: spec9 as AdSpec, renderScene: scene9},
-  'motion-swell-clone': {id: 'motion-swell-clone', brand: brand10 as BrandJson, spec: spec10 as AdSpec, renderScene: scene10},
-  'promo-chatgpt-saas': {id: 'promo-chatgpt-saas', brand: brand11 as BrandJson, spec: spec11 as AdSpec, renderScene: scene11},
-  'promo-gemini-agent': {id: 'promo-gemini-agent', brand: brand12 as BrandJson, spec: spec12 as AdSpec, renderScene: scene12},
-  'promo-linear-final': {id: 'promo-linear-final', brand: brand13 as BrandJson, spec: spec13 as AdSpec, renderScene: scene13},
-  'promo-youtube-saas': {id: 'promo-youtube-saas', brand: brand14 as BrandJson, spec: spec14 as AdSpec, renderScene: scene14},
-  'raycast-001': {id: 'raycast-001', brand: brand15 as BrandJson, spec: spec15 as AdSpec, renderScene: scene15},
-  'reddit-001': {id: 'reddit-001', brand: brand16 as BrandJson, spec: spec16 as AdSpec, renderScene: scene16},
-  'sample-promo-prisma': {id: 'sample-promo-prisma', brand: brand17 as BrandJson, spec: spec17 as AdSpec, renderScene: scene17},
-  'sample-promo-resend': {id: 'sample-promo-resend', brand: brand18 as BrandJson, spec: spec18 as AdSpec, renderScene: scene18},
-  'sample-promo-supabase': {id: 'sample-promo-supabase', brand: brand19 as BrandJson, spec: spec19 as AdSpec, renderScene: scene19},
-  'skillme-003': {id: 'skillme-003', brand: brand20 as BrandJson, spec: spec20 as AdSpec, renderScene: scene20},
-  'skillme-004': {id: 'skillme-004', brand: brand21 as BrandJson, spec: spec21 as AdSpec, renderScene: scene21},
-  'supabase-001': {id: 'supabase-001', brand: brand22 as BrandJson, spec: spec22 as AdSpec, renderScene: scene22},
-  'swiggy-001': {id: 'swiggy-001', brand: brand23 as BrandJson, spec: spec23 as AdSpec, renderScene: scene23},
-  'test-brand-002': {id: 'test-brand-002', brand: brand24 as BrandJson, spec: spec24 as AdSpec, renderScene: scene24},
-  'test-promo-001': {id: 'test-promo-001', brand: brand25 as BrandJson, spec: spec25 as AdSpec, renderScene: scene25},
-  'test-swiggy-new': {id: 'test-swiggy-new', brand: brand26 as BrandJson, spec: spec26 as AdSpec, renderScene: scene26},
-  'test-swiggy-scraped': {id: 'test-swiggy-scraped', brand: brand27 as BrandJson, spec: spec27 as AdSpec, renderScene: scene27},
-  'test-walkthrough-001': {id: 'test-walkthrough-001', brand: brand28 as BrandJson, spec: spec28 as AdSpec, renderScene: scene28},
-  'test-wired-gemini': {id: 'test-wired-gemini', brand: brand29 as BrandJson, spec: spec29 as AdSpec, renderScene: scene29},
-  'vercel-001': {id: 'vercel-001', brand: brand30 as BrandJson, spec: spec30 as AdSpec, renderScene: scene30},
-  'walkthrough-demo-001': {id: 'walkthrough-demo-001', brand: brand31 as BrandJson, spec: spec31 as AdSpec, renderScene: scene31},
-  'zerodha-001': {id: 'zerodha-001', brand: brand32 as BrandJson, spec: spec32 as AdSpec, renderScene: scene32},
-  'zerodha-002': {id: 'zerodha-002', brand: brand33 as BrandJson, spec: spec33 as AdSpec, renderScene: scene33},
-  'zomato-001': {id: 'zomato-001', brand: brand34 as BrandJson, spec: spec34 as AdSpec, renderScene: scene34},
-  'zomato-002': {id: 'zomato-002', brand: brand35 as BrandJson, spec: spec35 as AdSpec, renderScene: scene35},
+  'claude-bright-001': {id: 'claude-bright-001', brand: brand1 as BrandJson, spec: spec1 as AdSpec, renderScene: scene1},
+  'demo-cinematic-app': {id: 'demo-cinematic-app', brand: brand2 as BrandJson, spec: spec2 as AdSpec, renderScene: scene2},
+  'demo-remotion-skills': {id: 'demo-remotion-skills', brand: brand3 as BrandJson, spec: spec3 as AdSpec, renderScene: scene3},
+  'demo-rendervid-analytics': {id: 'demo-rendervid-analytics', brand: brand4 as BrandJson, spec: spec4 as AdSpec, renderScene: scene4},
+  'figma-001': {id: 'figma-001', brand: brand5 as BrandJson, spec: spec5 as AdSpec, renderScene: scene5},
+  'flipkart-001': {id: 'flipkart-001', brand: brand6 as BrandJson, spec: spec6 as AdSpec, renderScene: scene6},
+  'instagram-001': {id: 'instagram-001', brand: brand7 as BrandJson, spec: spec7 as AdSpec, renderScene: scene7},
+  'jiohotstar-001': {id: 'jiohotstar-001', brand: brand8 as BrandJson, spec: spec8 as AdSpec, renderScene: scene8},
+  'job-1793483143817': {id: 'job-1793483143817', brand: brand9 as BrandJson, spec: spec9 as AdSpec, renderScene: scene9},
+  'leetcode-001': {id: 'leetcode-001', brand: brand10 as BrandJson, spec: spec10 as AdSpec, renderScene: scene10},
+  'linear-bright-001': {id: 'linear-bright-001', brand: brand11 as BrandJson, spec: spec11 as AdSpec, renderScene: scene11},
+  'motion-swell-clone': {id: 'motion-swell-clone', brand: brand12 as BrandJson, spec: spec12 as AdSpec, renderScene: scene12},
+  'promo-chatgpt-saas': {id: 'promo-chatgpt-saas', brand: brand13 as BrandJson, spec: spec13 as AdSpec, renderScene: scene13},
+  'promo-gemini-agent': {id: 'promo-gemini-agent', brand: brand14 as BrandJson, spec: spec14 as AdSpec, renderScene: scene14},
+  'promo-linear-final': {id: 'promo-linear-final', brand: brand15 as BrandJson, spec: spec15 as AdSpec, renderScene: scene15},
+  'promo-youtube-saas': {id: 'promo-youtube-saas', brand: brand16 as BrandJson, spec: spec16 as AdSpec, renderScene: scene16},
+  'raycast-001': {id: 'raycast-001', brand: brand17 as BrandJson, spec: spec17 as AdSpec, renderScene: scene17},
+  'reddit-001': {id: 'reddit-001', brand: brand18 as BrandJson, spec: spec18 as AdSpec, renderScene: scene18},
+  'sample-promo-prisma': {id: 'sample-promo-prisma', brand: brand19 as BrandJson, spec: spec19 as AdSpec, renderScene: scene19},
+  'sample-promo-resend': {id: 'sample-promo-resend', brand: brand20 as BrandJson, spec: spec20 as AdSpec, renderScene: scene20},
+  'sample-promo-supabase': {id: 'sample-promo-supabase', brand: brand21 as BrandJson, spec: spec21 as AdSpec, renderScene: scene21},
+  'skillme-003': {id: 'skillme-003', brand: brand22 as BrandJson, spec: spec22 as AdSpec, renderScene: scene22},
+  'skillme-004': {id: 'skillme-004', brand: brand23 as BrandJson, spec: spec23 as AdSpec, renderScene: scene23},
+  'supabase-001': {id: 'supabase-001', brand: brand24 as BrandJson, spec: spec24 as AdSpec, renderScene: scene24},
+  'swiggy-001': {id: 'swiggy-001', brand: brand25 as BrandJson, spec: spec25 as AdSpec, renderScene: scene25},
+  'test-brand-002': {id: 'test-brand-002', brand: brand26 as BrandJson, spec: spec26 as AdSpec, renderScene: scene26},
+  'test-promo-001': {id: 'test-promo-001', brand: brand27 as BrandJson, spec: spec27 as AdSpec, renderScene: scene27},
+  'test-swiggy-new': {id: 'test-swiggy-new', brand: brand28 as BrandJson, spec: spec28 as AdSpec, renderScene: scene28},
+  'test-swiggy-scraped': {id: 'test-swiggy-scraped', brand: brand29 as BrandJson, spec: spec29 as AdSpec, renderScene: scene29},
+  'test-walkthrough-001': {id: 'test-walkthrough-001', brand: brand30 as BrandJson, spec: spec30 as AdSpec, renderScene: scene30},
+  'test-wired-gemini': {id: 'test-wired-gemini', brand: brand31 as BrandJson, spec: spec31 as AdSpec, renderScene: scene31},
+  'vercel-001': {id: 'vercel-001', brand: brand32 as BrandJson, spec: spec32 as AdSpec, renderScene: scene32},
+  'walkthrough-demo-001': {id: 'walkthrough-demo-001', brand: brand33 as BrandJson, spec: spec33 as AdSpec, renderScene: scene33},
+  'zerodha-001': {id: 'zerodha-001', brand: brand34 as BrandJson, spec: spec34 as AdSpec, renderScene: scene34},
+  'zerodha-002': {id: 'zerodha-002', brand: brand35 as BrandJson, spec: spec35 as AdSpec, renderScene: scene35},
+  'zomato-001': {id: 'zomato-001', brand: brand36 as BrandJson, spec: spec36 as AdSpec, renderScene: scene36},
+  'zomato-002': {id: 'zomato-002', brand: brand37 as BrandJson, spec: spec37 as AdSpec, renderScene: scene37},
 };

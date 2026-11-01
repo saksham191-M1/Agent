@@ -72,7 +72,7 @@ export function detectArchetype(
   }
 
   // 9. Developer Tools, Cloud & Engineering Software
-  if (/(leetcode|linear|supabase|raycast|github|git|terminal|docker|vercel|postman|developer|syntax|code|ide|compiler|devops|database|backend)/i.test(textToScan)) {
+  if (/(claude|anthropic|leetcode|linear|supabase|raycast|github|git|terminal|docker|vercel|postman|developer|syntax|code|ide|compiler|devops|database|backend)/i.test(textToScan)) {
     return 'developer_saas';
   }
 

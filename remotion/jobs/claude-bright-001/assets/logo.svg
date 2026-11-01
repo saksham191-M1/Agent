@@ -1,0 +1,5 @@
+<svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="60" rx="10" fill="#D9770622" stroke="#D9770644" stroke-width="1.5"/>
+      <text x="100" y="38" font-family="system-ui,sans-serif" font-size="24" font-weight="800"
+            text-anchor="middle" fill="#D97706">Claude</text>
+    </svg>

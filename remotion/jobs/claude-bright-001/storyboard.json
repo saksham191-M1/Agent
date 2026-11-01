@@ -1,0 +1,113 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "t0": 0,
+      "t1": 3,
+      "role": "hook",
+      "source": "motion-graphic",
+      "visual": "hero-type",
+      "headline": "ULTRA LOW LATENCY",
+      "subline": "Tired of latency spikes and endless config files? Your code deserves an",
+      "onScreenText": "Dark tech lab backdrop with neon",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.45
+        },
+        {
+          "t": 2.16,
+          "type": "tick",
+          "gain": 0.6
+        }
+      ],
+      "transitionOut": "carousel_glide",
+      "camera": null
+    },
+    {
+      "n": 2,
+      "t0": 3,
+      "t1": 7.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "split",
+      "headline": "ONE LINE DEPLOY",
+      "subline": "Run a single CLI command, paste an API snippet, and watch Claude",
+      "onScreenText": "Left side shows a terminal window",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "cross_zoom",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 7.5,
+      "t1": 11.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "big-number",
+      "headline": "#1 RANKED MODEL",
+      "subline": "Claude 3.5 Sonnet is the #1 ranked model, trusted by developers worldwide",
+      "onScreenText": "Bold oversized '#1' animates from the",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.45
+        },
+        {
+          "t": 1.6,
+          "type": "pop2",
+          "gain": 0.75
+        },
+        {
+          "t": 3.4,
+          "type": "success",
+          "gain": 0.55
+        }
+      ],
+      "transitionOut": "wipe",
+      "camera": null
+    },
+    {
+      "n": 4,
+      "t0": 11.5,
+      "t1": 15,
+      "role": "cta",
+      "source": "motion-graphic",
+      "visual": "cta",
+      "headline": "GET STARTED",
+      "subline": "Install Claude today via npm or brew, and dive into the docs",
+      "onScreenText": "Clean brand lockup with Claude logo,",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        },
+        {
+          "t": 0.2,
+          "type": "riser",
+          "gain": 0.65
+        },
+        {
+          "t": 2.8,
+          "type": "logo-sting",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "none",
+      "camera": null
+    }
+  ]
+}

@@ -207,8 +207,8 @@ async function main() {
   banner(`🎨 VISUAL ARCHETYPE SELECTED: [${selectedArchetype.toUpperCase()}] for ${brand.name || name}`);
 
   // Apply explicit CLI theme override if requested
-  if (themeArg === 'light') {
-    console.log(`[produce-ad] ☀️  Enforcing pure Light Mode (warm porcelain #F8F9FA, slate text #0F172A)`);
+  if (themeArg === 'light' || themeArg === 'bright') {
+    console.log(`[produce-ad] ☀️  Enforcing pure Light/Bright Mode (warm porcelain #F8F9FA, slate text #0F172A)`);
     brand.colors = {
       accent: brand.colors?.accent || '#5E6AD2',
       accentLight: brand.colors?.accentLight || '#818CF8',

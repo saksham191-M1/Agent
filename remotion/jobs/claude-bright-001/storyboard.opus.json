@@ -1,0 +1,109 @@
+{
+  "product_name": "Claude",
+  "narrative_type": "technical_deep_dive",
+  "selected_template": "Technical Deep Dive",
+  "visual_archetype": "developer_saas",
+  "matched_opus_category": "MOTION",
+  "aesthetic": {
+    "is_light_theme": false,
+    "background": "#0B1020",
+    "background2": "#151B33",
+    "surface": "#1E293B",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#6C5CE7",
+    "accentLight": "#B9B0FF",
+    "secondary": "#38BDF8",
+    "suggested_bpm": 120,
+    "motion_rules": []
+  },
+  "ml_match": {
+    "category": "MOTION",
+    "score": 0.3575,
+    "author": "iammukeshm",
+    "tech_tags": [
+      "canvas",
+      "svg",
+      "css"
+    ],
+    "prompt_snippet": "Claude Opus 5.5 is incredible.\n\nI gave it a pretty simple task:\n\nCreate a Remotion-based showreel featuring my work as a developer, content creator, and open-source maintainer.\n\nWhat I wanted was a cool 30-second motion graphic that introduces  me as a developer and content creator.\n\nThat was basically it.\n\nClaude went to work for around 20 minutes",
+    "reference_url": "https://skillry.dev/ai-videos/opus-5-5/iammukeshm-421585",
+    "aesthetic": {
+      "is_light_theme": false,
+      "background": "#0B1020",
+      "background2": "#151B33",
+      "surface": "#1E293B",
+      "surfaceText": "#F8FAFC",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#6C5CE7",
+      "accentLight": "#B9B0FF",
+      "secondary": "#38BDF8",
+      "suggested_bpm": 120,
+      "motion_rules": []
+    }
+  },
+  "scene_count": 4,
+  "total_seconds": 15,
+  "music_mood": "cinematic_beat",
+  "voice_style": "fast_confident",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "duration_seconds": 3,
+      "layout": "hero-type",
+      "motion_profile": "technical",
+      "voiceover": "Tired of latency spikes and endless config files? Your code deserves an assistant that feels as fast as your thoughts.",
+      "kinetic_text": "ULTRA LOW LATENCY",
+      "visual_fx": "fast_zoom",
+      "transition_out": "carousel_glide",
+      "requires_ui_image": false,
+      "veo_prompt": "Dark tech lab backdrop with neon circuit lines, a stylized terminal flickering, and bold kinetic typography pulsing in sync with the voice.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 2,
+      "duration_seconds": 4.5,
+      "layout": "split",
+      "motion_profile": "smooth",
+      "voiceover": "Run a single CLI command, paste an API snippet, and watch Claude generate code, reason, and write—no setup required.",
+      "kinetic_text": "ONE LINE DEPLOY",
+      "visual_fx": "slide_left",
+      "transition_out": "cross_zoom",
+      "requires_ui_image": true,
+      "veo_prompt": "Left side shows a terminal window with `npm install @anthropic/claude` executing; right side displays a clean UI card highlighting features: code generation, reasoning, writing.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 3,
+      "duration_seconds": 4,
+      "layout": "big-number",
+      "motion_profile": "punchy",
+      "voiceover": "Claude 3.5 Sonnet is the #1 ranked model, trusted by developers worldwide for its accuracy and speed.",
+      "kinetic_text": "#1 RANKED MODEL",
+      "visual_fx": "counter_pop",
+      "transition_out": "wipe",
+      "requires_ui_image": false,
+      "veo_prompt": "Bold oversized '#1' animates from the center, with the Claude 3.5 Sonnet logo beside it, set against a subtle world map glow indicating global adoption.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 4,
+      "duration_seconds": 3.5,
+      "layout": "cta",
+      "motion_profile": "minimal",
+      "voiceover": "Install Claude today via npm or brew, and dive into the docs to start building smarter.",
+      "kinetic_text": "GET STARTED",
+      "visual_fx": "fade_in",
+      "transition_out": "none",
+      "requires_ui_image": true,
+      "veo_prompt": "Clean brand lockup with Claude logo, a button labeled 'npm i @anthropic/claude', and a subtle underline animation inviting click.",
+      "description": null,
+      "ui_spec": null
+    }
+  ]
+}

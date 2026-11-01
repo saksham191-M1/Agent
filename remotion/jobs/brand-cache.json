@@ -705,7 +705,7 @@
   "swiggy.com": {
     "name": "Swiggy",
     "domain": "swiggy.com",
-    "tagline": "Swiggy — built for what's next.",
+    "tagline": "Swiggy \u2014 built for what's next.",
     "description": "Swiggy is a modern product trusted by millions.",
     "products": [
       "Swiggy"
@@ -864,7 +864,7 @@
     ],
     "logo": {
       "src": "jobs/vercel-001/assets/logo.png",
-      "text": "▲ Vercel",
+      "text": "\u25b2 Vercel",
       "alt": "Vercel Logo",
       "source": "https://vercel.com"
     },
@@ -1011,7 +1011,7 @@
   "flipkart.com": {
     "name": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers!",
     "domain": "flipkart.com",
-    "tagline": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! — built for what's next.",
+    "tagline": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! \u2014 built for what's next.",
     "description": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! is a modern product trusted by millions.",
     "products": [
       "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers!"
@@ -1197,6 +1197,292 @@
         "label": "Reddit",
         "value": "See it in action",
         "sourceUrl": ""
+      }
+    ]
+  },
+  "leetcode": {
+    "name": "LeetCode",
+    "domain": "leetcode.com",
+    "tagline": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring",
+    "description": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring.",
+    "products": [
+      "LeetCode"
+    ],
+    "logo": {
+      "src": "jobs/leetcode-001/assets/logo.png",
+      "text": "LeetCode",
+      "alt": "LeetCode Logo",
+      "source": ""
+    },
+    "colors": {
+      "accent": "#6366F1",
+      "accentLight": "#818CF8",
+      "background": "#09090B",
+      "background2": "#18181B",
+      "text": "#F9FAFB",
+      "muted": "#9CA3AF",
+      "surface": "#18181B",
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#6B7280"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [],
+    "claims": [
+      {
+        "id": "main",
+        "label": "LeetCode",
+        "value": "See it in action",
+        "sourceUrl": ""
+      }
+    ]
+  },
+  "leetcode.com": {
+    "name": "LeetCode",
+    "domain": "leetcode.com",
+    "tagline": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring",
+    "description": "The world's leading platform for coding interview prep, algorithm practice, and technical hiring.",
+    "products": [
+      "LeetCode"
+    ],
+    "logo": {
+      "src": "jobs/leetcode-001/assets/logo.png",
+      "text": "LeetCode",
+      "alt": "LeetCode Logo",
+      "source": ""
+    },
+    "colors": {
+      "accent": "#6366F1",
+      "accentLight": "#818CF8",
+      "background": "#09090B",
+      "background2": "#18181B",
+      "text": "#F9FAFB",
+      "muted": "#9CA3AF",
+      "surface": "#18181B",
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#6B7280"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [],
+    "claims": [
+      {
+        "id": "main",
+        "label": "LeetCode",
+        "value": "See it in action",
+        "sourceUrl": ""
+      }
+    ]
+  },
+  "spotify.com": {
+    "name": "Spotify",
+    "domain": "spotify.com",
+    "tagline": "Spotify \u2014 built for what's next.",
+    "description": "Spotify is a modern product trusted by millions.",
+    "products": [],
+    "logo": {
+      "src": "jobs/job-1793483143817/assets/logo.png",
+      "text": "Spotify",
+      "alt": "Spotify Logo",
+      "source": "https://spotify.com"
+    },
+    "meta": {
+      "paletteSource": "override"
+    },
+    "colors": {
+      "accent": "#1DB954",
+      "accentLight": "#1ed760",
+      "background": "#121212",
+      "background2": "#181818",
+      "text": "#000000",
+      "muted": "#71717A",
+      "surface": "#181818",
+      "surfaceText": "#09090B",
+      "surfaceMuted": "#6B7280"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/job-1793483143817/assets/studio-hero.png",
+        "alt": "Spotify product screenshot",
+        "source": "https://spotify.com"
+      }
+    ],
+    "claims": []
+  },
+  "duolingo.com": {
+    "name": "Duolingo",
+    "domain": "duolingo.com",
+    "tagline": "Free, fun, and effective courses in languages and more",
+    "description": "Free, fun, and effective courses in languages and more. Learn with quick, science-based lessons personalized to you.",
+    "products": [],
+    "logo": {
+      "src": "jobs/test-universal-duolingo/assets/logo.png",
+      "text": "Duolingo",
+      "alt": "Duolingo Logo",
+      "source": "https://duolingo.com"
+    },
+    "meta": {
+      "paletteSource": "hash"
+    },
+    "colors": {
+      "accent": "hsl(318, 75%, 52%)",
+      "accentLight": "hsl(318, 75%, 52%)",
+      "background": "#FAFAFA",
+      "background2": "#F4F4F5",
+      "text": "#09090B",
+      "muted": "#71717A",
+      "surface": "#F4F4F5",
+      "surfaceText": "#09090B",
+      "surfaceMuted": "#6B7280"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/test-universal-duolingo/assets/studio-hero.png",
+        "alt": "Duolingo product screenshot",
+        "source": "https://duolingo.com"
+      }
+    ],
+    "claims": []
+  },
+  "claude": {
+    "name": "Claude",
+    "domain": "claude.ai",
+    "tagline": "Next-generation AI assistant by Anthropic.",
+    "description": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+    "products": [
+      "Claude 3.5 Sonnet",
+      "Artifacts Interactive Canvas",
+      "Computer Use"
+    ],
+    "logo": {
+      "src": "jobs/claude-bright-001/assets/logo.png",
+      "text": "Claude",
+      "alt": "Claude logo",
+      "source": "https://claude.ai"
+    },
+    "colors": {
+      "accent": "#D97706",
+      "accentLight": "#F59E0B",
+      "background": "#FAF9F5",
+      "background2": "#F3EFE6",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "surface": "#FFFFFF",
+      "surfaceText": "#0F172A",
+      "surfaceMuted": "#64748B"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [],
+    "claims": [
+      {
+        "id": "sonnet",
+        "label": "Frontier Intelligence",
+        "value": "Claude 3.5 Sonnet",
+        "sourceUrl": "https://claude.ai"
+      },
+      {
+        "id": "benchmark",
+        "label": "Coding Benchmark",
+        "value": "#1 Ranked Model",
+        "sourceUrl": "https://claude.ai"
+      }
+    ]
+  },
+  "claude.ai": {
+    "name": "Claude",
+    "domain": "claude.ai",
+    "tagline": "Next-generation AI assistant by Anthropic.",
+    "description": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+    "products": [
+      "Claude 3.5 Sonnet",
+      "Artifacts Interactive Canvas",
+      "Computer Use"
+    ],
+    "logo": {
+      "src": "jobs/claude-bright-001/assets/logo.png",
+      "text": "Claude",
+      "alt": "Claude logo",
+      "source": "https://claude.ai"
+    },
+    "colors": {
+      "accent": "#D97706",
+      "accentLight": "#F59E0B",
+      "background": "#FAF9F5",
+      "background2": "#F3EFE6",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "surface": "#FFFFFF",
+      "surfaceText": "#0F172A",
+      "surfaceMuted": "#64748B"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [],
+    "claims": [
+      {
+        "id": "sonnet",
+        "label": "Frontier Intelligence",
+        "value": "Claude 3.5 Sonnet",
+        "sourceUrl": "https://claude.ai"
+      },
+      {
+        "id": "benchmark",
+        "label": "Coding Benchmark",
+        "value": "#1 Ranked Model",
+        "sourceUrl": "https://claude.ai"
       }
     ]
   }
