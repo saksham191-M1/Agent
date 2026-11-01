@@ -1,33 +1,50 @@
+# Virtual Environments & Python Cache
 venv/
 __pycache__/
 *.pyc
-.env
-data/*.db
-data/*.log
-assets/voices/*.pth
-output/videos/*
-output/thumbnails/*
-output/audio/*
-temp_*.wav
-temp_*.mp3
 .pytest_cache/
 .vscode/
-node_modules/
-**/node_modules/
+
+# Environment Variables & Sensitive Credentials
+.env
+.env.local
+storage_state.json
+**/storage_state.json
+
+# Data & Logging
+data/*.db
+data/*.log
+history.json
+**/history.json
+
+# Media Outputs & Renders
+output/
+input/
+ai_content/output/
+ai_content/blender/
 **/out/
 jobs/*/out/
+remotion/jobs/*/out/
+remotion/public/jobs/
+remotion/assets/default/
+
+# Binary & Media Files
 *.mp4
 *.wav
+*.mp3
 *.png
 *.jpg
 *.jpeg
-debug_login.png
-storage_state.json
-**/storage_state.json
-ai_content/output/
-**/output/renders/
-**/output/audio/
-**/output/temp_ecproj/
-**/temp_ecproj/
-history.json
-**/history.json
+assets/voices/*.pth
+assets/default/audio/vo-s*.mp3
+temp_*.wav
+temp_*.mp3
+
+# Node Dependencies
+node_modules/
+**/node_modules/
+
+# Agent & Tool Cache
+.claude/
+.gitnexus/
+ai_content/scripts/tools/
