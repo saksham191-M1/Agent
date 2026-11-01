@@ -1,0 +1,88 @@
+{
+  "brand": "Claude",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 16,
+  "bpm": 120,
+  "palette": {
+    "background": "#090D16",
+    "background2": "#FAF9F5",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "accent": "#D97706",
+    "accentLight": "#F59E0B",
+    "secondary": "#38BDF8",
+    "isLightTheme": false
+  },
+  "mlMatch": {
+    "category": "MOTION",
+    "score": 0.3641,
+    "template": "Problem-Agitate-Solution",
+    "author": "colecornelll",
+    "techTags": [
+      "threejs",
+      "canvas"
+    ],
+    "referenceUrl": "https://skillry.dev/ai-videos/opus-5-5/colecornelll-047465",
+    "aesthetic": {
+      "is_light_theme": false,
+      "background": "#0B1020",
+      "background2": "#151B33",
+      "surface": "#1E293B",
+      "surfaceText": "#F8FAFC",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#6C5CE7",
+      "accentLight": "#B9B0FF",
+      "secondary": "#38BDF8",
+      "suggested_bpm": 120,
+      "motion_rules": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "master_spatial_stage",
+      "start": 0,
+      "duration": 16,
+      "layout": "hero-type",
+      "headline": "Writing, code, reasoning, and long documents.",
+      "subline": "Next-generation AI assistant built for clear writing, complex coding, deep reasoning, and analyzing massive 200k-token documents.",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ],
+  "audio": {
+    "assetsRoot": "jobs/claude-hybrid-001/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "high_energy_electronic",
+      "volume": 0.18
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.05
+    },
+    "sfxFiles": {
+      "click": "audio/click.wav",
+      "tick": "audio/tick.wav",
+      "pop": "audio/pop.wav",
+      "pop2": "audio/pop2.wav",
+      "whoosh": "audio/whoosh.wav",
+      "swipe": "audio/swipe.wav",
+      "riser": "audio/riser.wav",
+      "success": "audio/success.wav",
+      "logo-sting": "audio/logo-sting.wav"
+    },
+    "duck": 12
+  }
+}

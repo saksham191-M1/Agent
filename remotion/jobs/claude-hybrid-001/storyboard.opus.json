@@ -1,0 +1,108 @@
+{
+  "product_name": "Claude",
+  "narrative_type": "problem_agitate_solution",
+  "selected_template": "Problem-Agitate-Solution",
+  "visual_archetype": "developer_saas",
+  "matched_opus_category": "MOTION",
+  "aesthetic": {
+    "is_light_theme": false,
+    "background": "#0B1020",
+    "background2": "#151B33",
+    "surface": "#1E293B",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#6C5CE7",
+    "accentLight": "#B9B0FF",
+    "secondary": "#38BDF8",
+    "suggested_bpm": 120,
+    "motion_rules": []
+  },
+  "ml_match": {
+    "category": "MOTION",
+    "score": 0.3641,
+    "author": "colecornelll",
+    "tech_tags": [
+      "threejs",
+      "canvas"
+    ],
+    "prompt_snippet": "I made 4 motion videos for @Shillz_Official in 3 days without opening After Effects.\n\nno templates. no stock music. no motion designer.\n\njust Claude writing code.\n\nhere's exactly how, step by step (bookmark this)\n\n【作者补充制作说明】\nthe stack:\n\nClaude (Opus 5.5) writes all of it\nRemotion turns React code into video\nthree.js renders real 3D, so the glass ac",
+    "reference_url": "https://skillry.dev/ai-videos/opus-5-5/colecornelll-047465",
+    "aesthetic": {
+      "is_light_theme": false,
+      "background": "#0B1020",
+      "background2": "#151B33",
+      "surface": "#1E293B",
+      "surfaceText": "#F8FAFC",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#6C5CE7",
+      "accentLight": "#B9B0FF",
+      "secondary": "#38BDF8",
+      "suggested_bpm": 120,
+      "motion_rules": []
+    }
+  },
+  "scene_count": 4,
+  "total_seconds": 16,
+  "music_mood": "high_energy_electronic",
+  "voice_style": "fast_confident",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "duration_seconds": 3.5,
+      "layout": "hero-type",
+      "motion_profile": "punchy",
+      "voiceover": "Stuck switching between tabs, losing context after a few paragraphs?",
+      "kinetic_text": "CONTEXT LOST",
+      "visual_fx": "fast_zoom",
+      "transition_out": "carousel_glide",
+      "requires_ui_image": false,
+      "veo_prompt": "A sleek dark‑mode workspace with fragmented document windows fading out, kinetic text flashing center screen.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 2,
+      "duration_seconds": 4.5,
+      "layout": "split",
+      "motion_profile": "smooth",
+      "voiceover": "You waste hours copying, pasting, and re‑prompting, watching your ideas dissolve with each new request.",
+      "kinetic_text": "ENDLESS REWORK",
+      "visual_fx": "slide_split",
+      "transition_out": "cross_zoom",
+      "requires_ui_image": true,
+      "veo_prompt": "Split screen: left shows a cluttered notebook and endless copy‑paste icons; right shows a frustrated user staring at a blinking cursor.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 3,
+      "duration_seconds": 4.5,
+      "layout": "phone",
+      "motion_profile": "smooth",
+      "voiceover": "Claude handles 200K tokens, keeps your full document in memory, and lets you attach Artifacts for instant code and analysis.",
+      "kinetic_text": "200K TOKEN MEMORY",
+      "visual_fx": "smooth_scroll",
+      "transition_out": "wipe",
+      "requires_ui_image": true,
+      "veo_prompt": "Close‑up of a modern mobile UI scrolling through a massive document, token counter hitting 200K, and an Artifacts panel popping up with code snippets.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 4,
+      "duration_seconds": 3.5,
+      "layout": "cta",
+      "motion_profile": "punchy",
+      "voiceover": "Start creating without limits—try Claude free today.",
+      "kinetic_text": "START FREE",
+      "visual_fx": "pulse_out",
+      "transition_out": "none",
+      "requires_ui_image": false,
+      "veo_prompt": "Bold product logo centered, CTA button glowing, background of clean modern UI elements fading in.",
+      "description": null,
+      "ui_spec": null
+    }
+  ]
+}

@@ -76,15 +76,36 @@ def score_narrative_match(arc: NarrativeArc, profile: ProductProfile) -> float:
 
 def select_narrative(
     profile: ProductProfile,
-    narratives_path: Optional[Path] = None
+    narratives_path: Optional[Path] = None,
+    preferred_arc_id: Optional[str] = None
 ) -> NarrativeArc:
     """
     Selects the optimal NarrativeArc for a ProductProfile from narratives.json.
+    If preferred_arc_id is given (e.g. 'problem', 'pas', 'problem_agitate_solution'),
+    it prioritizes that arc.
     Guarantees no invalid narrative is picked (e.g. pricing arcs with missing prices).
     """
     all_arcs = load_narratives(narratives_path)
     if not all_arcs:
         raise ValueError("No narrative arcs available in registry.")
+
+    if preferred_arc_id:
+        p_lower = preferred_arc_id.lower().strip()
+        alias_map = {
+            "problem": "problem_agitate_solution",
+            "pas": "problem_agitate_solution",
+            "problem_agitate": "problem_agitate_solution",
+            "technical": "technical_deep_dive",
+            "deepdive": "technical_deep_dive",
+            "speedrun": "feature_focus_speedrun",
+            "before_after": "before_after_split",
+            "contrast": "before_after_split",
+            "workflow": "saas_workflow_reveal"
+        }
+        target_id = alias_map.get(p_lower, p_lower)
+        for arc in all_arcs:
+            if arc.id == target_id:
+                return arc
 
     scored_arcs = [
         (arc, score_narrative_match(arc, profile))

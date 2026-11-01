@@ -26,6 +26,13 @@ Your task is to craft a high-impact, brand-authentic video ad storyboard based o
    - Select motion profile matching the product tone: `playful`, `premium`, `technical`, `aggressive`, `minimal`, `smooth`, `punchy`.
    - Select smooth cinematic transitions: `carousel_glide`, `cross_zoom`, `wipe`, `flip`.
 
+## 4b. PROBLEM-FIRST FORMULA MANDATE (When narrative is Problem-Agitate-Solution)
+When writing a problem-first ad:
+- **Scene 1 (The Painful Friction Point)**: Must depict the EXACT real-world struggle the target user experiences daily with this specific product category. Never write lazy abstract words like "Latency kills" or "Data overload". Instead, state the concrete symptom (e.g. for Claude/AI: "CONTEXT LOST AGAIN?", "LOST IN 100-PAGE DOCS?", "CODE BROKEN IN CHUNKS?"). Make the viewer think: "Yes, that frustrates me every single day!"
+- **Scene 2 (Agitate / Contrast)**: Highlight the pain of standard workarounds (e.g. models forgetting after 10 prompts, endless copy-pasting, chopped documents).
+- **Scene 3 (The Breakthrough / Proof)**: Reveal the product solving the exact bottleneck with verified capabilities (e.g. 200,000 token memory, interactive Artifacts canvas).
+- **Scene 4 (CTA)**: High-converting, frictionless call to action to start free.
+
 ## 5. Visual Archetype Resource Catalog
 Select the single best `visual_archetype` from our design system menu for this product:
 - `audio_music`: Music, podcasts, audiobooks, sound tools. (Brutalist kinetic typography slam, dual marquee ribbons, karaoke lyrics).

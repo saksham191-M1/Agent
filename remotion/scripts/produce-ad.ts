@@ -126,7 +126,8 @@ async function main() {
   const name   = args['name'] || '';
   const desc   = args['desc'] || '';
   const jobId  = args['job']  || `job-${Date.now()}`;
-  const themeArg = (args['theme'] || '').toLowerCase(); // 'light', 'dark', 'auto'
+  const themeArg = (args['theme'] || '').toLowerCase(); // 'light', 'bright', 'dark', 'hybrid', 'auto'
+  const formulaArg = (args['formula'] || args['narrative'] || '').toLowerCase(); // 'problem', 'pas', 'technical', etc.
   const templateArg = args['template'] || '';
   const skipScrape  = args['skip-scrape'] === 'true';
   const skipBrain   = args['skip-brain'] === 'true';
@@ -156,6 +157,29 @@ async function main() {
       const src = path.join(sfxSrc, f);
       const dst = path.join(jobDir, 'assets', 'audio', f);
       if (fs.existsSync(src) && !fs.existsSync(dst)) fs.copyFileSync(src, dst);
+    }
+  }
+
+  // Seed visual assets (logo, studio-hero) from sibling jobs if available
+  const cleanName = (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (cleanName) {
+    const jobsDir = path.resolve(process.cwd(), 'jobs');
+    if (fs.existsSync(jobsDir)) {
+      const siblingDirs = fs.readdirSync(jobsDir)
+        .filter(d => d !== jobId && d.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanName))
+        .map(d => path.join(jobsDir, d, 'assets'));
+      for (const assetFile of ['logo.png', 'logo.svg', 'studio-hero.png']) {
+        const targetAsset = path.join(jobDir, 'assets', assetFile);
+        if (!fs.existsSync(targetAsset)) {
+          for (const sDir of siblingDirs) {
+            const candidate = path.join(sDir, assetFile);
+            if (fs.existsSync(candidate)) {
+              fs.copyFileSync(candidate, targetAsset);
+              break;
+            }
+          }
+        }
+      }
     }
   }
 
@@ -238,6 +262,21 @@ async function main() {
       surfaceMuted: '#6B7280'
     };
     fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
+  } else if (themeArg === 'hybrid') {
+    console.log(`[produce-ad] 🌓 Enforcing Hybrid Contrast Theme (Dark Problem Hook -> Warm Porcelain Solution)`);
+    brand.colors = {
+      accent: brand.colors?.accent || '#D97706',
+      accentLight: brand.colors?.accentLight || '#F59E0B',
+      background: '#090D16',
+      background2: '#FAF9F5',
+      text: '#0F172A',
+      muted: '#64748B',
+      surface: '#FFFFFF',
+      surfaceText: '#0F172A',
+      surfaceMuted: '#64748B'
+    };
+    (brand as any).themeMode = 'hybrid';
+    fs.writeFileSync(brandPath, JSON.stringify(brand, null, 2), 'utf8');
   }
 
   // ─────────────────────────────────────────────────────────────────────
@@ -269,9 +308,13 @@ async function main() {
       fs.writeFileSync(storyboardPath, JSON.stringify(fallback, null, 2), 'utf8');
     } else {
       const productDesc = desc || brand.description;
+      const brainArgs = [BRAIN_OPUS_PY, brand.name, productDesc, '--output-json', storyboardPath];
+      if (formulaArg) {
+        brainArgs.push('--formula', formulaArg);
+      }
       const result = spawnSync(
         VENV_PYTHON,
-        [BRAIN_OPUS_PY, brand.name, productDesc, '--output-json', storyboardPath],
+        brainArgs,
         {cwd: path.dirname(BRAIN_OPUS_PY), stdio: 'inherit', encoding: 'utf8'}
       );
       if (result.status !== 0) {

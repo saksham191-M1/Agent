@@ -254,7 +254,7 @@ def build_arc_fallback_storyboard(product_name: str, arc: NarrativeArc, profile:
     }
 
 
-def generate_multi_scene_blueprint(product_name, description="", return_match=False, output_json_path=None):
+def generate_multi_scene_blueprint(product_name, description="", return_match=False, output_json_path=None, formula=None):
     global_rules = load_global_motion_rules()
 
     # ML Prompt Matching against curated Opus viral references
@@ -323,8 +323,8 @@ def generate_multi_scene_blueprint(product_name, description="", return_match=Fa
         language="en"
     )
 
-    # Intelligent Narrative Arc Selection
-    selected_arc = select_narrative(profile)
+    # Intelligent Narrative Arc Selection (or user-specified formula override)
+    selected_arc = select_narrative(profile, preferred_arc_id=formula)
     print(f"{Fore.MAGENTA}🎭 Selected Narrative Arc: {selected_arc.name} ({selected_arc.id}){Fore.RESET}")
 
     response_text = None
@@ -348,13 +348,17 @@ def generate_multi_scene_blueprint(product_name, description="", return_match=Fa
     return response_text
 
 if __name__ == "__main__":
-    # Parse args: brain_opus.py <product_name> [desc] [--output-json <path>]
+    # Parse args: brain_opus.py <product_name> [desc] [--output-json <path>] [--formula <name>]
     positional = []
     output_json_path = None
+    formula_arg = None
     i = 1
     while i < len(sys.argv):
         if sys.argv[i] == "--output-json" and i + 1 < len(sys.argv):
             output_json_path = sys.argv[i + 1]
+            i += 2
+        elif sys.argv[i] in ["--formula", "--narrative"] and i + 1 < len(sys.argv):
+            formula_arg = sys.argv[i + 1]
             i += 2
         else:
             positional.append(sys.argv[i])
@@ -367,9 +371,13 @@ if __name__ == "__main__":
     desc = positional[1] if len(positional) > 1 else ""
 
     print(f"{Fore.CYAN}=== OPUS DIRECTOR AI: AUTONOMOUS STORYBOARD FOR '{app.upper()}' ==={Fore.RESET}\n")
+    if formula_arg:
+        print(f"{Fore.MAGENTA}📌 Directorial Formula Override: '{formula_arg}'{Fore.RESET}\n")
     
     try:
-        raw_result, best_match = generate_multi_scene_blueprint(app, desc, return_match=True, output_json_path=output_json_path)
+        raw_result, best_match = generate_multi_scene_blueprint(
+            app, desc, return_match=True, output_json_path=output_json_path, formula=formula_arg
+        )
         cleaned_json = raw_result.replace('```json', '').replace('```', '').strip()
         data = json.loads(cleaned_json)
         

@@ -1,0 +1,113 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "t0": 0,
+      "t1": 3.5,
+      "role": "hook",
+      "source": "motion-graphic",
+      "visual": "hero-type",
+      "headline": "CONTEXT LOST",
+      "subline": "Stuck switching between tabs, losing context after a few paragraphs?",
+      "onScreenText": "A sleek dark‑mode workspace with fragmented",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 2.1,
+          "type": "tick",
+          "gain": 0.6
+        }
+      ],
+      "transitionOut": "carousel_glide",
+      "camera": null
+    },
+    {
+      "n": 2,
+      "t0": 3.5,
+      "t1": 8,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "split",
+      "headline": "ENDLESS REWORK",
+      "subline": "You waste hours copying, pasting, and re‑prompting, watching your ideas dissolve with",
+      "onScreenText": "Split screen: left shows a cluttered",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.05,
+          "type": "pop",
+          "gain": 0.9
+        }
+      ],
+      "transitionOut": "cross_zoom",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 8,
+      "t1": 12.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "phone",
+      "headline": "200K TOKEN MEMORY",
+      "subline": "Claude handles 200K tokens, keeps your full document in memory, and lets",
+      "onScreenText": "Close‑up of a modern mobile UI",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 1.58,
+          "type": "tick",
+          "gain": 0.4
+        },
+        {
+          "t": 2.25,
+          "type": "tick",
+          "gain": 0.45
+        }
+      ],
+      "transitionOut": "wipe",
+      "camera": null
+    },
+    {
+      "n": 4,
+      "t0": 12.5,
+      "t1": 16,
+      "role": "cta",
+      "source": "motion-graphic",
+      "visual": "cta",
+      "headline": "START FREE",
+      "subline": "Start creating without limits—try Claude free today.",
+      "onScreenText": "Bold product logo centered, CTA button",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.05,
+          "type": "pop",
+          "gain": 0.9
+        },
+        {
+          "t": 0.2,
+          "type": "riser",
+          "gain": 0.65
+        },
+        {
+          "t": 2.8,
+          "type": "logo-sting",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "none",
+      "camera": null
+    }
+  ]
+}

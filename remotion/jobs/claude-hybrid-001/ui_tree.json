@@ -1,0 +1,121 @@
+{
+  "brandId": "claude.ai",
+  "worldBounds": {
+    "width": 1080,
+    "height": 1920,
+    "depth": 2000
+  },
+  "nodes": [
+    {
+      "id": "node_hook_0",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "phrase_flash",
+      "words": [
+        "CONTEXT LOST",
+        "WRITING, CODE, REASONING, AND LONG DOCUMENTS"
+      ],
+      "text": "CONTEXT LOST",
+      "subtext": "Stuck switching between tabs, losing context after a few paragraphs?",
+      "fontSize": 96
+    },
+    {
+      "id": "node_bento_1",
+      "type": "bento_grid",
+      "position3D": [
+        0,
+        0,
+        90
+      ],
+      "rotationDeg": [
+        14,
+        -8,
+        0
+      ],
+      "columns": 2,
+      "cards": [
+        {
+          "id": "bento_0",
+          "title": "Interactive Artifacts Canvas",
+          "subtitle": "You waste hours copying, pasting, and re",
+          "icon": "🛍",
+          "metric": "10x faster",
+          "colSpan": 2
+        },
+        {
+          "id": "bento_1",
+          "title": "Nuanced Writing & Editing",
+          "subtitle": "You waste hours copying, pasting, and re",
+          "icon": "❤️",
+          "metric": "0ms latency",
+          "colSpan": 1
+        },
+        {
+          "id": "bento_2",
+          "title": "Full-Stack Code Generation",
+          "subtitle": "You waste hours copying, pasting, and re",
+          "icon": "🎁",
+          "metric": "99.9% uptime",
+          "colSpan": 1
+        }
+      ]
+    },
+    {
+      "id": "node_phone_2",
+      "type": "phone_mockup",
+      "position3D": [
+        0,
+        0,
+        50
+      ],
+      "rotationDeg": [
+        12,
+        -6,
+        0
+      ],
+      "greeting": "Welcome to Claude",
+      "prompt": "Claude handles 200K tokens, keeps your full document in memo",
+      "search": "Search Claude...",
+      "items": [
+        {
+          "label": "Nuanced Writing & Editing",
+          "icon": "🛍"
+        },
+        {
+          "label": "Full-Stack Code Generation",
+          "icon": "❤️"
+        },
+        {
+          "label": "200K Context Document Analysis",
+          "icon": "🎁"
+        },
+        {
+          "label": "Interactive Artifacts Canvas",
+          "icon": "🏷"
+        }
+      ]
+    },
+    {
+      "id": "node_cta_3",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "word_carousel",
+      "words": [
+        "START FREE",
+        "CLAUDE",
+        "START FREE"
+      ],
+      "text": "START FREE",
+      "subtext": "Start creating without limits—try Claude free today.",
+      "fontSize": 88
+    }
+  ]
+}

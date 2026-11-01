@@ -1,0 +1,62 @@
+{
+  "name": "Claude",
+  "domain": "claude.ai",
+  "tagline": "Writing, code, reasoning, and long documents.",
+  "description": "Next-generation AI assistant built for clear writing, complex coding, deep reasoning, and analyzing massive 200k-token documents.",
+  "what_it_does": "Writing, code, analysis, and long documents",
+  "products": [
+    "Nuanced Writing & Editing",
+    "Full-Stack Code Generation",
+    "200K Context Document Analysis",
+    "Interactive Artifacts Canvas"
+  ],
+  "logo": {
+    "src": "jobs/claude-hybrid-001/assets/logo.png",
+    "text": "Claude",
+    "alt": "Claude Logo",
+    "source": "https://claude.com"
+  },
+  "colors": {
+    "accent": "#D97706",
+    "accentLight": "#F59E0B",
+    "background": "#090D16",
+    "background2": "#FAF9F5",
+    "text": "#0F172A",
+    "muted": "#94A3B8",
+    "surface": "#FFFFFF",
+    "surfaceText": "#0F172A",
+    "surfaceMuted": "#64748B"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [],
+  "claims": [
+    {
+      "id": "context",
+      "label": "Context Window",
+      "value": "200K Tokens",
+      "sourceUrl": "https://claude.ai"
+    },
+    {
+      "id": "artifacts",
+      "label": "Live Interactive Canvas",
+      "value": "Artifacts",
+      "sourceUrl": "https://claude.ai"
+    },
+    {
+      "id": "capabilities",
+      "label": "Core Capabilities",
+      "value": "Writing, Code & Analysis",
+      "sourceUrl": "https://claude.ai"
+    }
+  ],
+  "themeMode": "hybrid"
+}
