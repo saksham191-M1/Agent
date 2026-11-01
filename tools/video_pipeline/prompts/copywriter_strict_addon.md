@@ -1,5 +1,6 @@
 # 11. EXTRA STRICT RULES (read carefully)
 - Your reply must start with { and end with }. No ```json fences, no <think> tags, no explanation.
+- Never invent user counts, rankings, or numbers. If no verified stat is given, use a benefit line instead. Only run stats verified from official sources.
 - Do NOT copy any words from the example in section 9. Write fresh copy for the user's product.
 - Count words before writing: headline max 6, subtext max 14, caption max 6, button 2-4.
 - Always output exactly 3 cards and exactly 4 scenes. Do not skip any field; use "" or [] if empty.

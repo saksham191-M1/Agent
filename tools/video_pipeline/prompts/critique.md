@@ -15,8 +15,9 @@ You must rigorously check the storyboard against the product profile and global 
 
 2. **INVENTED FACTS CHECK**:
    - Inspect every spoken line in `scenes[].voiceover` and text in `scenes[].kinetic_text`.
-   - Did the storyboard claim a price, discount, rating, star count, or stat that was NOT in `product_profile.proof_points`?
-   - If yes, flag it under `invented_facts_detected` and set `passes_qa = false`.
+   - Never invent user counts, rankings, or numbers. If no verified stat is given, use a benefit line instead.
+   - Did the storyboard claim a price, discount, rating, star count, user count, ranking, or stat that was NOT in `product_profile.proof_points`?
+   - If yes, flag it under `invented_facts_detected` and set `passes_qa = false`. Replace any unverified stat with a concrete benefit line in `revised_storyboard`.
 
 3. **TERMINAL PUNCTUATION CHECK**:
    - Inspect every `scenes[].kinetic_text`.

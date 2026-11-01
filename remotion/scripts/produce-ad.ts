@@ -24,6 +24,7 @@ import {assembleScenes} from './scene-assembler';
 import {generateJobRegistry} from './job-discovery';
 import {getCachedBrand, saveBrandToCache} from './brand-cache';
 import {validateJob} from './lib/job-guard';
+import {verifyHeadlineRendered} from './lib/check-headline-rendered';
 import type {BrandJson} from '../engine/types';
 import {detectArchetype, generateArchetypeScene, type VisualArchetype} from './archetypes';
 
@@ -97,6 +98,7 @@ function writeSceneEntry(jobId: string, brand: BrandJson, archetype: VisualArche
 import {UniversalCommercialStage} from '../../../engine/UniversalCommercialStage';
 import brandData from '../brand.json';
 import specData from '../spec.json';
+import storyboardData from '../storyboard.json';
 
 const Scene: React.FC = () => (
   <UniversalCommercialStage
@@ -104,6 +106,7 @@ const Scene: React.FC = () => (
     archetype="${archetype}"
     brand={brandData as any}
     spec={specData as any}
+    storyboard={storyboardData as any}
   />
 );
 
@@ -344,6 +347,13 @@ async function main() {
   // ─────────────────────────────────────────────────────────────────────
   step(4, `Writing scenes/index.tsx for archetype [${selectedArchetype}]`);
   writeSceneEntry(jobId, brand, selectedArchetype);
+
+  // Step 4b: Verify headline is wired into video text layer and font minimums are respected
+  const headlineAudit = verifyHeadlineRendered(path.resolve(process.cwd(), 'jobs'), jobId);
+  if (headlineAudit.errors.length > 0 && args['strict'] === 'true') {
+    console.error(`[produce-ad] ❌ Headline / typography audit failed! Halting render.`);
+    process.exit(1);
+  }
 
   // Ensure public assets are mirrored so Remotion Webpack server never 404s
   const publicAssetDir = path.resolve(process.cwd(), 'public', 'jobs', jobId, 'assets');

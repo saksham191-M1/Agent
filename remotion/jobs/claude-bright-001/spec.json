@@ -18,15 +18,14 @@
   },
   "mlMatch": {
     "category": "MOTION",
-    "score": 0.3575,
+    "score": 0.3641,
     "template": "Technical Deep Dive",
-    "author": "iammukeshm",
+    "author": "colecornelll",
     "techTags": [
-      "canvas",
-      "svg",
-      "css"
+      "threejs",
+      "canvas"
     ],
-    "referenceUrl": "https://skillry.dev/ai-videos/opus-5-5/iammukeshm-421585",
+    "referenceUrl": "https://skillry.dev/ai-videos/opus-5-5/colecornelll-047465",
     "aesthetic": {
       "is_light_theme": false,
       "background": "#0B1020",
@@ -48,8 +47,8 @@
       "start": 0,
       "duration": 15,
       "layout": "hero-type",
-      "headline": "Next-generation AI assistant by Anthropic.",
-      "subline": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+      "headline": "Writing, code, reasoning, and long documents.",
+      "subline": "Next-generation AI assistant built for clear writing, complex coding, deep reasoning, and analyzing massive 200k-token documents.",
       "transitionOut": "none",
       "sfx": [],
       "vo": "",

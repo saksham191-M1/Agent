@@ -16,67 +16,90 @@
       ],
       "effect": "phrase_flash",
       "words": [
-        "ULTRA LOW LATENCY",
-        "NEXT-GENERATION AI ASSISTANT BY ANTHROPIC"
+        "LATENCY KILLS",
+        "WRITING, CODE, REASONING, AND LONG DOCUMENTS"
       ],
-      "text": "ULTRA LOW LATENCY",
-      "subtext": "Tired of latency spikes and endless config files? Your code deserves an assistan",
+      "text": "LATENCY KILLS",
+      "subtext": "Developers waste seconds waiting on flaky AI prompts, throttling productivity.",
       "fontSize": 96
     },
     {
-      "id": "node_bento_1",
-      "type": "bento_grid",
+      "id": "node_browser_1",
+      "type": "browser_mockup",
       "position3D": [
         0,
-        0,
-        90
+        10,
+        60
       ],
       "rotationDeg": [
-        14,
-        -8,
+        16,
+        -10,
         0
       ],
-      "columns": 2,
+      "title": "Run a single CLI command, paste the API key, and Claude spins up instantly on the global edge",
+      "detail": "Writing, code, reasoning, and long documents.",
+      "location": "claude.ai",
+      "imageSrc": "jobs/claude-bright-001/assets/studio-hero.png",
       "cards": [
         {
-          "id": "bento_0",
-          "title": "Claude 3.5 Sonnet",
-          "subtitle": "Run a single CLI command, paste an API s",
-          "icon": "🤖",
-          "metric": "10x faster",
-          "colSpan": 2
+          "label": "Interactive Artifacts Canvas",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "▶"
         },
         {
-          "id": "bento_1",
-          "title": "Artifacts Interactive Canvas",
-          "subtitle": "Run a single CLI command, paste an API s",
-          "icon": "💡",
-          "metric": "0ms latency",
-          "colSpan": 1
+          "label": "Nuanced Writing & Editing",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "🎬"
         },
         {
-          "id": "bento_2",
-          "title": "Computer Use",
-          "subtitle": "Run a single CLI command, paste an API s",
-          "icon": "🔮",
-          "metric": "99.9% uptime",
-          "colSpan": 1
+          "label": "Full-Stack Code Generation",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "⭐"
         }
-      ]
+      ],
+      "showCursor": true
     },
     {
-      "id": "node_metric_2",
-      "type": "metric_card",
+      "id": "node_browser_2",
+      "type": "browser_mockup",
       "position3D": [
         0,
-        0,
+        10,
+        60
+      ],
+      "rotationDeg": [
+        16,
+        -10,
         0
       ],
-      "label": "Frontier Intelligence",
-      "value": "Claude 3.5 Sonnet",
-      "delta": "",
-      "chartPoints": [],
-      "accentColor": "#D97706"
+      "title": "Over 200K tokens per request, zero‑config scaling, and real‑time analysis across every region",
+      "detail": "Writing, code, reasoning, and long documents.",
+      "location": "claude.ai",
+      "imageSrc": "jobs/claude-bright-001/assets/studio-hero.png",
+      "cards": [
+        {
+          "label": "200K Context Document Analysis",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "▶"
+        },
+        {
+          "label": "Interactive Artifacts Canvas",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "🎬"
+        },
+        {
+          "label": "Nuanced Writing & Editing",
+          "detail": "Writing, code, reasoning, and long documents.",
+          "action": "Open →",
+          "icon": "⭐"
+        }
+      ],
+      "showCursor": true
     },
     {
       "id": "node_cta_3",
@@ -93,7 +116,7 @@
         "GET STARTED"
       ],
       "text": "GET STARTED",
-      "subtext": "Install Claude today via npm or brew, and dive into the docs to start building s",
+      "subtext": "Install Claude via npm or brew now, and read the docs to unleash AI‑powered writ",
       "fontSize": 88
     }
   ]

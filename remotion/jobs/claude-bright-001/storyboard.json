@@ -7,8 +7,8 @@
       "role": "hook",
       "source": "motion-graphic",
       "visual": "hero-type",
-      "headline": "ULTRA LOW LATENCY",
-      "subline": "Tired of latency spikes and endless config files? Your code deserves an",
+      "headline": "LATENCY KILLS",
+      "subline": "Developers waste seconds waiting on flaky AI prompts, throttling productivity.",
       "onScreenText": "Dark tech lab backdrop with neon",
       "dialogue": "",
       "sfx": [
@@ -32,31 +32,10 @@
       "t1": 7.5,
       "role": "feature",
       "source": "motion-graphic",
-      "visual": "split",
+      "visual": "browser",
       "headline": "ONE LINE DEPLOY",
-      "subline": "Run a single CLI command, paste an API snippet, and watch Claude",
-      "onScreenText": "Left side shows a terminal window",
-      "dialogue": "",
-      "sfx": [
-        {
-          "t": 0.1,
-          "type": "pop",
-          "gain": 0.85
-        }
-      ],
-      "transitionOut": "cross_zoom",
-      "camera": null
-    },
-    {
-      "n": 3,
-      "t0": 7.5,
-      "t1": 11.5,
-      "role": "feature",
-      "source": "motion-graphic",
-      "visual": "big-number",
-      "headline": "#1 RANKED MODEL",
-      "subline": "Claude 3.5 Sonnet is the #1 ranked model, trusted by developers worldwide",
-      "onScreenText": "Bold oversized '#1' animates from the",
+      "subline": "Run a single CLI command, paste the API key, and Claude spins",
+      "onScreenText": "Clean modern UI showing a terminal",
       "dialogue": "",
       "sfx": [
         {
@@ -65,17 +44,38 @@
           "gain": 0.45
         },
         {
-          "t": 1.6,
-          "type": "pop2",
-          "gain": 0.75
-        },
-        {
-          "t": 3.4,
-          "type": "success",
-          "gain": 0.55
+          "t": 0.9,
+          "type": "click",
+          "gain": 0.8
         }
       ],
       "transitionOut": "wipe",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 7.5,
+      "t1": 11.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "browser",
+      "headline": "200K TOKENS",
+      "subline": "Over 200K tokens per request, zero‑config scaling, and real‑time analysis across every",
+      "onScreenText": "Animated metric overlay on the dashboard:",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.1,
+          "type": "pop",
+          "gain": 0.85
+        },
+        {
+          "t": 0.9,
+          "type": "click",
+          "gain": 0.8
+        }
+      ],
+      "transitionOut": "cross_zoom",
       "camera": null
     },
     {
@@ -86,8 +86,8 @@
       "source": "motion-graphic",
       "visual": "cta",
       "headline": "GET STARTED",
-      "subline": "Install Claude today via npm or brew, and dive into the docs",
-      "onScreenText": "Clean brand lockup with Claude logo,",
+      "subline": "Install Claude via npm or brew now, and read the docs to",
+      "onScreenText": "Brand lockup with Claude logo, npm",
       "dialogue": "",
       "sfx": [
         {

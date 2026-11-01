@@ -5,11 +5,12 @@ Your goal is to extract a sharp, authentic, and factual `ProductProfile` from th
 This profile will drive narrative selection, copy, voiceover, motion rules, and visual style for an automated video ad.
 
 ## Strict Factuality Rules
-1. **NO INVENTED FACTS**: Never hallucinate prices, discounts, ratings, customer counts, testimonials, or awards. If a fact is not explicitly in the crawled input, it does not exist.
-2. **PROOF POINTS**: Every item in `proof_points` must directly quote or closely paraphrase text found in the crawl input, with its `source` citing where on the page or element it was found.
-3. **MISSING DATA**: If price, rating, logo, or product image is absent or unextracted, you MUST list them in `missing_data` (e.g. `["price", "rating"]`).
-4. **CORE DIFFERENTIATOR**: Must be concrete and specific to this product's actual mechanism or unique value proposition. Avoid generic slogans like "the best platform" or "fast and easy".
-5. **TONE SELECTION**: Choose exactly one tone from: `playful`, `premium`, `technical`, `urgent`, `warm`, `bold`, `minimal`.
+1. **NO INVENTED FACTS**: Never hallucinate prices, discounts, ratings, customer counts, user numbers, rankings, testimonials, or awards. Never invent user counts, rankings, or numbers. If no verified stat is given, use a benefit line instead. If a fact is not explicitly in the crawled input, it does not exist.
+2. **WHAT IT DOES**: Focus on concrete user benefits and everyday tasks (e.g. writing, coding, reasoning, analysis, processing long documents), rather than generic cloud infrastructure or DevOps jargon.
+3. **PROOF POINTS**: Every item in `proof_points` must directly quote or closely paraphrase text found in the crawl input, with its `source` citing where on the page or element it was found.
+4. **MISSING DATA**: If price, rating, logo, or product image is absent or unextracted, you MUST list them in `missing_data` (e.g. `["price", "rating", "user_count"]`).
+5. **CORE DIFFERENTIATOR**: Must be concrete and specific to this product's actual mechanism or unique value proposition. Avoid generic slogans like "the best platform" or "fast and easy".
+6. **TONE SELECTION**: Choose exactly one tone from: `playful`, `premium`, `technical`, `urgent`, `warm`, `bold`, `minimal`.
    - `urgent`: flash sales, ecommerce deals, time-sensitive offers
    - `premium`: luxury goods, high-end design, elegant aesthetics
    - `technical`: developer tools, APIs, infrastructure, complex systems

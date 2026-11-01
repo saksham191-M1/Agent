@@ -19,7 +19,9 @@ export interface GuardIssue {
     | 'PALETTE_MISMATCH'
     | 'LAYOUT_NODE_MISMATCH'
     | 'BAD_CLAIM'
-    | 'WAIVER_INVALID';
+    | 'WAIVER_INVALID'
+    | 'HEADLINE_UNWIRED'
+    | 'TYPOGRAPHY_VIOLATION';
   message: string;
 }
 
@@ -234,6 +236,18 @@ export function validateJob(jobsRoot: string, jobId: string): ValidationResult {
       errors.push({
         code: 'WAIVER_INVALID',
         message: `Failed to parse known-exceptions.json: ${e?.message}`
+      });
+    }
+  }
+
+  // 9. Headline wiring check
+  const scenesIndexPath = path.join(jobDir, 'scenes', 'index.tsx');
+  if (fs.existsSync(scenesIndexPath)) {
+    const sceneCode = fs.readFileSync(scenesIndexPath, 'utf8');
+    if (!sceneCode.includes('storyboard={storyboardData') && !sceneCode.includes('storyboardData')) {
+      errors.push({
+        code: 'HEADLINE_UNWIRED',
+        message: `scenes/index.tsx does not wire storyboardData to UniversalCommercialStage. Headlines will fail to render.`
       });
     }
   }

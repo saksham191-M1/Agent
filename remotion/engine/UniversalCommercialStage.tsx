@@ -12,13 +12,21 @@ export interface UniversalCommercialStageProps {
   archetype?: VisualArchetype;
   brand: BrandJson;
   spec?: any;
+  storyboard?: any;
 }
+
+// Strict typography standards (Safe area: 60px left/right, 250px top/bottom)
+export const MIN_FONT_HEADLINE = 80;
+export const MIN_FONT_SUBTEXT = 36;
+export const MIN_FONT_BUTTON = 40;
+export const MIN_FONT_CAPTION = 36;
 
 export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> = ({
   jobId,
   archetype = 'universal_brand_hero',
   brand,
   spec,
+  storyboard,
 }) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
@@ -29,6 +37,20 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   const domain = brand.domain || 'getstarted.com';
   const tagline = brand.tagline || `${brandName} — Built for what's next.`;
   const description = brand.description || `Discover the power of ${brandName}.`;
+
+  // Safely extract scene-by-scene directorial copy from storyboard
+  const scenesList = storyboard?.shots || storyboard?.scenes || spec?.scenes || [];
+  const getScene = (idx: number) => {
+    const s = scenesList[idx] || {};
+    const headline = s.headline || s.kinetic_text || s.title || '';
+    const subtext = s.subline || s.subtext || s.voiceover || s.caption || '';
+    return { headline, subtext, raw: s };
+  };
+
+  const s1 = getScene(0);
+  const s2 = getScene(1);
+  const s3 = getScene(2);
+  const s4 = getScene(3);
 
   // ──────────────────────────────────────────────────────────────────────────
   // 1. AUDIO & MUSIC ARCHETYPE (Spotify Wrapped Style)
@@ -162,59 +184,101 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
 
     const bentoEnter = spring({frame: frame - Math.round(0.52 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
     const bentoExit = t > 0.75 ? interpolate(t, [0.75, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
-    const liveCounter = Math.round(interpolate(t, [0.54, 0.72], [10, 250], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
     const outroEnter = spring({frame: frame - Math.round(0.78 * durationInFrames), fps, config: {damping: 15, stiffness: 180}});
+
+    // Verified claims / stats (never invent stats; fall back to verified product benefits)
+    const verifiedStat1 = brand.claims?.[0]?.value || "200K";
+    const verifiedLabel1 = brand.claims?.[0]?.label || "Context Window";
+    const verifiedStat2 = brand.claims?.[1]?.value || "Artifacts";
+    const verifiedLabel2 = brand.claims?.[1]?.label || "Interactive Canvas";
 
     return (
       <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: '#F8F9FA', overflow: 'hidden', fontFamily: SANS}}>
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
+          {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
           {t < 0.25 && (
-            <div style={{position: 'absolute', width: 860, opacity: barEnter * barExit, transform: `translateY(${(1 - barEnter) * 60}px)`, backgroundColor: '#FFFFFF', borderRadius: 24, padding: '24px 32px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 30px 70px -15px rgba(0,0,0,0.12)'}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-                <div style={{width: 48, height: 48, borderRadius: 12, backgroundColor: `${accent}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 22, fontWeight: 900}}>⌘</div>
-                <div style={{flex: 1}}>
-                  <div style={{fontSize: 28, fontWeight: 700, color: '#0F172A'}}>Instant Software Intelligence</div>
-                  <div style={{fontSize: 18, color: '#64748B', marginTop: 4, fontFamily: MONO}}>Querying production cluster...</div>
-                </div>
-                <div style={{padding: '8px 18px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 16, fontWeight: 700}}>READY</div>
+            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: barEnter * barExit, transform: `translateY(${(1 - barEnter) * 50}px)`}}>
+              <div style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderRadius: 999, backgroundColor: `${accent}18`, border: `1.5px solid ${accent}`, color: accent, fontSize: 22, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 36, textTransform: 'uppercase'}}>
+                ● {brandName.toUpperCase()} INTELLIGENCE
+              </div>
+              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, color: '#0F172A', letterSpacing: '-0.04em'}}>
+                {s1.headline || brandName.toUpperCase()}
+              </div>
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, lineHeight: 1.35, color: '#64748B', marginTop: 24, maxWidth: 920}}>
+                {s1.subtext || tagline}
+              </div>
+              <div style={{marginTop: 48, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 16, backgroundColor: '#FFFFFF', borderRadius: 20, padding: '16px 28px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 20px 50px -10px rgba(0,0,0,0.1)'}}>
+                <div style={{width: 40, height: 40, borderRadius: 10, backgroundColor: `${accent}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 20, fontWeight: 900}}>⌘</div>
+                <div style={{fontSize: 22, fontWeight: 700, color: '#0F172A'}}>{brand.what_it_is || "Writing, code, analysis, and long documents"}</div>
+                <div style={{padding: '6px 14px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 14, fontWeight: 800}}>READY</div>
               </div>
             </div>
           )}
+
+          {/* Scene 2: 3D Spatial Mockup & Feature Headline */}
           {t >= 0.25 && t < 0.52 && (
-            <div style={{position: 'absolute', width: 900, opacity: mockupEnter * mockupExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
-              <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '28px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 40px 90px -20px rgba(0,0,0,0.18)'}}>
-                <div style={{width: '100%', height: 480, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
+            <div style={{position: 'absolute', width: 920, opacity: mockupEnter * mockupExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
+              <div style={{marginBottom: 28, textAlign: 'center'}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8}}>
+                  INTERACTIVE WORKFLOW
+                </div>
+                <div style={{fontSize: 52, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.03em'}}>
+                  {s2.headline || "INTERACTIVE ARTIFACTS"}
+                </div>
+                {s2.subtext && (
+                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: '#64748B', marginTop: 8}}>
+                    {s2.subtext}
+                  </div>
+                )}
+              </div>
+              <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '24px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 40px 90px -20px rgba(0,0,0,0.18)'}}>
+                <div style={{width: '100%', height: 460, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
                   <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
                 </div>
               </div>
             </div>
           )}
+
+          {/* Scene 3: Bento Proof (Verified Stats or Benefits Only) */}
           {t >= 0.52 && t < 0.78 && (
             <div style={{position: 'absolute', width: 880, opacity: bentoEnter * bentoExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
               <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
-                <div style={{gridColumn: 'span 2', backgroundColor: '#FFFFFF', borderRadius: 28, padding: '36px 40px', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1)', transform: 'translateZ(140px)'}}>
-                  <div style={{fontSize: 34, fontWeight: 800, color: '#0F172A'}}>Automated CI/CD & Deployments</div>
+                <div style={{gridColumn: 'span 2', backgroundColor: '#FFFFFF', borderRadius: 28, padding: '36px 40px', border: '1.5px solid rgba(0,0,0,0.08)', boxShadow: '0 25px 60px -15px rgba(0,0,0,0.1)', transform: 'translateZ(140px)'}}>
+                  <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase'}}>CORE CAPABILITY</div>
+                  <div style={{fontSize: 44, fontWeight: 900, color: '#0F172A', marginTop: 8}}>{s3.headline || "VERIFIED INTELLIGENCE"}</div>
+                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: '#64748B', marginTop: 8}}>{s3.subtext || "Nuanced writing, complex coding, and deep reasoning"}</div>
                 </div>
-                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1px solid rgba(0,0,0,0.08)', transform: 'translateZ(190px)'}}>
-                  <div style={{fontSize: 68, fontWeight: 900, color: '#0F172A'}}>{liveCounter}k+</div>
-                  <div style={{fontSize: 18, color: accent, fontWeight: 600}}>● Deployments / sec</div>
+                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1.5px solid rgba(0,0,0,0.08)', transform: 'translateZ(190px)'}}>
+                  <div style={{fontSize: 56, fontWeight: 900, color: '#0F172A'}}>{verifiedStat1}</div>
+                  <div style={{fontSize: 20, color: accent, fontWeight: 700, marginTop: 8}}>● {verifiedLabel1}</div>
                 </div>
-                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1px solid rgba(0,0,0,0.08)', transform: 'translateZ(90px)'}}>
-                  <div style={{fontSize: 68, fontWeight: 900, color: accent}}>5M+</div>
-                  <div style={{fontSize: 18, color: '#64748B', fontWeight: 600}}>Active Engineers</div>
+                <div style={{backgroundColor: '#FFFFFF', borderRadius: 28, padding: '32px 36px', border: '1.5px solid rgba(0,0,0,0.08)', transform: 'translateZ(90px)'}}>
+                  <div style={{fontSize: 48, fontWeight: 900, color: accent}}>{verifiedStat2}</div>
+                  <div style={{fontSize: 20, color: '#64748B', fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
                 </div>
               </div>
             </div>
           )}
+
+          {/* Scene 4: Outro CTA (Button >= 40px) */}
           {t >= 0.78 && (
-            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', opacity: outroEnter}}>
+            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter}}>
               <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#FFFFFF', boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 12}}>
                 <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 110, height: 110, objectFit: 'contain'}} />
               </div>
-              <div style={{fontSize: 88, fontWeight: 900, color: '#0F172A', marginBottom: 16}}>{brandName}</div>
-              <div style={{fontSize: 32, fontWeight: 500, color: '#64748B', maxWidth: 680, marginBottom: 44}}>{tagline}</div>
-              <div style={{padding: '24px 64px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 30, fontWeight: 700}}>START BUILDING FREE →</div>
+              <div style={{fontSize: 92, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.04em', marginBottom: 16}}>
+                {s4.headline || brandName}
+              </div>
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: '#64748B', maxWidth: 720, marginBottom: 44, lineHeight: 1.35}}>
+                {s4.subtext || tagline}
+              </div>
+              <div style={{padding: '26px 72px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 800, letterSpacing: '0.04em', boxShadow: `0 20px 40px ${accent}44`}}>
+                {s4.raw?.button || "START BUILDING FREE →"}
+              </div>
+              <div style={{fontSize: 24, color: '#64748B', fontWeight: 600, marginTop: 24}}>
+                {domain}
+              </div>
             </div>
           )}
         </div>

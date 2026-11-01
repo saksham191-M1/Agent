@@ -1383,12 +1383,14 @@
   "claude": {
     "name": "Claude",
     "domain": "claude.ai",
-    "tagline": "Next-generation AI assistant by Anthropic.",
-    "description": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+    "tagline": "Writing, code, reasoning, and long documents.",
+    "description": "Next-generation AI assistant built for clear writing, complex coding, deep reasoning, and analyzing massive 200k-token documents.",
+    "what_it_does": "Writing, code, analysis, and long documents",
     "products": [
-      "Claude 3.5 Sonnet",
-      "Artifacts Interactive Canvas",
-      "Computer Use"
+      "Nuanced Writing & Editing",
+      "Full-Stack Code Generation",
+      "200K Context Document Analysis",
+      "Interactive Artifacts Canvas"
     ],
     "logo": {
       "src": "jobs/claude-bright-001/assets/logo.png",
@@ -1420,15 +1422,21 @@
     "imagery": [],
     "claims": [
       {
-        "id": "sonnet",
-        "label": "Frontier Intelligence",
-        "value": "Claude 3.5 Sonnet",
+        "id": "context",
+        "label": "Context Window",
+        "value": "200K Tokens",
         "sourceUrl": "https://claude.ai"
       },
       {
-        "id": "benchmark",
-        "label": "Coding Benchmark",
-        "value": "#1 Ranked Model",
+        "id": "artifacts",
+        "label": "Live Interactive Canvas",
+        "value": "Artifacts",
+        "sourceUrl": "https://claude.ai"
+      },
+      {
+        "id": "capabilities",
+        "label": "Core Capabilities",
+        "value": "Writing, Code & Analysis",
         "sourceUrl": "https://claude.ai"
       }
     ]
@@ -1436,12 +1444,14 @@
   "claude.ai": {
     "name": "Claude",
     "domain": "claude.ai",
-    "tagline": "Next-generation AI assistant by Anthropic.",
-    "description": "Next-generation AI assistant built for code, reasoning, writing, and deep analysis.",
+    "tagline": "Writing, code, reasoning, and long documents.",
+    "description": "Next-generation AI assistant built for clear writing, complex coding, deep reasoning, and analyzing massive 200k-token documents.",
+    "what_it_does": "Writing, code, analysis, and long documents",
     "products": [
-      "Claude 3.5 Sonnet",
-      "Artifacts Interactive Canvas",
-      "Computer Use"
+      "Nuanced Writing & Editing",
+      "Full-Stack Code Generation",
+      "200K Context Document Analysis",
+      "Interactive Artifacts Canvas"
     ],
     "logo": {
       "src": "jobs/claude-bright-001/assets/logo.png",
@@ -1473,15 +1483,21 @@
     "imagery": [],
     "claims": [
       {
-        "id": "sonnet",
-        "label": "Frontier Intelligence",
-        "value": "Claude 3.5 Sonnet",
+        "id": "context",
+        "label": "Context Window",
+        "value": "200K Tokens",
         "sourceUrl": "https://claude.ai"
       },
       {
-        "id": "benchmark",
-        "label": "Coding Benchmark",
-        "value": "#1 Ranked Model",
+        "id": "artifacts",
+        "label": "Live Interactive Canvas",
+        "value": "Artifacts",
+        "sourceUrl": "https://claude.ai"
+      },
+      {
+        "id": "capabilities",
+        "label": "Core Capabilities",
+        "value": "Writing, Code & Analysis",
         "sourceUrl": "https://claude.ai"
       }
     ]

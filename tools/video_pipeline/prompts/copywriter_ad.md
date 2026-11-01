@@ -26,7 +26,8 @@ Before writing, decide:
 - Text must be short enough to read in the time the scene is on screen (about 3 words per second).
 
 # 5. FACT RULES (strict)
-- Use ONLY facts given in the brief. Never invent numbers, user counts, awards, prices, specs, certifications, partnerships, or features.
+- Use ONLY facts given in the brief. Never invent numbers, user counts, rankings, awards, prices, specs, certifications, partnerships, or features.
+- Never invent user counts, rankings, or numbers. If no verified stat is given, use a benefit line instead. Only run stats verified from official sources.
 - If a strong line would need a missing fact, write a safe benefit line instead and add what is missing to "needs_verification".
 - Every number, spec, comparison, "free", "no ads", "lossless"-type claim goes into "claims_to_verify" with a short reason.
 - No competitor names. No health, financial-return, or guarantee claims unless the user supplied them.
