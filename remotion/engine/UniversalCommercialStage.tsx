@@ -302,21 +302,30 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'video_streaming') {
     const isLight = spec?.palette?.isLightTheme ?? false;
-    const stageBg = brand.colors?.background || (isLight ? '#FCF6F6' : '#0D0709');
-    const textPrimary = isLight ? '#0F172A' : '#FFFFFF';
+    // Soothing Velvet Dark Foundation (soft atmospheric depth instead of harsh obsidian)
+    const stageBg = isLight 
+      ? (brand.colors?.background || '#FCF6F6')
+      : `radial-gradient(circle at 50% 18%, ${accent}1A 0%, rgba(22, 26, 38, 0.94) 48%, #10131B 100%)`;
+    const textPrimary = isLight ? '#0F172A' : '#F8FAFC';
     const textSecondary = isLight ? '#64748B' : '#94A3B8';
-    const cardBg = isLight ? '#FFFFFF' : '#140E10';
-    const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : `1.5px solid ${accent}33`;
+    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.055)';
+    const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1px solid rgba(255, 255, 255, 0.12)';
 
     const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.05], {extrapolateRight: 'clamp'});
     const beat1Enter = spring({frame: frame - 4, fps, config: {damping: 12, stiffness: 200}});
     const beat1Exit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
+    // Scene 2: 3D Billboard with smooth exit push
     const billboardEnter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const billboardExit = t > 0.49 ? interpolate(t, [0.49, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const billboardExit = t > 0.48 ? interpolate(t, [0.48, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const billboardScalePush = interpolate(t, [0.48, 0.52], [1.02, 1.06], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const billboardTiltY = interpolate(t, [0.25, 0.52], [-10, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-    const bentoEnter = spring({frame: frame - Math.round(0.52 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    // Scene 3: Smooth spatial glide-in (completely eliminates the sudden "pop")
+    const bentoProgress = interpolate(t, [0.49, 0.55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const bentoY = interpolate(bentoProgress, [0, 1], [50, 0]);
+    const bentoScale = interpolate(bentoProgress, [0, 1], [0.94, 1.0]);
+    const bentoOpacity = interpolate(bentoProgress, [0, 1], [0, 1]);
     const bentoExit = t > 0.74 ? interpolate(t, [0.74, 0.77], [1, 0], {extrapolateRight: 'clamp'}) : 1;
 
     const outroEnter = spring({frame: frame - Math.round(0.77 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
@@ -328,9 +337,9 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
     const verifiedLabel2 = brand.claims?.[1]?.label || "Offline Downloads";
 
     return (
-      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: stageBg, overflow: 'hidden', fontFamily: SANS}}>
+      <div style={{width: 1080, height: 1920, position: 'relative', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
         {/* Ambient Cinema Beam */}
-        <div style={{position: 'absolute', top: -160, left: '50%', transform: 'translateX(-50%)', width: 900, height: 650, borderRadius: '50%', background: `radial-gradient(circle, ${accent}30 0%, rgba(5,7,11,0) 70%)`}} />
+        <div style={{position: 'absolute', top: -160, left: '50%', transform: 'translateX(-50%)', width: 900, height: 650, borderRadius: '50%', background: `radial-gradient(circle, ${accent}28 0%, rgba(16,19,27,0) 70%)`}} />
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
           {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
           {t < 0.25 && (
@@ -352,7 +361,7 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
 
           {/* Scene 2: 3D Curved Billboard Showcase */}
           {t >= 0.25 && t < 0.52 && (
-            <div style={{position: 'absolute', width: 940, opacity: billboardEnter * billboardExit, transform: `rotateY(${billboardTiltY}deg) scale(1.02)`, transformStyle: 'preserve-3d'}}>
+            <div style={{position: 'absolute', width: 940, opacity: billboardEnter * billboardExit, transform: `rotateY(${billboardTiltY}deg) scale(${billboardScalePush})`, transformStyle: 'preserve-3d'}}>
               <div style={{marginBottom: 24, textAlign: 'center'}}>
                 <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8}}>
                   PREMIER STREAMING EXPERIENCE
@@ -366,7 +375,7 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
                   </div>
                 )}
               </div>
-              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, boxShadow: isLight ? '0 30px 80px -10px rgba(0,0,0,0.15)' : `0 35px 90px -15px ${accent}33, 0 0 40px rgba(0,0,0,0.8)`}}>
+              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, backdropFilter: 'blur(20px)', boxShadow: isLight ? '0 30px 80px -10px rgba(0,0,0,0.15)' : `0 35px 90px -15px rgba(0,0,0,0.5), 0 0 40px ${accent}22`}}>
                 <div style={{position: 'relative', width: '100%', height: 480}}>
                   <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center'}} />
                   <div style={{position: 'absolute', top: 20, left: 24, padding: '8px 20px', borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.2)', color: '#FFFFFF', fontSize: 16, fontWeight: 800}}>
@@ -386,20 +395,20 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
             </div>
           )}
 
-          {/* Scene 3: Bento Proof (Verified Stats or Benefits Only) */}
-          {t >= 0.52 && t < 0.77 && (
-            <div style={{position: 'absolute', width: 900, opacity: bentoEnter * bentoExit, transform: 'translateZ(100px)', transformStyle: 'preserve-3d'}}>
+          {/* Scene 3: Bento Proof (Smooth Spatial Glide-In, Zero Pop) */}
+          {t >= 0.49 && t < 0.77 && (
+            <div style={{position: 'absolute', width: 900, opacity: bentoOpacity * bentoExit, transform: `translateY(${bentoY}px) scale(${bentoScale}) translateZ(100px)`, transformStyle: 'preserve-3d'}}>
               <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
-                <div style={{gridColumn: 'span 2', backgroundColor: cardBg, borderRadius: 32, padding: '40px 44px', border: cardBorder, boxShadow: isLight ? '0 25px 60px -15px rgba(0,0,0,0.1)' : undefined, transform: 'translateZ(140px)'}}>
+                <div style={{gridColumn: 'span 2', backgroundColor: cardBg, borderRadius: 32, padding: '40px 44px', border: cardBorder, backdropFilter: 'blur(20px)', boxShadow: isLight ? '0 25px 60px -15px rgba(0,0,0,0.1)' : '0 25px 60px -15px rgba(0,0,0,0.4)', transform: 'translateZ(140px)'}}>
                   <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase'}}>CINEMA GRADE AUDIOVISUAL</div>
                   <div style={{fontSize: 44, fontWeight: 900, color: textPrimary, marginTop: 8}}>{s3.headline || "STREAM WITHOUT LIMITS"}</div>
                   <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>{s3.subtext || "Crystal clear 4K Ultra HD and immersive Dolby Atmos spatial audio"}</div>
                 </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, transform: 'translateZ(190px)'}}>
+                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, backdropFilter: 'blur(20px)', transform: 'translateZ(190px)'}}>
                   <div style={{fontSize: 48, fontWeight: 900, color: textPrimary}}>{verifiedStat1}</div>
                   <div style={{fontSize: 20, color: accent, fontWeight: 700, marginTop: 8}}>● {verifiedLabel1}</div>
                 </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, transform: 'translateZ(90px)'}}>
+                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, backdropFilter: 'blur(20px)', transform: 'translateZ(90px)'}}>
                   <div style={{fontSize: 42, fontWeight: 900, color: accent}}>{verifiedStat2}</div>
                   <div style={{fontSize: 20, color: textSecondary, fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
                 </div>
@@ -410,7 +419,7 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
           {/* Scene 4: Grand Theater Outro (Button >= 40px) */}
           {t >= 0.77 && (
             <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter}}>
-              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: cardBg, border: `2.5px solid ${accent}`, boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 16}}>
+              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: cardBg, border: `2.5px solid ${accent}`, backdropFilter: 'blur(20px)', boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 16}}>
                 <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
               </div>
               <div style={{fontSize: 92, fontWeight: 900, letterSpacing: '-0.04em', color: textPrimary, marginBottom: 16}}>

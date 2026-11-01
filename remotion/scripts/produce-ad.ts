@@ -73,16 +73,22 @@ function deriveBrandTintedPalette(accentHex: string, mode: 'bright' | 'dark') {
       muted: '#64748B'
     };
   } else {
-    const toHex = (c: number) => Math.max(6, Math.round(7 * 0.94 + c * 0.06)).toString(16).padStart(2, '0');
-    const toHex2 = (c: number) => Math.max(12, Math.round(14 * 0.90 + c * 0.10)).toString(16).padStart(2, '0');
+    // Soothing Velvet Dark Mode (expanded beyond harsh obsidian black):
+    // Blends rich midnight/charcoal slate (base #121622) with a delicate 12% brand accent infusion.
+    // Yields eye-pleasing, comfortable atmospheric dark tones that avoid OLED contrast shock.
+    const baseR = 18; // soothing deep slate foundation
+    const baseG = 22;
+    const baseB = 30;
+    const toHex = (base: number, c: number) => Math.round(base * 0.88 + c * 0.12).toString(16).padStart(2, '0');
+    const toHex2 = (base: number, c: number) => Math.round((base + 8) * 0.85 + c * 0.15).toString(16).padStart(2, '0');
     return {
-      background: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
-      background2: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
-      surface: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
-      surfaceText: '#FFFFFF',
-      surfaceMuted: '#9CA3AF',
-      text: '#F9FAFB',
-      muted: '#9CA3AF'
+      background: `#${toHex(baseR, r)}${toHex(baseG, g)}${toHex(baseB, b)}`,
+      background2: `#${toHex2(baseR, r)}${toHex2(baseG, g)}${toHex2(baseB, b)}`,
+      surface: 'rgba(255, 255, 255, 0.055)',
+      surfaceText: '#F8FAFC',
+      surfaceMuted: '#94A3B8',
+      text: '#F8FAFC',
+      muted: '#94A3B8'
     };
   }
 }
