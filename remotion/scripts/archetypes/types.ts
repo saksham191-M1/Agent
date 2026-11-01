@@ -5,7 +5,12 @@ export type VisualArchetype =
   | 'developer_saas'
   | 'video_streaming'
   | 'ecommerce_delivery'
-  | 'fintech_security';
+  | 'fintech_security'
+  | 'education_gamified'
+  | 'fitness_health'
+  | 'travel_hospitality'
+  | 'social_community'
+  | 'universal_brand_hero';
 
 export interface ArchetypeGenerator {
   generate(jobId: string, brand: BrandJson): string;

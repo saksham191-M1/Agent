@@ -6,6 +6,11 @@ import {generateDeveloperSaasScene} from './developer-saas';
 import {generateVideoStreamingScene} from './video-streaming';
 import {generateEcommerceDeliveryScene} from './ecommerce-delivery';
 import {generateFintechSecurityScene} from './fintech-security';
+import {generateEducationGamifiedScene} from './education-gamified';
+import {generateFitnessHealthScene} from './fitness-health';
+import {generateTravelHospitalityScene} from './travel-hospitality';
+import {generateSocialCommunityScene} from './social-community';
+import {generateUniversalBrandHeroScene} from './universal-brand-hero';
 
 export * from './types';
 export * from './detector';
@@ -24,8 +29,18 @@ export function generateArchetypeScene(
       return generateEcommerceDeliveryScene(jobId, brand);
     case 'fintech_security':
       return generateFintechSecurityScene(jobId, brand);
+    case 'education_gamified':
+      return generateEducationGamifiedScene(jobId, brand);
+    case 'fitness_health':
+      return generateFitnessHealthScene(jobId, brand);
+    case 'travel_hospitality':
+      return generateTravelHospitalityScene(jobId, brand);
+    case 'social_community':
+      return generateSocialCommunityScene(jobId, brand);
     case 'developer_saas':
-    default:
       return generateDeveloperSaasScene(jobId, brand);
+    case 'universal_brand_hero':
+    default:
+      return generateUniversalBrandHeroScene(jobId, brand);
   }
 }

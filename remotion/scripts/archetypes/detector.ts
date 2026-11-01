@@ -9,21 +9,16 @@ export function detectArchetype(
 ): VisualArchetype {
   if (templateOverride) {
     const ov = templateOverride.toLowerCase();
-    if (ov.includes('audio') || ov.includes('music') || ov.includes('wrapped') || ov.includes('spotify')) {
-      return 'audio_music';
-    }
-    if (ov.includes('video') || ov.includes('stream') || ov.includes('cinema') || ov.includes('hotstar') || ov.includes('movie')) {
-      return 'video_streaming';
-    }
-    if (ov.includes('ecom') || ov.includes('food') || ov.includes('delivery') || ov.includes('swiggy') || ov.includes('grocery')) {
-      return 'ecommerce_delivery';
-    }
-    if (ov.includes('fin') || ov.includes('stock') || ov.includes('invest') || ov.includes('crypto') || ov.includes('zerodha')) {
-      return 'fintech_security';
-    }
-    if (ov.includes('saas') || ov.includes('dev') || ov.includes('spatial') || ov.includes('linear') || ov.includes('code')) {
-      return 'developer_saas';
-    }
+    if (ov.includes('audio') || ov.includes('music') || ov.includes('wrapped') || ov.includes('spotify')) return 'audio_music';
+    if (ov.includes('video') || ov.includes('stream') || ov.includes('cinema') || ov.includes('hotstar') || ov.includes('movie')) return 'video_streaming';
+    if (ov.includes('ecom') || ov.includes('food') || ov.includes('delivery') || ov.includes('swiggy') || ov.includes('grocery')) return 'ecommerce_delivery';
+    if (ov.includes('fin') || ov.includes('stock') || ov.includes('invest') || ov.includes('crypto') || ov.includes('zerodha')) return 'fintech_security';
+    if (ov.includes('edu') || ov.includes('learn') || ov.includes('duolingo') || ov.includes('streak') || ov.includes('quiz')) return 'education_gamified';
+    if (ov.includes('fit') || ov.includes('health') || ov.includes('strava') || ov.includes('workout') || ov.includes('gym')) return 'fitness_health';
+    if (ov.includes('travel') || ov.includes('stay') || ov.includes('hotel') || ov.includes('airbnb') || ov.includes('trip')) return 'travel_hospitality';
+    if (ov.includes('social') || ov.includes('chat') || ov.includes('community') || ov.includes('discord') || ov.includes('reddit')) return 'social_community';
+    if (ov.includes('saas') || ov.includes('dev') || ov.includes('spatial') || ov.includes('linear') || ov.includes('code')) return 'developer_saas';
+    if (ov.includes('hero') || ov.includes('universal') || ov.includes('brand')) return 'universal_brand_hero';
   }
 
   const textToScan = [
@@ -42,12 +37,12 @@ export function detectArchetype(
   }
 
   // 2. Video & OTT Streaming
-  if (/(hotstar|netflix|prime\s*video|hulu|disney|cinema|movie|watch|show|ott|cricket|series|theatre|twitch|youtube)/i.test(textToScan)) {
+  if (/(hotstar|netflix|prime\s*video|hulu|disney|cinema|movie|\bstreaming\b|\bwatch\s*(movies?|shows?|live|online)\b|ott|cricket|series|theatre|twitch|youtube)/i.test(textToScan)) {
     return 'video_streaming';
   }
 
   // 3. E-Commerce & Rapid Delivery
-  if (/(swiggy|zomato|blinkit|zepto|amazon|flipkart|instacart|doordash|ubereats|delivery|food|grocery|cart|restaurant|order|shop|ecommerce)/i.test(textToScan)) {
+  if (/(swiggy|zomato|blinkit|zepto|amazon|flipkart|instacart|doordash|ubereats|delivery|food|grocery|cart|restaurant|order|shop|ecommerce|supermarket)/i.test(textToScan)) {
     return 'ecommerce_delivery';
   }
 
@@ -56,6 +51,31 @@ export function detectArchetype(
     return 'fintech_security';
   }
 
-  // 5. Developer Tools & SaaS (Default)
-  return 'developer_saas';
+  // 5. Education & Gamified Learning
+  if (/(duolingo|coursera|udemy|edx|khan|learn|course|streak|quiz|study|tutor|education|language|degree|skills)/i.test(textToScan)) {
+    return 'education_gamified';
+  }
+
+  // 6. Fitness & Athletic Performance
+  if (/(strava|whoop|nike|gym|fitness|workout|run|athlete|health|biometrics|bpm|calorie|trainer|cult\.fit|peloton|garmin)/i.test(textToScan)) {
+    return 'fitness_health';
+  }
+
+  // 7. Travel & Hospitality
+  if (/(airbnb|booking|makemytrip|expedia|hotel|flight|stay|vacation|trip|getaway|resort|travel|tour|hostel)/i.test(textToScan)) {
+    return 'travel_hospitality';
+  }
+
+  // 8. Social, Community & Communication
+  if (/(discord|reddit|slack|telegram|tinder|bumble|twitter|threads|community|forum|chat|dating|hangout|messaging)/i.test(textToScan)) {
+    return 'social_community';
+  }
+
+  // 9. Developer Tools, Cloud & Engineering Software
+  if (/(leetcode|linear|supabase|raycast|github|git|terminal|docker|vercel|postman|developer|syntax|code|ide|compiler|devops|database|backend)/i.test(textToScan)) {
+    return 'developer_saas';
+  }
+
+  // 10. Universal High-End Brand Stage (For literally any product/company in the world)
+  return 'universal_brand_hero';
 }
