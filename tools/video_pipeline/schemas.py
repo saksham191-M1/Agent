@@ -140,3 +140,65 @@ class CritiqueFeedback(BaseModel):
     revision_notes: Optional[str] = None
     revision_instructions: Optional[str] = None
     revised_storyboard: Optional[StoryboardDirectorSpec] = None
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Ad Copy & Vertical Performance Commercial Schema (16s 9:16)
+# ──────────────────────────────────────────────────────────────────────────────
+
+class PaletteSpec(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    background: str = "#0F1B2D"
+    text: str = "#FFFFFF"
+    accent: str = "#FFB703"
+
+
+class AdCardSpec(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    title: str = ""
+    caption: str = ""
+
+
+class AdSceneSpec(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: int
+    name: str  # hook | features | proof | cta
+    start: float = 0.0
+    end: float = 4.0
+    label: Optional[str] = None
+    headline: Optional[str] = None
+    subtext: Optional[str] = None
+    cards: Optional[List[AdCardSpec]] = None
+    title: Optional[str] = None
+    subtitle: Optional[str] = None
+    tags: Optional[List[str]] = None
+    brand: Optional[str] = None
+    closing_line: Optional[str] = None
+    button: Optional[str] = None
+    url: Optional[str] = None
+    visual: str = ""
+    transition: Optional[str] = None
+
+
+class ClaimVerification(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    claim: str
+    reason: str
+
+
+class AdCopyScript(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    product: Optional[str] = None
+    language: Optional[str] = "English"
+    duration_seconds: Optional[float] = 16.0
+    hook_angle: Optional[str] = "QUESTION"
+    core_benefit: Optional[str] = ""
+    palette: PaletteSpec = Field(default_factory=PaletteSpec)
+    scenes: List[AdSceneSpec] = Field(default_factory=list)
+    voiceover: Optional[str] = ""
+    alt_headlines: List[str] = Field(default_factory=list)
+    claims_to_verify: List[ClaimVerification] = Field(default_factory=list)
+    needs_verification: List[str] = Field(default_factory=list)
+    error: Optional[str] = None
+    questions: Optional[List[str]] = None
+

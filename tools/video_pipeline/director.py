@@ -28,12 +28,18 @@ class DirectorError(Exception):
 
 
 def clean_json_string(raw: str) -> str:
-    """Strips markdown code fences (```json ... ```) and extracts bare JSON string."""
+    """Strips <think> tags, markdown code fences (```json ... ```) and extracts bare JSON string."""
     text = raw.strip()
+    # Strip <think>...</think> reasoning tags (essential for Qwen/reasoning models)
+    text = re.sub(r"<think>[\s\S]*?</think>", "", text, flags=re.DOTALL).strip()
     # Match ```json ... ``` or ``` ... ```
     match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text, re.IGNORECASE)
     if match:
-        return match.group(1).strip()
+        text = match.group(1).strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return text[start:end + 1]
     return text
 
 
@@ -72,24 +78,31 @@ def openai_adapter(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json"
     }
-    payload = {
+    payload: Dict[str, Any] = {
         "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}
         ],
-        "temperature": temperature
+        "temperature": temperature,
+        "max_completion_tokens": 4000,
+        "response_format": {"type": "json_object"}
     }
+    if "gpt-oss" in model:
+        payload["reasoning_effort"] = "low"
 
     resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
     if resp.status_code == 429 and "groq.com" in base_url and model != "qwen/qwen3.8-27b":
         print(f"[Director] Groq TPM limit on {model}. Retrying with fast candidate qwen/qwen3.8-27b...")
         payload["model"] = "qwen/qwen3.8-27b"
+        payload.pop("reasoning_effort", None)
+        payload["temperature"] = 0.6
+        payload["max_completion_tokens"] = 3000
         resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
 
     if resp.status_code == 429 and os.getenv("GEMINI_API_KEY"):
         print(f"[Director] Groq rate limited. Falling back to Gemini adapter...")
-        gemini_model = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+        gemini_model = os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
         return gemini_adapter(
             base_url="https://generativelanguage.googleapis.com",
             api_key=os.getenv("GEMINI_API_KEY"),
