@@ -97,10 +97,12 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
             <div style={{fontSize: 26, fontWeight: 800, letterSpacing: '0.2em', color: accent, marginBottom: 40, textTransform: 'uppercase'}}>
               ● {brandName.toUpperCase()} WRAPPED MOTION
             </div>
-            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', transform: `translateX(${(1 - word1) * -80}px)`, opacity: word1}}>NO LIMITS.</div>
-            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: accent, marginTop: 16, transform: `translateX(${(1 - word2) * 80}px)`, opacity: word2}}>ZERO ADS.</div>
-            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', marginTop: 16, transform: `translateX(${(1 - word3) * -80}px)`, opacity: word3}}>YOUR TRACKS.</div>
-            <div style={{fontSize: 120, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', marginTop: 16, backgroundColor: accent, color: '#000000', display: 'inline-block', padding: '0 16px', transform: `scale(${word4})`, opacity: word4}}>RIGHT NOW.</div>
+            <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', transform: `translateX(${(1 - word1) * -80}px)`, opacity: word1}}>
+              {s1.headline || "NO LIMITS"}
+            </div>
+            <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 800, lineHeight: 1.3, color: accent, marginTop: 24, transform: `translateX(${(1 - word2) * 80}px)`, opacity: word2}}>
+              {s1.subtext || "ZERO ADS • UNLIMITED STREAMING"}
+            </div>
           </div>
         )}
         {t >= 0.25 && t < 0.50 && (
@@ -152,14 +154,16 @@ export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> =
               <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 48, padding: 16}}>
                 <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
               </div>
-              <div style={{fontSize: 110, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: '#000000'}}>READY TO LISTEN?</div>
-              <div style={{fontSize: 32, fontWeight: 700, lineHeight: 1.3, color: '#000000', marginTop: 24, maxWidth: 820}}>
-                Join over 600 million people streaming without limits.
+              <div style={{fontSize: 92, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: '#000000'}}>
+                {s4.headline || "READY TO LISTEN?"}
+              </div>
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 700, lineHeight: 1.3, color: '#000000', marginTop: 24, maxWidth: 820}}>
+                {s4.subtext || "Join over 600 million people streaming without limits."}
               </div>
             </div>
             <div>
-              <div style={{width: '100%', padding: '30px 0', backgroundColor: '#000000', color: accent, borderRadius: 24, fontSize: 32, fontWeight: 900, textAlign: 'center', letterSpacing: '0.08em', boxShadow: '0 20px 40px rgba(0,0,0,0.25)'}}>
-                START FREE NOW →
+              <div style={{width: '100%', padding: '30px 0', backgroundColor: '#000000', color: accent, borderRadius: 24, fontSize: MIN_FONT_BUTTON, fontWeight: 900, textAlign: 'center', letterSpacing: '0.08em', boxShadow: '0 20px 40px rgba(0,0,0,0.25)'}}>
+                {s4.raw?.button || "START FREE NOW →"}
               </div>
               <div style={{textAlign: 'center', marginTop: 24, fontSize: 22, fontWeight: 700, color: '#000000'}}>{domain} • Terms apply</div>
             </div>

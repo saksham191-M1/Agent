@@ -239,6 +239,14 @@ async function main() {
       if (cached) {
         console.log(`[produce-ad] ⚡ Found existing saved brand tokens for "${name}" in cache.`);
         brand = {...cached};
+        if (brand.logo?.src && fs.existsSync(path.resolve(process.cwd(), brand.logo.src))) {
+          const targetLogo = path.join(jobDir, 'assets', 'logo.png');
+          if (!fs.existsSync(targetLogo)) fs.copyFileSync(path.resolve(process.cwd(), brand.logo.src), targetLogo);
+        }
+        if (brand.imagery?.[0]?.src && fs.existsSync(path.resolve(process.cwd(), brand.imagery[0].src))) {
+          const targetHero = path.join(jobDir, 'assets', 'studio-hero.png');
+          if (!fs.existsSync(targetHero)) fs.copyFileSync(path.resolve(process.cwd(), brand.imagery[0].src), targetHero);
+        }
         if (brand.claims && Array.isArray(brand.claims)) {
           brand.claims = brand.claims.map(c => 
             c.label?.trim().toLowerCase() === brand.name?.trim().toLowerCase()

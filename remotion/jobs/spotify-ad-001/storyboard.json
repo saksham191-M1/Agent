@@ -1,0 +1,118 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "t0": 0,
+      "t1": 3,
+      "role": "hook",
+      "source": "motion-graphic",
+      "visual": "hero-type",
+      "headline": "ZERO LATENCY AUDIO",
+      "subline": "Developers need instant, reliable audio integration without wrestling with complex APIs or",
+      "onScreenText": "A sleek dark studio with floating",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 1.8,
+          "type": "tick",
+          "gain": 0.6
+        }
+      ],
+      "transitionOut": "carousel_glide",
+      "camera": null
+    },
+    {
+      "n": 2,
+      "t0": 3,
+      "t1": 7.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "browser",
+      "headline": "STREAM 100M+ TRACKS",
+      "subline": "Spotify's SDK streams any of its 100M+ tracks directly into your app,",
+      "onScreenText": "Desktop browser view showing Spotify developer",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.05,
+          "type": "pop",
+          "gain": 0.9
+        },
+        {
+          "t": 0.9,
+          "type": "click",
+          "gain": 0.8
+        }
+      ],
+      "transitionOut": "cross_zoom",
+      "camera": null
+    },
+    {
+      "n": 3,
+      "t0": 7.5,
+      "t1": 11.5,
+      "role": "feature",
+      "source": "motion-graphic",
+      "visual": "big-number",
+      "headline": "100M+ TRACKS",
+      "subline": "Over 100 million tracks, ad‑free, and personalized Discover Weekly—delivered instantly, every time.",
+      "onScreenText": "Bold large numeral '100M+' centered, surrounded",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.04,
+          "type": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 1.6,
+          "type": "pop2",
+          "gain": 0.75
+        },
+        {
+          "t": 3.4,
+          "type": "success",
+          "gain": 0.55
+        }
+      ],
+      "transitionOut": "wipe",
+      "camera": null
+    },
+    {
+      "n": 4,
+      "t0": 11.5,
+      "t1": 15,
+      "role": "cta",
+      "source": "motion-graphic",
+      "visual": "cta",
+      "headline": "GET STARTED FREE",
+      "subline": "Integrate Spotify today for free. Visit spotify.com/developers to get started.",
+      "onScreenText": "Final lockup with Spotify logo, CTA",
+      "dialogue": "",
+      "sfx": [
+        {
+          "t": 0.05,
+          "type": "pop",
+          "gain": 0.9
+        },
+        {
+          "t": 0.2,
+          "type": "riser",
+          "gain": 0.65
+        },
+        {
+          "t": 2.8,
+          "type": "logo-sting",
+          "gain": 0.85
+        }
+      ],
+      "transitionOut": "none",
+      "camera": null
+    }
+  ]
+}

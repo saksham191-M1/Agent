@@ -1,0 +1,108 @@
+{
+  "product_name": "Spotify",
+  "narrative_type": "technical_deep_dive",
+  "selected_template": "Technical Deep Dive",
+  "visual_archetype": "audio_music",
+  "matched_opus_category": "MOTION",
+  "aesthetic": {
+    "is_light_theme": false,
+    "background": "#0B1020",
+    "background2": "#151B33",
+    "surface": "#1E293B",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#6C5CE7",
+    "accentLight": "#B9B0FF",
+    "secondary": "#38BDF8",
+    "suggested_bpm": 120,
+    "motion_rules": []
+  },
+  "ml_match": {
+    "category": "MOTION",
+    "score": 0.2846,
+    "author": "brainextends",
+    "tech_tags": [
+      "shader",
+      "svg"
+    ],
+    "prompt_snippet": "Create a complete, polished Spotify-themed motion graphics video from the following brief. This prompt is self-contained: no reference video or supplied assets are required.\n\n<deliverables> An 18-second MP4 at 1920×1080 and true 60 fps, with music and subtle sound effects Complete editable source Build, render, inspect, and refine the animation bef",
+    "reference_url": "https://skillry.dev/ai-videos/opus-5-5/brainextends-606193",
+    "aesthetic": {
+      "is_light_theme": false,
+      "background": "#0B1020",
+      "background2": "#151B33",
+      "surface": "#1E293B",
+      "surfaceText": "#F8FAFC",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#6C5CE7",
+      "accentLight": "#B9B0FF",
+      "secondary": "#38BDF8",
+      "suggested_bpm": 120,
+      "motion_rules": []
+    }
+  },
+  "scene_count": 4,
+  "total_seconds": 15,
+  "music_mood": "high_energy_electronic",
+  "voice_style": "calm_precise",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "duration_seconds": 3,
+      "layout": "hero-type",
+      "motion_profile": "technical",
+      "voiceover": "Developers need instant, reliable audio integration without wrestling with complex APIs or latency bottlenecks.",
+      "kinetic_text": "ZERO LATENCY AUDIO",
+      "visual_fx": "fast_zoom",
+      "transition_out": "carousel_glide",
+      "requires_ui_image": false,
+      "veo_prompt": "A sleek dark studio with floating waveform particles, bold kinetic typography flashing 'ZERO LATENCY AUDIO' in neon blue, minimalistic UI elements humming.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 2,
+      "duration_seconds": 4.5,
+      "layout": "browser",
+      "motion_profile": "smooth",
+      "voiceover": "Spotify's SDK streams any of its 100M+ tracks directly into your app, supporting offline caching and real‑time playlist updates with a single line of code.",
+      "kinetic_text": "STREAM 100M+ TRACKS",
+      "visual_fx": "slide_left",
+      "transition_out": "cross_zoom",
+      "requires_ui_image": true,
+      "veo_prompt": "Desktop browser view showing Spotify developer console, code snippet importing SDK, playback bar animating as a track starts, overlay of track count badge.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 3,
+      "duration_seconds": 4,
+      "layout": "big-number",
+      "motion_profile": "punchy",
+      "voiceover": "Over 100 million tracks, ad‑free, and personalized Discover Weekly—delivered instantly, every time.",
+      "kinetic_text": "100M+ TRACKS",
+      "visual_fx": "counter_pop",
+      "transition_out": "wipe",
+      "requires_ui_image": false,
+      "veo_prompt": "Bold large numeral '100M+' centered, surrounded by animated album art tiles radiating outward, subtle pulse effect, clean modern UI backdrop.",
+      "description": null,
+      "ui_spec": null
+    },
+    {
+      "scene_id": 4,
+      "duration_seconds": 3.5,
+      "layout": "cta",
+      "motion_profile": "minimal",
+      "voiceover": "Integrate Spotify today for free. Visit spotify.com/developers to get started.",
+      "kinetic_text": "GET STARTED FREE",
+      "visual_fx": "fade_in",
+      "transition_out": "none",
+      "requires_ui_image": false,
+      "veo_prompt": "Final lockup with Spotify logo, CTA button 'Get Started Free', clean gradient background, subtle motion of light sweep across logo.",
+      "description": null,
+      "ui_spec": null
+    }
+  ]
+}

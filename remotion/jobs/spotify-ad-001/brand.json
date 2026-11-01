@@ -1,0 +1,70 @@
+{
+  "name": "Spotify",
+  "domain": "spotify.com",
+  "tagline": "Listening is everything. Ad-free music and personalized mixes.",
+  "description": "The premier global audio platform offering over 100 million tracks, curated playlists, Discover Weekly, and offline listening.",
+  "products": [
+    "Discover Weekly",
+    "Daily Mix",
+    "Release Radar",
+    "Offline Downloads"
+  ],
+  "logo": {
+    "src": "jobs/spotify-ad-001/assets/logo.png",
+    "text": "Spotify",
+    "alt": "Spotify Logo",
+    "source": "https://spotify.com"
+  },
+  "meta": {
+    "paletteSource": "override"
+  },
+  "colors": {
+    "accent": "#1DB954",
+    "accentLight": "#1ed760",
+    "background": "#121212",
+    "background2": "#181818",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "surface": "#181818",
+    "surfaceText": "#FFFFFF",
+    "surfaceMuted": "#B3B3B3"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, system-ui, -apple-system, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, system-ui, -apple-system, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "imagery": [
+    {
+      "src": "jobs/job-1793483143817/assets/studio-hero.png",
+      "alt": "Spotify product screenshot",
+      "source": "https://spotify.com"
+    }
+  ],
+  "claims": [
+    {
+      "id": "catalog",
+      "label": "Music Catalog",
+      "value": "100M+ Tracks",
+      "sourceUrl": "https://spotify.com"
+    },
+    {
+      "id": "experience",
+      "label": "Streaming Mode",
+      "value": "Ad-Free Music",
+      "sourceUrl": "https://spotify.com"
+    },
+    {
+      "id": "mixes",
+      "label": "Personalized Audio",
+      "value": "Discover Weekly",
+      "sourceUrl": "https://spotify.com"
+    }
+  ],
+  "what_it_does": "Ad-free streaming, personalized mixes, and offline playback"
+}

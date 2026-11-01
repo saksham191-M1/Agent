@@ -705,7 +705,7 @@
   "swiggy.com": {
     "name": "Swiggy",
     "domain": "swiggy.com",
-    "tagline": "Swiggy \u2014 built for what's next.",
+    "tagline": "Swiggy — built for what's next.",
     "description": "Swiggy is a modern product trusted by millions.",
     "products": [
       "Swiggy"
@@ -864,7 +864,7 @@
     ],
     "logo": {
       "src": "jobs/vercel-001/assets/logo.png",
-      "text": "\u25b2 Vercel",
+      "text": "▲ Vercel",
       "alt": "Vercel Logo",
       "source": "https://vercel.com"
     },
@@ -1011,7 +1011,7 @@
   "flipkart.com": {
     "name": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers!",
     "domain": "flipkart.com",
-    "tagline": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! \u2014 built for what's next.",
+    "tagline": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! — built for what's next.",
     "description": "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers! is a modern product trusted by millions.",
     "products": [
       "Online Shopping Site for Mobiles, Electronics, Furniture, Grocery, Lifestyle, Books & More. Best Offers!"
@@ -1293,9 +1293,14 @@
   "spotify.com": {
     "name": "Spotify",
     "domain": "spotify.com",
-    "tagline": "Spotify \u2014 built for what's next.",
-    "description": "Spotify is a modern product trusted by millions.",
-    "products": [],
+    "tagline": "Listening is everything. Ad-free music and personalized mixes.",
+    "description": "The premier global audio platform offering over 100 million tracks, curated playlists, Discover Weekly, and offline listening.",
+    "products": [
+      "Discover Weekly",
+      "Daily Mix",
+      "Release Radar",
+      "Offline Downloads"
+    ],
     "logo": {
       "src": "jobs/job-1793483143817/assets/logo.png",
       "text": "Spotify",
@@ -1310,11 +1315,11 @@
       "accentLight": "#1ed760",
       "background": "#121212",
       "background2": "#181818",
-      "text": "#000000",
-      "muted": "#71717A",
+      "text": "#FFFFFF",
+      "muted": "#A7A7A7",
       "surface": "#181818",
-      "surfaceText": "#09090B",
-      "surfaceMuted": "#6B7280"
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#B3B3B3"
     },
     "fonts": {
       "display": {
@@ -1333,7 +1338,27 @@
         "source": "https://spotify.com"
       }
     ],
-    "claims": []
+    "claims": [
+      {
+        "id": "catalog",
+        "label": "Music Catalog",
+        "value": "100M+ Tracks",
+        "sourceUrl": "https://spotify.com"
+      },
+      {
+        "id": "experience",
+        "label": "Streaming Mode",
+        "value": "Ad-Free Music",
+        "sourceUrl": "https://spotify.com"
+      },
+      {
+        "id": "mixes",
+        "label": "Personalized Audio",
+        "value": "Discover Weekly",
+        "sourceUrl": "https://spotify.com"
+      }
+    ],
+    "what_it_does": "Ad-free streaming, personalized mixes, and offline playback"
   },
   "duolingo.com": {
     "name": "Duolingo",
@@ -1501,5 +1526,75 @@
         "sourceUrl": "https://claude.ai"
       }
     ]
+  },
+  "spotify": {
+    "name": "Spotify",
+    "domain": "spotify.com",
+    "tagline": "Listening is everything. Ad-free music and personalized mixes.",
+    "description": "The premier global audio platform offering over 100 million tracks, curated playlists, Discover Weekly, and offline listening.",
+    "products": [
+      "Discover Weekly",
+      "Daily Mix",
+      "Release Radar",
+      "Offline Downloads"
+    ],
+    "logo": {
+      "src": "jobs/job-1793483143817/assets/logo.png",
+      "text": "Spotify",
+      "alt": "Spotify Logo",
+      "source": "https://spotify.com"
+    },
+    "meta": {
+      "paletteSource": "override"
+    },
+    "colors": {
+      "accent": "#1DB954",
+      "accentLight": "#1ed760",
+      "background": "#121212",
+      "background2": "#181818",
+      "text": "#FFFFFF",
+      "muted": "#A7A7A7",
+      "surface": "#181818",
+      "surfaceText": "#FFFFFF",
+      "surfaceMuted": "#B3B3B3"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/job-1793483143817/assets/studio-hero.png",
+        "alt": "Spotify product screenshot",
+        "source": "https://spotify.com"
+      }
+    ],
+    "claims": [
+      {
+        "id": "catalog",
+        "label": "Music Catalog",
+        "value": "100M+ Tracks",
+        "sourceUrl": "https://spotify.com"
+      },
+      {
+        "id": "experience",
+        "label": "Streaming Mode",
+        "value": "Ad-Free Music",
+        "sourceUrl": "https://spotify.com"
+      },
+      {
+        "id": "mixes",
+        "label": "Personalized Audio",
+        "value": "Discover Weekly",
+        "sourceUrl": "https://spotify.com"
+      }
+    ],
+    "what_it_does": "Ad-free streaming, personalized mixes, and offline playback"
   }
 }

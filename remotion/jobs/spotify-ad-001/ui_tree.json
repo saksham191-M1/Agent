@@ -1,0 +1,97 @@
+{
+  "brandId": "spotify.com",
+  "worldBounds": {
+    "width": 1080,
+    "height": 1920,
+    "depth": 2000
+  },
+  "nodes": [
+    {
+      "id": "node_hook_0",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "phrase_flash",
+      "words": [
+        "ZERO LATENCY AUDIO",
+        "LISTENING IS EVERYTHING"
+      ],
+      "text": "ZERO LATENCY AUDIO",
+      "subtext": "Developers need instant, reliable audio integration without wrestling with compl",
+      "fontSize": 96
+    },
+    {
+      "id": "node_browser_1",
+      "type": "browser_mockup",
+      "position3D": [
+        0,
+        10,
+        60
+      ],
+      "rotationDeg": [
+        16,
+        -10,
+        0
+      ],
+      "title": "Spotify's SDK streams any of its 100M+ tracks directly into your app, supporting offline caching and real‑time playlist updates with a single line of code",
+      "detail": "Listening is everything. Ad-free music and personalized mixes.",
+      "location": "spotify.com",
+      "cards": [
+        {
+          "label": "Offline Downloads",
+          "detail": "Listening is everything. Ad-free music and personalized mixes.",
+          "action": "Open →",
+          "icon": "▶"
+        },
+        {
+          "label": "Discover Weekly",
+          "detail": "Listening is everything. Ad-free music and personalized mixes.",
+          "action": "Open →",
+          "icon": "🎬"
+        },
+        {
+          "label": "Daily Mix",
+          "detail": "Listening is everything. Ad-free music and personalized mixes.",
+          "action": "Open →",
+          "icon": "⭐"
+        }
+      ],
+      "showCursor": true
+    },
+    {
+      "id": "node_metric_2",
+      "type": "metric_card",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "label": "Music Catalog",
+      "value": "100M+ Tracks",
+      "delta": "",
+      "chartPoints": [],
+      "accentColor": "#1DB954"
+    },
+    {
+      "id": "node_cta_3",
+      "type": "kinetic_typography",
+      "position3D": [
+        0,
+        0,
+        0
+      ],
+      "effect": "word_carousel",
+      "words": [
+        "GET STARTED FREE",
+        "SPOTIFY",
+        "GET STARTED FREE"
+      ],
+      "text": "GET STARTED FREE",
+      "subtext": "Integrate Spotify today for free. Visit spotify.com/developers to get started.",
+      "fontSize": 88
+    }
+  ]
+}
