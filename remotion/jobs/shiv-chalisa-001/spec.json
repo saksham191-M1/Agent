@@ -1,0 +1,53 @@
+{
+  "id": "shiv-chalisa-001",
+  "name": "शिव चालीसा - दिन १",
+  "format": "9:16",
+  "durationSec": 28,
+  "fps": 60,
+  "palette": {
+    "background": "#0A0E1A",
+    "background2": "#141C2E",
+    "surface": "#121826",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#F59E0B",
+    "accentLight": "#FBBF24",
+    "secondary": "#38BDF8",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/shiv-chalisa-001/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/meditation-bed.mp3",
+      "mood": "spiritual",
+      "volume": 0
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0
+    },
+    "sfxFiles": {},
+    "duck": 0
+  },
+  "scenes": [
+    {
+      "id": "master_spiritual_stage",
+      "start": 0,
+      "duration": 28,
+      "layout": "spiritual-explainer",
+      "headline": "शिव चालीसा",
+      "subline": "जय गणेश गिरिजा सुवन, मंगल मूल सुजान।",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}

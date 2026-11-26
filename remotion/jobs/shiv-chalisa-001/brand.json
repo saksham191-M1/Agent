@@ -1,0 +1,47 @@
+{
+  "name": "शिव चालीसा",
+  "domain": "shivchalisa.org",
+  "tagline": "जय गणेश गिरिजा सुवन, मंगल मूल सुजान।",
+  "description": "श्री शिव चालीसा का सरल और प्रमाणिक अर्थ",
+  "products": [
+    "दोहा १",
+    "चौपाई १-४०",
+    "दोहा २"
+  ],
+  "colors": {
+    "accent": "#F59E0B",
+    "accentLight": "#FBBF24",
+    "background": "#0A0E1A",
+    "background2": "#141C2E",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "surface": "#121826",
+    "surfaceText": "#F8FAFC",
+    "surfaceMuted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "'Rozha One', 'Tiro Devanagari Hindi', 'Cinzel', serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "'Poppins', 'Noto Sans Devanagari', sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": [
+    {
+      "id": "verse",
+      "label": "प्रथम दोहा",
+      "value": "श्री गणेश वंदना",
+      "sourceUrl": "https://shivchalisa.org"
+    },
+    {
+      "id": "meaning",
+      "label": "वरदान",
+      "value": "अभय वरदान",
+      "sourceUrl": "https://shivchalisa.org"
+    }
+  ],
+  "what_it_does": "शिव चालीसा के दोहे और चौपाइयों की सचित्र व्याख्या"
+}
