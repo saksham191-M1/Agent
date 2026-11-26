@@ -1,0 +1,53 @@
+{
+  "id": "bhagavad-gita-001",
+  "name": "श्रीमद्भगवद्गीता - अध्याय २, श्लोक ४७",
+  "format": "9:16",
+  "durationSec": 32,
+  "fps": 60,
+  "palette": {
+    "background": "#080D1A",
+    "background2": "#131C33",
+    "surface": "#12192A",
+    "surfaceText": "#F8FAFC",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#F59E0B",
+    "accentLight": "#FBBF24",
+    "secondary": "#38BDF8",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/bhagavad-gita-001/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/gita-bed.mp3",
+      "mood": "spiritual",
+      "volume": 0
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0
+    },
+    "sfxFiles": {},
+    "duck": 0
+  },
+  "scenes": [
+    {
+      "id": "master_gita_stage",
+      "start": 0,
+      "duration": 32,
+      "layout": "spiritual-explainer",
+      "headline": "श्रीमद्भगवद्गीता",
+      "subline": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}

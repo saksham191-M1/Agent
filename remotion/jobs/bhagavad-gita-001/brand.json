@@ -1,0 +1,39 @@
+{
+  "name": "श्रीमद्भगवद्गीता",
+  "domain": "bhagavadgita.org",
+  "tagline": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+  "description": "श्रीमद्भगवद्गीता के श्लोकों का सरल और प्रमाणिक अर्थ",
+  "products": [
+    "अध्याय २ • श्लोक ४७"
+  ],
+  "colors": {
+    "accent": "#F59E0B",
+    "accentLight": "#FBBF24",
+    "background": "#080D1A",
+    "background2": "#131C33",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "surface": "#12192A",
+    "surfaceText": "#F8FAFC",
+    "surfaceMuted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "'Rozha One', 'Tiro Devanagari Hindi', 'Cinzel', serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "'Poppins', 'Noto Sans Devanagari', sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": [
+    {
+      "id": "verse",
+      "label": "अध्याय २ • श्लोक ४७",
+      "value": "निष्काम कर्मयोग",
+      "sourceUrl": "https://bhagavadgita.org"
+    }
+  ],
+  "what_it_does": "श्रीमद्भगवद्गीता के श्लोकों की सचित्र व्याख्या"
+}
