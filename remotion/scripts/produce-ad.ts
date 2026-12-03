@@ -171,6 +171,7 @@ async function main() {
   const jobId  = args['job']  || `job-${Date.now()}`;
   const themeArg = (args['theme'] || '').toLowerCase(); // 'light', 'bright', 'dark', 'hybrid', 'auto'
   const formulaArg = (args['formula'] || args['narrative'] || '').toLowerCase(); // 'problem', 'pas', 'technical', etc.
+  const styleArg = (args['style'] || args['animation-style'] || '').toLowerCase(); // 'claymation', 'anime', 'pixel_art', 'toy_bricks', etc.
   const templateArg = args['template'] || '';
   const skipScrape  = args['skip-scrape'] === 'true';
   const skipBrain   = args['skip-brain'] === 'true';
@@ -377,6 +378,10 @@ async function main() {
   if (fs.existsSync(specPath)) {
     const rawSpec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
     const totalDuration = rawSpec.durationSec || 15.0;
+    if (styleArg) {
+      rawSpec.animationStyle = styleArg;
+      console.log(`[produce-ad] 🎬 Animation Style adapted: [${styleArg.toUpperCase()}]`);
+    }
     rawSpec.scenes = [
       {
         id: 'master_spatial_stage',

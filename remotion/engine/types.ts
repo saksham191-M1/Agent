@@ -41,6 +41,7 @@ export type AdSpec = {
   fps: number;
   durationSec: number;
   bpm: number;
+  animationStyle?: string;
   palette?: {
     background: string;
     background2?: string;

@@ -3,6 +3,11 @@ import {interpolate, spring, useCurrentFrame, useVideoConfig, Img, staticFile} f
 import type {BrandJson} from './types';
 import type {VisualArchetype} from '../scripts/archetypes/types';
 import {KINETIC_SPRING_CONFIG} from './motion/physics';
+import {
+  resolveAnimationStyle,
+  quantizeFrame,
+  StyleOverlay,
+} from './motion/animation-styles';
 
 const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const MONO = 'JetBrains Mono, Menlo, Monaco, Consolas, monospace';
@@ -21,14 +26,42 @@ export const MIN_FONT_SUBTEXT = 36;
 export const MIN_FONT_BUTTON = 40;
 export const MIN_FONT_CAPTION = 36;
 
-export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> = ({
+export const UniversalCommercialStage: React.FC<UniversalCommercialStageProps> = (props) => {
+  const rawFrame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const styleConfig = resolveAnimationStyle(props.spec?.animationStyle);
+  const frame = quantizeFrame(rawFrame, fps, styleConfig.steppedFps);
+  const accent = props.brand.colors?.accent || '#3B82F6';
+
+  return (
+    <div
+      style={{
+        width: 1080,
+        height: 1920,
+        position: 'relative',
+        overflow: 'hidden',
+        filter: styleConfig.mediaFilter !== 'none' ? styleConfig.mediaFilter : undefined,
+        fontFamily: styleConfig.fontFamily || SANS,
+        imageRendering: styleConfig.id === 'pixel_art' ? 'pixelated' : undefined,
+      }}
+    >
+      <UniversalCommercialStageInner {...props} frame={frame} styleFont={styleConfig.fontFamily || SANS} />
+      <StyleOverlay styleConfig={styleConfig} frame={frame} accent={accent} />
+    </div>
+  );
+};
+
+const UniversalCommercialStageInner: React.FC<
+  UniversalCommercialStageProps & {frame: number; styleFont: string}
+> = ({
   jobId,
   archetype = 'universal_brand_hero',
   brand,
   spec,
   storyboard,
+  frame,
+  styleFont,
 }) => {
-  const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const t = frame / durationInFrames; // 0.0 to 1.0 (continuous 15-16s)
 
