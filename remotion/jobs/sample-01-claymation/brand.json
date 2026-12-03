@@ -1,0 +1,26 @@
+{
+  "name": "CLAYMATION",
+  "domain": "claude.ai",
+  "tagline": "Hand-sculpted 12fps stop-motion warmth",
+  "description": "CLAYMATION animation style sample with ElevenLabs voiceover",
+  "products": [
+    "CLAYMATION"
+  ],
+  "colors": {
+    "accent": "#FB923C",
+    "background": "#1A120B",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

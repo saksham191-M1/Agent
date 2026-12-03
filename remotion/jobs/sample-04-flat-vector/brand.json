@@ -1,0 +1,26 @@
+{
+  "name": "FLAT VECTOR",
+  "domain": "claude.ai",
+  "tagline": "Clean geometric shapes & silky motion",
+  "description": "FLAT VECTOR animation style sample with ElevenLabs voiceover",
+  "products": [
+    "FLAT VECTOR"
+  ],
+  "colors": {
+    "accent": "#0EA5E9",
+    "background": "#081826",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

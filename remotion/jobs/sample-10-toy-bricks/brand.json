@@ -1,0 +1,26 @@
+{
+  "name": "TOY BRICKS",
+  "domain": "claude.ai",
+  "tagline": "Brick-by-brick 12fps stop-motion",
+  "description": "TOY BRICKS animation style sample with ElevenLabs voiceover",
+  "products": [
+    "TOY BRICKS"
+  ],
+  "colors": {
+    "accent": "#F97316",
+    "background": "#0F172A",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "sample-04-flat-vector",
+  "name": "FLAT VECTOR Sample",
+  "format": "9:16",
+  "durationSec": 10,
+  "fps": 60,
+  "animationStyle": "flat_vector",
+  "palette": {
+    "background": "#081826",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "accent": "#0EA5E9",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/sample-04-flat-vector/assets",
+    "voice": {
+      "provider": "elevenlabs",
+      "voiceId": "default",
+      "model": "eleven_multilingual_v2",
+      "clips": {
+        "master_style_scene": "audio/vo.mp3"
+      }
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "upbeat",
+      "volume": 0.16
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.03
+    },
+    "sfxFiles": {},
+    "duck": 18
+  },
+  "scenes": [
+    {
+      "id": "master_style_scene",
+      "start": 0,
+      "duration": 10,
+      "layout": "style-showcase",
+      "headline": "FLAT VECTOR",
+      "subline": "Clean geometric shapes & silky motion",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}

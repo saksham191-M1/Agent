@@ -1,0 +1,53 @@
+{
+  "id": "sample-01-claymation",
+  "name": "CLAYMATION Sample",
+  "format": "9:16",
+  "durationSec": 10,
+  "fps": 60,
+  "animationStyle": "claymation",
+  "palette": {
+    "background": "#1A120B",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "accent": "#FB923C",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/sample-01-claymation/assets",
+    "voice": {
+      "provider": "elevenlabs",
+      "voiceId": "default",
+      "model": "eleven_multilingual_v2",
+      "clips": {
+        "master_style_scene": "audio/vo.mp3"
+      }
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "upbeat",
+      "volume": 0.16
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.03
+    },
+    "sfxFiles": {},
+    "duck": 18
+  },
+  "scenes": [
+    {
+      "id": "master_style_scene",
+      "start": 0,
+      "duration": 10,
+      "layout": "style-showcase",
+      "headline": "CLAYMATION",
+      "subline": "Hand-sculpted 12fps stop-motion warmth",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}

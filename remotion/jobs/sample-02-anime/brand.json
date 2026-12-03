@@ -1,0 +1,26 @@
+{
+  "name": "ANIME",
+  "domain": "claude.ai",
+  "tagline": "Bold ink lines & cel-shaded energy",
+  "description": "ANIME animation style sample with ElevenLabs voiceover",
+  "products": [
+    "ANIME"
+  ],
+  "colors": {
+    "accent": "#EF4444",
+    "background": "#090D16",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

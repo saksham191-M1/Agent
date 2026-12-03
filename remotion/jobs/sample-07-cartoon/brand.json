@@ -1,0 +1,26 @@
+{
+  "name": "CARTOON",
+  "domain": "claude.ai",
+  "tagline": "Bouncy squash-and-stretch physics",
+  "description": "CARTOON animation style sample with ElevenLabs voiceover",
+  "products": [
+    "CARTOON"
+  ],
+  "colors": {
+    "accent": "#EC4899",
+    "background": "#181024",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

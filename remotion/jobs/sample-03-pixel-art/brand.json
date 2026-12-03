@@ -1,0 +1,26 @@
+{
+  "name": "PIXEL ART",
+  "domain": "claude.ai",
+  "tagline": "16-bit retro sprite & arcade charm",
+  "description": "PIXEL ART animation style sample with ElevenLabs voiceover",
+  "products": [
+    "PIXEL ART"
+  ],
+  "colors": {
+    "accent": "#3B82F6",
+    "background": "#110F29",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

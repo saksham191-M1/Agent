@@ -1,0 +1,53 @@
+{
+  "id": "sample-03-pixel-art",
+  "name": "PIXEL ART Sample",
+  "format": "9:16",
+  "durationSec": 10,
+  "fps": 60,
+  "animationStyle": "pixel_art",
+  "palette": {
+    "background": "#110F29",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "accent": "#3B82F6",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/sample-03-pixel-art/assets",
+    "voice": {
+      "provider": "elevenlabs",
+      "voiceId": "default",
+      "model": "eleven_multilingual_v2",
+      "clips": {
+        "master_style_scene": "audio/vo.mp3"
+      }
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "upbeat",
+      "volume": 0.16
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.03
+    },
+    "sfxFiles": {},
+    "duck": 18
+  },
+  "scenes": [
+    {
+      "id": "master_style_scene",
+      "start": 0,
+      "duration": 10,
+      "layout": "style-showcase",
+      "headline": "PIXEL ART",
+      "subline": "16-bit retro sprite & arcade charm",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}

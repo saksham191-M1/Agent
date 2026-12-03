@@ -1,0 +1,26 @@
+{
+  "name": "3D ANIMATION",
+  "domain": "claude.ai",
+  "tagline": "Studio volumetric depth & glossy light",
+  "description": "3D ANIMATION animation style sample with ElevenLabs voiceover",
+  "products": [
+    "3D ANIMATION"
+  ],
+  "colors": {
+    "accent": "#3B82F6",
+    "background": "#0A101F",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

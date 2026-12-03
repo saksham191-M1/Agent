@@ -71,72 +71,102 @@ import {default as scene22} from './raycast-001/scenes';
 import brand23 from './reddit-001/brand.json';
 import spec23 from './reddit-001/spec.json';
 import {default as scene23} from './reddit-001/scenes';
-import brand24 from './sample-promo-prisma/brand.json';
-import spec24 from './sample-promo-prisma/spec.json';
-import {default as scene24} from './sample-promo-prisma/scenes';
-import brand25 from './sample-promo-resend/brand.json';
-import spec25 from './sample-promo-resend/spec.json';
-import {default as scene25} from './sample-promo-resend/scenes';
-import brand26 from './sample-promo-supabase/brand.json';
-import spec26 from './sample-promo-supabase/spec.json';
-import {default as scene26} from './sample-promo-supabase/scenes';
-import brand27 from './shiv-chalisa-001/brand.json';
-import spec27 from './shiv-chalisa-001/spec.json';
-import {default as scene27} from './shiv-chalisa-001/scenes';
-import brand28 from './skillme-003/brand.json';
-import spec28 from './skillme-003/spec.json';
-import {default as scene28} from './skillme-003/scenes';
-import brand29 from './skillme-004/brand.json';
-import spec29 from './skillme-004/spec.json';
-import {default as scene29} from './skillme-004/scenes';
-import brand30 from './spotify-ad-001/brand.json';
-import spec30 from './spotify-ad-001/spec.json';
-import {default as scene30} from './spotify-ad-001/scenes';
-import brand31 from './supabase-001/brand.json';
-import spec31 from './supabase-001/spec.json';
-import {default as scene31} from './supabase-001/scenes';
-import brand32 from './swiggy-001/brand.json';
-import spec32 from './swiggy-001/spec.json';
-import {default as scene32} from './swiggy-001/scenes';
-import brand33 from './test-brand-002/brand.json';
-import spec33 from './test-brand-002/spec.json';
-import {default as scene33} from './test-brand-002/scenes';
-import brand34 from './test-promo-001/brand.json';
-import spec34 from './test-promo-001/spec.json';
-import {default as scene34} from './test-promo-001/scenes';
-import brand35 from './test-swiggy-new/brand.json';
-import spec35 from './test-swiggy-new/spec.json';
-import {default as scene35} from './test-swiggy-new/scenes';
-import brand36 from './test-swiggy-scraped/brand.json';
-import spec36 from './test-swiggy-scraped/spec.json';
-import {default as scene36} from './test-swiggy-scraped/scenes';
-import brand37 from './test-walkthrough-001/brand.json';
-import spec37 from './test-walkthrough-001/spec.json';
-import {default as scene37} from './test-walkthrough-001/scenes';
-import brand38 from './test-wired-gemini/brand.json';
-import spec38 from './test-wired-gemini/spec.json';
-import {default as scene38} from './test-wired-gemini/scenes';
-import brand39 from './toy-bricks-sample-001/brand.json';
-import spec39 from './toy-bricks-sample-001/spec.json';
-import {default as scene39} from './toy-bricks-sample-001/scenes';
-import brand40 from './vercel-001/brand.json';
-import spec40 from './vercel-001/spec.json';
-import {default as scene40} from './vercel-001/scenes';
-import brand41 from './walkthrough-demo-001/brand.json';
-import spec41 from './walkthrough-demo-001/spec.json';
-import {default as scene41} from './walkthrough-demo-001/scenes';
-import brand42 from './zerodha-001/brand.json';
-import spec42 from './zerodha-001/spec.json';
-import {default as scene42} from './zerodha-001/scenes';
-import brand43 from './zerodha-002/brand.json';
-import spec43 from './zerodha-002/spec.json';
-import {default as scene43} from './zerodha-002/scenes';
-import brand44 from './zomato-001/brand.json';
-import spec44 from './zomato-001/spec.json';
-import {default as scene44} from './zomato-001/scenes';
-import brand45 from './zomato-002/brand.json';
-import spec45 from './zomato-002/spec.json';
-import {default as scene45} from './zomato-002/scenes';
+import brand24 from './sample-01-claymation/brand.json';
+import spec24 from './sample-01-claymation/spec.json';
+import {default as scene24} from './sample-01-claymation/scenes';
+import brand25 from './sample-02-anime/brand.json';
+import spec25 from './sample-02-anime/spec.json';
+import {default as scene25} from './sample-02-anime/scenes';
+import brand26 from './sample-03-pixel-art/brand.json';
+import spec26 from './sample-03-pixel-art/spec.json';
+import {default as scene26} from './sample-03-pixel-art/scenes';
+import brand27 from './sample-04-flat-vector/brand.json';
+import spec27 from './sample-04-flat-vector/spec.json';
+import {default as scene27} from './sample-04-flat-vector/scenes';
+import brand28 from './sample-05-comic-book/brand.json';
+import spec28 from './sample-05-comic-book/spec.json';
+import {default as scene28} from './sample-05-comic-book/scenes';
+import brand29 from './sample-06-3d-animation/brand.json';
+import spec29 from './sample-06-3d-animation/spec.json';
+import {default as scene29} from './sample-06-3d-animation/scenes';
+import brand30 from './sample-07-cartoon/brand.json';
+import spec30 from './sample-07-cartoon/spec.json';
+import {default as scene30} from './sample-07-cartoon/scenes';
+import brand31 from './sample-08-retro-low-poly/brand.json';
+import spec31 from './sample-08-retro-low-poly/spec.json';
+import {default as scene31} from './sample-08-retro-low-poly/scenes';
+import brand32 from './sample-09-storybook/brand.json';
+import spec32 from './sample-09-storybook/spec.json';
+import {default as scene32} from './sample-09-storybook/scenes';
+import brand33 from './sample-10-toy-bricks/brand.json';
+import spec33 from './sample-10-toy-bricks/spec.json';
+import {default as scene33} from './sample-10-toy-bricks/scenes';
+import brand34 from './sample-promo-prisma/brand.json';
+import spec34 from './sample-promo-prisma/spec.json';
+import {default as scene34} from './sample-promo-prisma/scenes';
+import brand35 from './sample-promo-resend/brand.json';
+import spec35 from './sample-promo-resend/spec.json';
+import {default as scene35} from './sample-promo-resend/scenes';
+import brand36 from './sample-promo-supabase/brand.json';
+import spec36 from './sample-promo-supabase/spec.json';
+import {default as scene36} from './sample-promo-supabase/scenes';
+import brand37 from './shiv-chalisa-001/brand.json';
+import spec37 from './shiv-chalisa-001/spec.json';
+import {default as scene37} from './shiv-chalisa-001/scenes';
+import brand38 from './skillme-003/brand.json';
+import spec38 from './skillme-003/spec.json';
+import {default as scene38} from './skillme-003/scenes';
+import brand39 from './skillme-004/brand.json';
+import spec39 from './skillme-004/spec.json';
+import {default as scene39} from './skillme-004/scenes';
+import brand40 from './spotify-ad-001/brand.json';
+import spec40 from './spotify-ad-001/spec.json';
+import {default as scene40} from './spotify-ad-001/scenes';
+import brand41 from './supabase-001/brand.json';
+import spec41 from './supabase-001/spec.json';
+import {default as scene41} from './supabase-001/scenes';
+import brand42 from './swiggy-001/brand.json';
+import spec42 from './swiggy-001/spec.json';
+import {default as scene42} from './swiggy-001/scenes';
+import brand43 from './test-brand-002/brand.json';
+import spec43 from './test-brand-002/spec.json';
+import {default as scene43} from './test-brand-002/scenes';
+import brand44 from './test-promo-001/brand.json';
+import spec44 from './test-promo-001/spec.json';
+import {default as scene44} from './test-promo-001/scenes';
+import brand45 from './test-swiggy-new/brand.json';
+import spec45 from './test-swiggy-new/spec.json';
+import {default as scene45} from './test-swiggy-new/scenes';
+import brand46 from './test-swiggy-scraped/brand.json';
+import spec46 from './test-swiggy-scraped/spec.json';
+import {default as scene46} from './test-swiggy-scraped/scenes';
+import brand47 from './test-walkthrough-001/brand.json';
+import spec47 from './test-walkthrough-001/spec.json';
+import {default as scene47} from './test-walkthrough-001/scenes';
+import brand48 from './test-wired-gemini/brand.json';
+import spec48 from './test-wired-gemini/spec.json';
+import {default as scene48} from './test-wired-gemini/scenes';
+import brand49 from './toy-bricks-sample-001/brand.json';
+import spec49 from './toy-bricks-sample-001/spec.json';
+import {default as scene49} from './toy-bricks-sample-001/scenes';
+import brand50 from './vercel-001/brand.json';
+import spec50 from './vercel-001/spec.json';
+import {default as scene50} from './vercel-001/scenes';
+import brand51 from './walkthrough-demo-001/brand.json';
+import spec51 from './walkthrough-demo-001/spec.json';
+import {default as scene51} from './walkthrough-demo-001/scenes';
+import brand52 from './zerodha-001/brand.json';
+import spec52 from './zerodha-001/spec.json';
+import {default as scene52} from './zerodha-001/scenes';
+import brand53 from './zerodha-002/brand.json';
+import spec53 from './zerodha-002/spec.json';
+import {default as scene53} from './zerodha-002/scenes';
+import brand54 from './zomato-001/brand.json';
+import spec54 from './zomato-001/spec.json';
+import {default as scene54} from './zomato-001/scenes';
+import brand55 from './zomato-002/brand.json';
+import spec55 from './zomato-002/spec.json';
+import {default as scene55} from './zomato-002/scenes';
 
 export const generatedJobs = {
   'agency-motion-001': {
@@ -283,136 +313,196 @@ export const generatedJobs = {
     spec: spec23 as any,
     renderScene: scene23 as any,
   },
-  'sample-promo-prisma': {
-    id: 'sample-promo-prisma',
+  'sample-01-claymation': {
+    id: 'sample-01-claymation',
     brand: brand24 as any,
     spec: spec24 as any,
     renderScene: scene24 as any,
   },
-  'sample-promo-resend': {
-    id: 'sample-promo-resend',
+  'sample-02-anime': {
+    id: 'sample-02-anime',
     brand: brand25 as any,
     spec: spec25 as any,
     renderScene: scene25 as any,
   },
-  'sample-promo-supabase': {
-    id: 'sample-promo-supabase',
+  'sample-03-pixel-art': {
+    id: 'sample-03-pixel-art',
     brand: brand26 as any,
     spec: spec26 as any,
     renderScene: scene26 as any,
   },
-  'shiv-chalisa-001': {
-    id: 'shiv-chalisa-001',
+  'sample-04-flat-vector': {
+    id: 'sample-04-flat-vector',
     brand: brand27 as any,
     spec: spec27 as any,
     renderScene: scene27 as any,
   },
-  'skillme-003': {
-    id: 'skillme-003',
+  'sample-05-comic-book': {
+    id: 'sample-05-comic-book',
     brand: brand28 as any,
     spec: spec28 as any,
     renderScene: scene28 as any,
   },
-  'skillme-004': {
-    id: 'skillme-004',
+  'sample-06-3d-animation': {
+    id: 'sample-06-3d-animation',
     brand: brand29 as any,
     spec: spec29 as any,
     renderScene: scene29 as any,
   },
-  'spotify-ad-001': {
-    id: 'spotify-ad-001',
+  'sample-07-cartoon': {
+    id: 'sample-07-cartoon',
     brand: brand30 as any,
     spec: spec30 as any,
     renderScene: scene30 as any,
   },
-  'supabase-001': {
-    id: 'supabase-001',
+  'sample-08-retro-low-poly': {
+    id: 'sample-08-retro-low-poly',
     brand: brand31 as any,
     spec: spec31 as any,
     renderScene: scene31 as any,
   },
-  'swiggy-001': {
-    id: 'swiggy-001',
+  'sample-09-storybook': {
+    id: 'sample-09-storybook',
     brand: brand32 as any,
     spec: spec32 as any,
     renderScene: scene32 as any,
   },
-  'test-brand-002': {
-    id: 'test-brand-002',
+  'sample-10-toy-bricks': {
+    id: 'sample-10-toy-bricks',
     brand: brand33 as any,
     spec: spec33 as any,
     renderScene: scene33 as any,
   },
-  'test-promo-001': {
-    id: 'test-promo-001',
+  'sample-promo-prisma': {
+    id: 'sample-promo-prisma',
     brand: brand34 as any,
     spec: spec34 as any,
     renderScene: scene34 as any,
   },
-  'test-swiggy-new': {
-    id: 'test-swiggy-new',
+  'sample-promo-resend': {
+    id: 'sample-promo-resend',
     brand: brand35 as any,
     spec: spec35 as any,
     renderScene: scene35 as any,
   },
-  'test-swiggy-scraped': {
-    id: 'test-swiggy-scraped',
+  'sample-promo-supabase': {
+    id: 'sample-promo-supabase',
     brand: brand36 as any,
     spec: spec36 as any,
     renderScene: scene36 as any,
   },
-  'test-walkthrough-001': {
-    id: 'test-walkthrough-001',
+  'shiv-chalisa-001': {
+    id: 'shiv-chalisa-001',
     brand: brand37 as any,
     spec: spec37 as any,
     renderScene: scene37 as any,
   },
-  'test-wired-gemini': {
-    id: 'test-wired-gemini',
+  'skillme-003': {
+    id: 'skillme-003',
     brand: brand38 as any,
     spec: spec38 as any,
     renderScene: scene38 as any,
   },
-  'toy-bricks-sample-001': {
-    id: 'toy-bricks-sample-001',
+  'skillme-004': {
+    id: 'skillme-004',
     brand: brand39 as any,
     spec: spec39 as any,
     renderScene: scene39 as any,
   },
-  'vercel-001': {
-    id: 'vercel-001',
+  'spotify-ad-001': {
+    id: 'spotify-ad-001',
     brand: brand40 as any,
     spec: spec40 as any,
     renderScene: scene40 as any,
   },
-  'walkthrough-demo-001': {
-    id: 'walkthrough-demo-001',
+  'supabase-001': {
+    id: 'supabase-001',
     brand: brand41 as any,
     spec: spec41 as any,
     renderScene: scene41 as any,
   },
-  'zerodha-001': {
-    id: 'zerodha-001',
+  'swiggy-001': {
+    id: 'swiggy-001',
     brand: brand42 as any,
     spec: spec42 as any,
     renderScene: scene42 as any,
   },
-  'zerodha-002': {
-    id: 'zerodha-002',
+  'test-brand-002': {
+    id: 'test-brand-002',
     brand: brand43 as any,
     spec: spec43 as any,
     renderScene: scene43 as any,
   },
-  'zomato-001': {
-    id: 'zomato-001',
+  'test-promo-001': {
+    id: 'test-promo-001',
     brand: brand44 as any,
     spec: spec44 as any,
     renderScene: scene44 as any,
   },
-  'zomato-002': {
-    id: 'zomato-002',
+  'test-swiggy-new': {
+    id: 'test-swiggy-new',
     brand: brand45 as any,
     spec: spec45 as any,
     renderScene: scene45 as any,
+  },
+  'test-swiggy-scraped': {
+    id: 'test-swiggy-scraped',
+    brand: brand46 as any,
+    spec: spec46 as any,
+    renderScene: scene46 as any,
+  },
+  'test-walkthrough-001': {
+    id: 'test-walkthrough-001',
+    brand: brand47 as any,
+    spec: spec47 as any,
+    renderScene: scene47 as any,
+  },
+  'test-wired-gemini': {
+    id: 'test-wired-gemini',
+    brand: brand48 as any,
+    spec: spec48 as any,
+    renderScene: scene48 as any,
+  },
+  'toy-bricks-sample-001': {
+    id: 'toy-bricks-sample-001',
+    brand: brand49 as any,
+    spec: spec49 as any,
+    renderScene: scene49 as any,
+  },
+  'vercel-001': {
+    id: 'vercel-001',
+    brand: brand50 as any,
+    spec: spec50 as any,
+    renderScene: scene50 as any,
+  },
+  'walkthrough-demo-001': {
+    id: 'walkthrough-demo-001',
+    brand: brand51 as any,
+    spec: spec51 as any,
+    renderScene: scene51 as any,
+  },
+  'zerodha-001': {
+    id: 'zerodha-001',
+    brand: brand52 as any,
+    spec: spec52 as any,
+    renderScene: scene52 as any,
+  },
+  'zerodha-002': {
+    id: 'zerodha-002',
+    brand: brand53 as any,
+    spec: spec53 as any,
+    renderScene: scene53 as any,
+  },
+  'zomato-001': {
+    id: 'zomato-001',
+    brand: brand54 as any,
+    spec: spec54 as any,
+    renderScene: scene54 as any,
+  },
+  'zomato-002': {
+    id: 'zomato-002',
+    brand: brand55 as any,
+    spec: spec55 as any,
+    renderScene: scene55 as any,
   },
 };

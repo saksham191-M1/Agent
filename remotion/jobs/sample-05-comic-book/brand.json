@@ -1,0 +1,26 @@
+{
+  "name": "COMIC BOOK",
+  "domain": "claude.ai",
+  "tagline": "Halftone dots & heavy ink action bursts",
+  "description": "COMIC BOOK animation style sample with ElevenLabs voiceover",
+  "products": [
+    "COMIC BOOK"
+  ],
+  "colors": {
+    "accent": "#EF4444",
+    "background": "#141414",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

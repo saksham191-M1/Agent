@@ -1,0 +1,26 @@
+{
+  "name": "RETRO LOW-POLY",
+  "domain": "claude.ai",
+  "tagline": "90s faceted triangles & neon glow",
+  "description": "RETRO LOW-POLY animation style sample with ElevenLabs voiceover",
+  "products": [
+    "RETRO LOW-POLY"
+  ],
+  "colors": {
+    "accent": "#38BDF8",
+    "background": "#09051A",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

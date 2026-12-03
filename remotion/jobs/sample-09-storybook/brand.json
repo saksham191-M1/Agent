@@ -1,0 +1,26 @@
+{
+  "name": "STORYBOOK",
+  "domain": "claude.ai",
+  "tagline": "Watercolor textures & picture-book magic",
+  "description": "STORYBOOK animation style sample with ElevenLabs voiceover",
+  "products": [
+    "STORYBOOK"
+  ],
+  "colors": {
+    "accent": "#D97706",
+    "background": "#16110B",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "source": "Google Fonts"
+    }
+  },
+  "claims": []
+}

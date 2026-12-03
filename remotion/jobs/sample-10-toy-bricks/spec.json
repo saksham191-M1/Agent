@@ -1,0 +1,53 @@
+{
+  "id": "sample-10-toy-bricks",
+  "name": "TOY BRICKS Sample",
+  "format": "9:16",
+  "durationSec": 10,
+  "fps": 60,
+  "animationStyle": "toy_bricks",
+  "palette": {
+    "background": "#0F172A",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "accent": "#F97316",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/sample-10-toy-bricks/assets",
+    "voice": {
+      "provider": "elevenlabs",
+      "voiceId": "default",
+      "model": "eleven_multilingual_v2",
+      "clips": {
+        "master_style_scene": "audio/vo.mp3"
+      }
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "upbeat",
+      "volume": 0.16
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.03
+    },
+    "sfxFiles": {},
+    "duck": 18
+  },
+  "scenes": [
+    {
+      "id": "master_style_scene",
+      "start": 0,
+      "duration": 10,
+      "layout": "style-showcase",
+      "headline": "TOY BRICKS",
+      "subline": "Brick-by-brick 12fps stop-motion",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}
