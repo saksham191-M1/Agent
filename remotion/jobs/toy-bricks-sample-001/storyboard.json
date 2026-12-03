@@ -1,0 +1,28 @@
+{
+  "shots": [
+    {
+      "n": 1,
+      "t0": 0,
+      "t1": 5.5,
+      "role": "walk",
+      "headline": "DEADLINES PILING UP?",
+      "subline": "Monday morning at the brick office"
+    },
+    {
+      "n": 2,
+      "t0": 5.5,
+      "t1": 11.0,
+      "role": "snap",
+      "headline": "STACK IT CLEAN",
+      "subline": "Brick-by-brick workflow precision"
+    },
+    {
+      "n": 3,
+      "t0": 11.0,
+      "t1": 16.0,
+      "role": "outro",
+      "headline": "TOY BRICKS",
+      "subline": "12fps Stop-Motion Animation Style"
+    }
+  ]
+}

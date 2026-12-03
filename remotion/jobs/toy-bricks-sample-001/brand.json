@@ -1,0 +1,24 @@
+{
+  "name": "Toy Bricks Studio",
+  "domain": "claude.ai",
+  "tagline": "Built Brick by Brick",
+  "description": "Authentic Toy Bricks stop-motion character animation",
+  "products": ["Toy Bricks Animation"],
+  "colors": {
+    "accent": "#F97316",
+    "accentLight": "#FB923C",
+    "background": "#0F172A",
+    "background2": "#1E293B",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "surfaceMuted": "#94A3B8"
+  },
+  "fonts": {
+    "display": { "family": "Inter, sans-serif", "source": "Google Fonts" },
+    "body": { "family": "Inter, sans-serif", "source": "Google Fonts" }
+  },
+  "claims": [],
+  "what_it_does": "Animated Toy Bricks stop-motion character storytelling"
+}

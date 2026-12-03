@@ -1,0 +1,54 @@
+{
+  "id": "toy-bricks-sample-001",
+  "name": "Toy Bricks Office Animation",
+  "format": "9:16",
+  "durationSec": 16,
+  "fps": 60,
+  "animationStyle": "toy_bricks",
+  "palette": {
+    "background": "#0F172A",
+    "background2": "#1E293B",
+    "surface": "#1E293B",
+    "surfaceText": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "accent": "#F97316",
+    "accentLight": "#FB923C",
+    "secondary": "#38BDF8",
+    "isLightTheme": false
+  },
+  "audio": {
+    "assetsRoot": "jobs/toy-bricks-sample-001/assets",
+    "voice": {
+      "provider": "none",
+      "voiceId": "none",
+      "model": "none",
+      "clips": {}
+    },
+    "music": {
+      "file": "audio/music-bed.mp3",
+      "mood": "upbeat",
+      "volume": 0.35
+    },
+    "room": {
+      "file": "audio/room-tone.wav",
+      "volume": 0.04
+    },
+    "sfxFiles": {},
+    "duck": 0
+  },
+  "scenes": [
+    {
+      "id": "master_toy_bricks_stage",
+      "start": 0,
+      "duration": 16,
+      "layout": "toy-bricks-animation",
+      "headline": "DEADLINES PILING UP?",
+      "subline": "Brick by brick, turn chaos into momentum.",
+      "transitionOut": "none",
+      "sfx": [],
+      "vo": "",
+      "captionWords": []
+    }
+  ]
+}
