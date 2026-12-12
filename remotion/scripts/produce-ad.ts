@@ -204,6 +204,39 @@ async function main() {
     }
   }
 
+  // Upgrade & seed with initialized Openverse CC0/PDM 48kHz SFX pack
+  const openverseSfxRoot = path.resolve(process.cwd(), '..', '..', 'clipper', 'assets', 'sfx');
+  const openverseManifestPath = path.join(openverseSfxRoot, 'manifest.json');
+  if (fs.existsSync(openverseManifestPath)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(openverseManifestPath, 'utf8'));
+      const entries: Array<{category: string; file: string}> = manifest.sfx || [];
+      const categoryToTarget: Record<string, string[]> = {
+        whoosh: ['whoosh.wav'],
+        riser: ['riser.wav'],
+        bass_impact: ['thud.wav', 'logo-sting.wav'],
+        camera_flash: ['pop.wav'],
+        glitch: ['glitch.wav'],
+      };
+      let copiedCount = 0;
+      for (const [cat, targets] of Object.entries(categoryToTarget)) {
+        const match = entries.find(e => e.category === cat && fs.existsSync(path.join(openverseSfxRoot, e.file)));
+        if (match) {
+          const srcFile = path.join(openverseSfxRoot, match.file);
+          for (const targetName of targets) {
+            fs.copyFileSync(srcFile, path.join(jobDir, 'assets', 'audio', targetName));
+            copiedCount++;
+          }
+        }
+      }
+      if (copiedCount > 0) {
+        console.log(`[produce-ad] 🔊 Loaded ${copiedCount} Openverse CC0/PDM 48kHz SFX assets`);
+      }
+    } catch (_err) {
+      void _err;
+    }
+  }
+
   // Seed visual assets (logo, studio-hero) from sibling jobs if available
   const cleanName = (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (cleanName) {
