@@ -164,7 +164,15 @@ const UniversalCommercialStageInner: React.FC<
             </div>
 
             <div style={{ position: 'relative', width: '100%', height: 400, borderRadius: 24, overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.14)', marginBottom: 32 }}>
-              <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Img
+                src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  transform: `scale(${interpolate(t, [0, 0.25], [1.0, 1.14], { extrapolateRight: 'clamp' })}) translateY(${interpolate(t, [0, 0.25], [0, -14], { extrapolateRight: 'clamp' })}px)`,
+                }}
+              />
               <div style={{ position: 'absolute', bottom: 18, left: 18, padding: '8px 18px', borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.92)', fontFamily: MONO, fontSize: 15, fontWeight: 800, color: INK }}>
                 PLAN • PROMPT • REPEAT
               </div>
@@ -176,19 +184,35 @@ const UniversalCommercialStageInner: React.FC<
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {(brand.products?.slice(0, 3) || ['Execution Loop', 'Autonomous /skills', 'Persistent Memory']).map((item, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: CARD_CREAM, borderRadius: 16, padding: '18px 24px', border: '1px solid rgba(24,24,27,0.12)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                    <span style={{ padding: '4px 12px', borderRadius: 8, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 16, fontWeight: 800 }}>
-                      0{i + 1}
+              {(brand.products?.slice(0, 3) || ['Execution Loop', 'Autonomous /skills', 'Persistent Memory']).map((item, i) => {
+                const rowEnter = spring({ frame: frame - (16 + i * 24), fps, config: KINETIC_SPRING_CONFIG });
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      backgroundColor: CARD_CREAM,
+                      borderRadius: 16,
+                      padding: '18px 24px',
+                      border: '1px solid rgba(24,24,27,0.12)',
+                      opacity: rowEnter,
+                      transform: `translateX(${(1 - rowEnter) * 40}px)`,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                      <span style={{ padding: '4px 12px', borderRadius: 8, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 16, fontWeight: 800 }}>
+                        0{i + 1}
+                      </span>
+                      <span style={{ fontSize: 26, fontWeight: 700, color: INK }}>{item}</span>
+                    </div>
+                    <span style={{ padding: '6px 14px', borderRadius: 999, backgroundColor: '#CCFBF1', color: '#0F766E', fontFamily: MONO, fontSize: 15, fontWeight: 800 }}>
+                      ✓ ON PAPER
                     </span>
-                    <span style={{ fontSize: 26, fontWeight: 700, color: INK }}>{item}</span>
                   </div>
-                  <span style={{ padding: '6px 14px', borderRadius: 999, backgroundColor: '#CCFBF1', color: '#0F766E', fontFamily: MONO, fontSize: 15, fontWeight: 800 }}>
-                    ✓ ON PAPER
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -331,14 +355,23 @@ const UniversalCommercialStageInner: React.FC<
           </div>
         )}
 
-        {/* Floating Dark Pill Karaoke Caption */}
-        {activeCaption && (
-          <div style={{ position: 'absolute', bottom: 130, left: '50%', transform: 'translateX(-50%)', zIndex: 40, maxWidth: 920 }}>
-            <div style={{ padding: '18px 34px', borderRadius: 18, backgroundColor: FOREST, color: '#FFFFFF', fontSize: 30, fontWeight: 700, textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.28)' }}>
-              {activeCaption}
+        {/* Floating Dark Pill Karaoke Caption (Word-by-Word Gold Highlight) */}
+        {activeCaption && (() => {
+          const words = activeCaption.trim().split(/\s+/);
+          const localPhase = t < 0.25 ? t / 0.25 : t < 0.50 ? (t - 0.25) / 0.25 : t < 0.75 ? (t - 0.50) / 0.25 : (t - 0.75) / 0.25;
+          const activeIdx = Math.min(words.length - 1, Math.floor(localPhase * words.length));
+          return (
+            <div style={{ position: 'absolute', bottom: 130, left: '50%', transform: 'translateX(-50%)', zIndex: 40, maxWidth: 920 }}>
+              <div style={{ padding: '18px 34px', borderRadius: 18, backgroundColor: FOREST, color: '#FFFFFF', fontSize: 30, fontWeight: 700, textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.28)' }}>
+                {words.map((w, wi) => (
+                  <span key={wi} style={{ color: wi === activeIdx ? '#FDE047' : wi < activeIdx ? '#E2E8F0' : '#94A3B8', marginRight: 8 }}>
+                    {w}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     );
   }
