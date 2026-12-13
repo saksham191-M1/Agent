@@ -198,15 +198,21 @@ async function main() {
   ];
   const sfxSrc = candidateAudioDirs.find(d => fs.existsSync(d) && fs.existsSync(path.join(d, 'click.wav')));
   if (sfxSrc) {
-    for (const f of ['room-tone.wav', 'click.wav', 'tick.wav', 'pop.wav', 'pop2.wav', 'swipe.wav', 'whoosh.wav', 'riser.wav', 'success.wav', 'logo-sting.wav', 'music-bed.mp3']) {
+    for (const f of ['click.wav', 'tick.wav', 'pop.wav', 'pop2.wav', 'swipe.wav', 'whoosh.wav', 'riser.wav', 'success.wav', 'logo-sting.wav']) {
       const src = path.join(sfxSrc, f);
       const dst = path.join(jobDir, 'assets', 'audio', f);
       if (fs.existsSync(src) && !fs.existsSync(dst)) fs.copyFileSync(src, dst);
     }
-    // Always prefer clean CC0 browser-sourced music bed over legacy synthetic music-bed.mp3
-    const cc0Bed = path.join(sfxSrc, 'beds', 'bed-modern-lofi.mp3');
-    if (fs.existsSync(cc0Bed)) {
+    // Always overwrite music-bed.mp3 with a real CC0 SaaS/commercial track (never synthetic ffmpeg tones)
+    const bedCandidates = [
+      path.join(sfxSrc, 'beds', 'bed-saas-corporate.mp3'),
+      path.join(sfxSrc, 'beds', 'bed-corporate-minimal.mp3'),
+      path.join(sfxSrc, 'beds', 'bed-modern-lofi.mp3'),
+    ];
+    const cc0Bed = bedCandidates.find(p => fs.existsSync(p));
+    if (cc0Bed) {
       fs.copyFileSync(cc0Bed, path.join(jobDir, 'assets', 'audio', 'music-bed.mp3'));
+      console.log(`[produce-ad] 🎵 Seeded real CC0 music bed: ${path.basename(cc0Bed)}`);
     }
   }
 
@@ -450,8 +456,8 @@ async function main() {
 
     rawSpec.durationSec = totalDuration;
     if (rawSpec.audio) {
-      rawSpec.audio.room = {file: 'audio/room-tone.wav', volume: 0};
-      rawSpec.audio.music = {file: 'audio/music-bed.mp3', mood: rawSpec.audio.music?.mood || 'lofi', volume: 0.14};
+      rawSpec.audio.room = {file: '', volume: 0};
+      rawSpec.audio.music = {file: 'audio/music-bed.mp3', mood: rawSpec.audio.music?.mood || 'corporate', volume: 0.14};
       if (voResult.hasVoice) {
         rawSpec.audio.voice = {
           provider: 'gemini-tts',

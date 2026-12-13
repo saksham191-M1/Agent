@@ -122,8 +122,8 @@ export const AudioMixer: React.FC<{spec: AdSpec; mode?: AudioMode}> = ({
         />
       )}
 
-      {/* 2. Room Tone (Fills digital silence) */}
-      {spec.audio.room?.file && (
+      {/* 2. Room Tone (only mounted when explicitly enabled with volume > 0) */}
+      {Boolean(spec.audio.room?.file && (spec.audio.room.volume ?? 0) > 0) && (
         <Audio
           src={asset(spec.audio.assetsRoot, spec.audio.room.file)}
           volume={roomVolumeFn}
