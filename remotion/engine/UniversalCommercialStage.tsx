@@ -719,8 +719,8 @@ const UniversalCommercialStageInner: React.FC<
             pointerEvents: 'none',
           }}
         />
-        {/* Top Ambient Soft Glow */}
-        <div style={{position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)', width: 920, height: 640, borderRadius: '50%', background: `radial-gradient(circle, ${accent}1F 0%, transparent 70%)`, pointerEvents: 'none'}} />
+        {/* Top Ambient Soft Glow (same-hue alpha fade so Chromium never blends toward black) */}
+        <div style={{position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)', width: 920, height: 640, borderRadius: '50%', background: isLight ? `radial-gradient(circle, rgba(229, 9, 20, 0.14) 0%, rgba(253, 242, 242, 0) 70%)` : `radial-gradient(circle, rgba(229, 9, 20, 0.24) 0%, rgba(16, 19, 27, 0) 70%)`, pointerEvents: 'none'}} />
 
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1500}}>
           {/* SCENE 1: Problem Pills Fly Away + Live Auto-Typing Search */}
