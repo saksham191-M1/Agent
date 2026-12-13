@@ -650,136 +650,300 @@ const UniversalCommercialStageInner: React.FC<
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'video_streaming') {
     const isLight = spec?.palette?.isLightTheme ?? false;
-    // Soothing Velvet Dark Foundation (soft atmospheric depth instead of harsh obsidian)
-    const stageBg = isLight 
-      ? (brand.colors?.background || '#FCF6F6')
-      : `radial-gradient(circle at 50% 18%, ${accent}1A 0%, rgba(22, 26, 38, 0.94) 48%, #10131B 100%)`;
+    const softRedBg = brand.colors?.background || '#FDF2F2';
+    const softRedBg2 = brand.colors?.background2 || '#F9E0E1';
+    const stageBg = isLight
+      ? `radial-gradient(circle at 50% 14%, ${accent}18 0%, ${softRedBg} 48%, ${softRedBg2} 100%)`
+      : `radial-gradient(circle at 50% 18%, ${accent}22 0%, rgba(22, 26, 38, 0.96) 48%, #10131B 100%)`;
     const textPrimary = isLight ? '#0F172A' : '#F8FAFC';
-    const textSecondary = isLight ? '#64748B' : '#94A3B8';
-    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.055)';
-    const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1px solid rgba(255, 255, 255, 0.12)';
+    const textSecondary = isLight ? '#475569' : '#94A3B8';
+    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)';
+    const cardBorder = isLight ? `1.5px solid rgba(229, 9, 20, 0.14)` : '1px solid rgba(255, 255, 255, 0.12)';
+    const chipBg = isLight ? '#FEF2F2' : 'rgba(255, 255, 255, 0.08)';
+    const softShadow = isLight ? '0 28px 64px -18px rgba(15, 23, 42, 0.14)' : '0 32px 80px -18px rgba(0, 0, 0, 0.55)';
 
-    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.05], {extrapolateRight: 'clamp'});
-    const beat1Enter = spring({frame: frame - 4, fps, config: {damping: 12, stiffness: 200}});
-    const beat1Exit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    // Scene boundaries
+    const s1End = 0.24;
+    const s2Start = 0.24;
+    const s2End = 0.52;
+    const s3Start = 0.52;
+    const s3End = 0.77;
+    const s4Start = 0.77;
 
-    // Scene 2: 3D Billboard with smooth exit push
-    const billboardEnter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const billboardExit = t > 0.48 ? interpolate(t, [0.48, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
-    const billboardScalePush = interpolate(t, [0.48, 0.52], [1.02, 1.06], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    const billboardTiltY = interpolate(t, [0.25, 0.52], [-10, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    // Scene 1: Problem pills strike out + live auto-typing Search bar
+    const s1Enter = spring({frame: frame - 2, fps, config: {damping: 13, stiffness: 200}});
+    const s1Exit = t > 0.21 ? interpolate(t, [0.21, s1End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const searchTarget = 'Award-Winning Originals';
+    const typedCount = Math.floor(interpolate(t, [0.06, 0.17], [0, searchTarget.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const typedText = searchTarget.slice(0, typedCount);
+    const cursorBlink = Math.floor(frame / 14) % 2 === 0;
+    const problemStrike = interpolate(t, [0.04, 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-    // Scene 3: Smooth spatial glide-in (completely eliminates the sudden "pop")
-    const bentoProgress = interpolate(t, [0.49, 0.55], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    const bentoY = interpolate(bentoProgress, [0, 1], [50, 0]);
-    const bentoScale = interpolate(bentoProgress, [0, 1], [0.94, 1.0]);
-    const bentoOpacity = interpolate(bentoProgress, [0, 1], [0, 1]);
-    const bentoExit = t > 0.74 ? interpolate(t, [0.74, 0.77], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    // Scene 2: Live App Window -> Cursor Click -> 4K HDR Player Launch
+    const s2Enter = spring({frame: frame - Math.round(s2Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s2Exit = t > 0.49 ? interpolate(t, [0.49, s2End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const clickT = 0.34;
+    const cursorMove = interpolate(t, [0.26, clickT], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const cursorX = interpolate(cursorMove, [0, 1], [720, 440]);
+    const cursorY = interpolate(cursorMove, [0, 1], [540, 260]);
+    const isClicked = t >= clickT;
+    const pressScale = t >= clickT - 0.015 && t <= clickT + 0.025 ? 0.94 : 1.0;
+    const playerProgress = interpolate(t, [clickT, 0.50], [0.06, 0.78], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const elapsedSec = Math.floor(interpolate(t, [clickT, 0.50], [12, 148], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const qualityUpgraded = t >= 0.38;
 
-    const outroEnter = spring({frame: frame - Math.round(0.77 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
+    // Scene 3: Multi-Device Workflow (TV -> Laptop -> Phone Offline 0%->100%)
+    const s3Enter = spring({frame: frame - Math.round(s3Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s3Exit = t > 0.74 ? interpolate(t, [0.74, s3End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const dlPct = Math.round(interpolate(t, [0.56, 0.71], [0, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const laptopScrub = interpolate(t, [0.54, 0.73], [18, 86], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-    // Verified claims / stats fallback (never invent numbers)
-    const verifiedStat1 = brand.claims?.[0]?.value || "4K Ultra HD";
-    const verifiedLabel1 = brand.claims?.[0]?.label || "Spatial Audio";
-    const verifiedStat2 = brand.claims?.[1]?.value || "Watch Anywhere";
-    const verifiedLabel2 = brand.claims?.[1]?.label || "Offline Downloads";
+    // Scene 4: Kinetic Outro
+    const outroEnter = spring({frame: frame - Math.round(s4Start * durationInFrames), fps, config: {damping: 14, stiffness: 185}});
+    const shimmerX = interpolate(t, [0.79, 0.98], [-220, 620], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+    const gridOffset = (frame * 1.6) % 72;
+    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.04], {extrapolateRight: 'clamp'});
 
     return (
       <div style={{width: 1080, height: 1920, position: 'relative', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
-        {/* Ambient Cinema Beam */}
-        <div style={{position: 'absolute', top: -160, left: '50%', transform: 'translateX(-50%)', width: 900, height: 650, borderRadius: '50%', background: `radial-gradient(circle, ${accent}28 0%, rgba(16,19,27,0) 70%)`}} />
-        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
-          {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
-          {t < 0.25 && (
-            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: beat1Enter * beat1Exit}}>
-              <div style={{alignSelf: 'flex-start', padding: '10px 24px', borderRadius: 999, backgroundColor: `${accent}22`, border: `1.5px solid ${accent}`, color: accent, fontSize: 20, fontWeight: 900, letterSpacing: '0.14em', marginBottom: 36, textTransform: 'uppercase'}}>
-                ● {brandName.toUpperCase()} CINEMA
+        {/* Subtle Animated Perspective Grid */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: -120,
+            backgroundImage: `linear-gradient(to right, ${accent}0D 1px, transparent 1px), linear-gradient(to bottom, ${accent}0D 1px, transparent 1px)`,
+            backgroundSize: '72px 72px',
+            backgroundPosition: `0px ${gridOffset}px`,
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Top Ambient Soft Glow */}
+        <div style={{position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)', width: 920, height: 640, borderRadius: '50%', background: `radial-gradient(circle, ${accent}1F 0%, transparent 70%)`, pointerEvents: 'none'}} />
+
+        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1500}}>
+          {/* SCENE 1: Problem Pills Fly Away + Live Auto-Typing Search */}
+          {t < s1End && (
+            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: s1Enter * s1Exit}}>
+              <div style={{alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 22px', borderRadius: 999, backgroundColor: cardBg, border: cardBorder, color: accent, fontSize: 20, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 32, boxShadow: softShadow}}>
+                ● {brandName.toUpperCase()} APP WORKFLOW
               </div>
-              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, color: textPrimary, letterSpacing: '-0.04em'}}>
-                {s1.headline || "EVERY STORY. ALL IN 4K."}
+
+              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.96, color: textPrimary, letterSpacing: '-0.04em'}}>
+                {s1.headline || 'STOP SCROLLING. PRESS PLAY.'}
               </div>
-              <div style={{fontSize: 48, fontWeight: 800, lineHeight: 1.15, color: accent, marginTop: 22, maxWidth: 900}}>
-                {s1.subtext || tagline}
+
+              {/* Problem Pills with animated red strikethrough */}
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 32, marginBottom: 40}}>
+                {['45 min wasted', 'Ads every 8 min', 'Buffering...'].map((lbl, idx) => (
+                  <div
+                    key={lbl}
+                    style={{
+                      position: 'relative',
+                      padding: '12px 22px',
+                      borderRadius: 999,
+                      backgroundColor: chipBg,
+                      border: cardBorder,
+                      color: textSecondary,
+                      fontSize: 24,
+                      fontWeight: 700,
+                      opacity: interpolate(problemStrike, [0, 1], [1, 0.45]),
+                      transform: `translateY(${problemStrike * (idx % 2 === 0 ? -6 : 6)}px)`,
+                    }}
+                  >
+                    {lbl}
+                    <div style={{position: 'absolute', left: 14, right: 14, top: '50%', height: 3.5, backgroundColor: accent, transformOrigin: 'left center', transform: `scaleX(${problemStrike})`}} />
+                  </div>
+                ))}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, lineHeight: 1.35, color: textSecondary, marginTop: 24, maxWidth: 860}}>
-                {description}
+
+              {/* Live Search Bar Typing */}
+              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px 30px', border: `2px solid ${accent}`, boxShadow: softShadow, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+                  <div style={{width: 52, height: 52, borderRadius: 14, backgroundColor: `${accent}16`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 26, fontWeight: 900}}>⌕</div>
+                  <div style={{fontSize: 34, fontWeight: 700, color: textPrimary, minHeight: 42}}>
+                    {typedText}
+                    <span style={{display: 'inline-block', width: 3.5, height: 34, backgroundColor: accent, marginLeft: 4, verticalAlign: 'middle', opacity: cursorBlink ? 1 : 0}} />
+                  </div>
+                </div>
+                <div style={{padding: '12px 22px', borderRadius: 16, backgroundColor: accent, color: '#FFFFFF', fontSize: 20, fontWeight: 800, whiteSpace: 'nowrap'}}>
+                  PLAY →
+                </div>
               </div>
             </div>
           )}
 
-          {/* Scene 2: 3D Curved Billboard Showcase */}
-          {t >= 0.25 && t < 0.52 && (
-            <div style={{position: 'absolute', width: 940, opacity: billboardEnter * billboardExit, transform: `rotateY(${billboardTiltY}deg) scale(${billboardScalePush})`, transformStyle: 'preserve-3d'}}>
-              <div style={{marginBottom: 24, textAlign: 'center'}}>
-                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8}}>
-                  PREMIER STREAMING EXPERIENCE
+          {/* SCENE 2: Live App UI Interaction — Cursor Click & 4K Player Launch */}
+          {t >= s2Start && t < s2End && (
+            <div style={{position: 'absolute', width: 940, opacity: s2Enter * s2Exit, transform: `rotateY(${interpolate(t, [s2Start, s2End], [-7, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}deg)`}}>
+              <div style={{textAlign: 'center', marginBottom: 24}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  {isClicked ? '● NOW PLAYING IN 4K HDR' : 'TAP ONCE TO LAUNCH'}
                 </div>
-                <div style={{fontSize: 52, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
-                  {s2.headline || "AWARD-WINNING ORIGINALS"}
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s2.headline || 'INSTANT CINEMA MODE'}
                 </div>
-                {s2.subtext && (
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>
-                    {s2.subtext}
+              </div>
+
+              {/* Faux Browser / App Window */}
+              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, boxShadow: softShadow, position: 'relative', transform: `scale(${pressScale})`}}>
+                {/* Window Chrome */}
+                <div style={{height: 54, padding: '0 24px', borderBottom: cardBorder, display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: isLight ? '#FEF2F2' : 'rgba(255,255,255,0.04)'}}>
+                  <div style={{display: 'flex', gap: 10}}>
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#EF4444'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#10B981'}} />
+                  </div>
+                  <div style={{fontFamily: MONO, fontSize: 16, fontWeight: 700, color: textSecondary}}>netflix.com/watch/originals</div>
+                  <div style={{padding: '4px 12px', borderRadius: 999, backgroundColor: qualityUpgraded ? accent : chipBg, color: qualityUpgraded ? '#FFFFFF' : textSecondary, fontFamily: MONO, fontSize: 14, fontWeight: 800}}>
+                    {qualityUpgraded ? '4K HDR • ATMOS' : '1080P HD'}
+                  </div>
+                </div>
+
+                {/* Live Video Stage */}
+                <div style={{position: 'relative', width: '100%', height: 500, overflow: 'hidden'}}>
+                  <Img
+                    src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      transform: `scale(${interpolate(t, [s2Start, s2End], [1.0, 1.12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`,
+                    }}
+                  />
+                  <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.88) 100%)'}} />
+
+                  {/* Play Ripple on Click */}
+                  {isClicked && t < clickT + 0.08 && (
+                    <div style={{position: 'absolute', left: '50%', top: '50%', width: 120, height: 120, borderRadius: '50%', border: `4px solid ${accent}`, transform: `translate(-50%, -50%) scale(${interpolate(t, [clickT, clickT + 0.08], [0.6, 2.2])})`, opacity: interpolate(t, [clickT, clickT + 0.08], [1, 0])}} />
+                  )}
+
+                  {/* Bottom Live Player Bar */}
+                  <div style={{position: 'absolute', left: 28, right: 28, bottom: 24, display: 'flex', flexDirection: 'column', gap: 12}}>
+                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#FFFFFF'}}>
+                      <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+                        <div style={{width: 48, height: 48, borderRadius: '50%', backgroundColor: accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, fontWeight: 900}}>
+                          {isClicked ? '❚❚' : '▶'}
+                        </div>
+                        <div>
+                          <div style={{fontSize: 24, fontWeight: 900}}>{brandName} Originals</div>
+                          <div style={{fontSize: 16, opacity: 0.82}}>{isClicked ? 'Dolby Atmos Active' : 'Click to start 4K stream'}</div>
+                        </div>
+                      </div>
+                      {/* Live Audio EQ Bars */}
+                      <div style={{display: 'flex', alignItems: 'flex-end', gap: 5, height: 32}}>
+                        {[0.6, 1.0, 0.45, 0.85, 0.55].map((amp, i) => (
+                          <div key={i} style={{width: 6, borderRadius: 3, backgroundColor: isClicked ? accent : 'rgba(255,255,255,0.4)', height: isClicked ? `${10 + Math.abs(Math.sin(frame * 0.25 + i)) * 22 * amp}px` : '8px'}} />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Progress Scrubber */}
+                    <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+                      <span style={{fontFamily: MONO, fontSize: 15, color: '#FFFFFF', fontWeight: 700}}>{fmtTime(elapsedSec)}</span>
+                      <div style={{flex: 1, height: 8, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.28)', overflow: 'hidden'}}>
+                        <div style={{width: `${playerProgress * 100}%`, height: '100%', backgroundColor: accent, borderRadius: 999}} />
+                      </div>
+                      <span style={{fontFamily: MONO, fontSize: 15, color: 'rgba(255,255,255,0.75)'}}>42:10</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Animated Cursor */}
+                {t >= 0.26 && t <= clickT + 0.06 && (
+                  <div style={{position: 'absolute', left: cursorX, top: cursorY, pointerEvents: 'none', zIndex: 25, transform: `scale(${isClicked ? 0.85 : 1})`}}>
+                    <svg width="46" height="46" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.6">
+                      <path d="M5 3l14 9-6 2-3 6z" />
+                    </svg>
                   </div>
                 )}
               </div>
-              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, backdropFilter: 'blur(20px)', boxShadow: isLight ? '0 30px 80px -10px rgba(0,0,0,0.15)' : `0 35px 90px -15px rgba(0,0,0,0.5), 0 0 40px ${accent}22`}}>
-                <div style={{position: 'relative', width: '100%', height: 480}}>
-                  <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center'}} />
-                  <div style={{position: 'absolute', top: 20, left: 24, padding: '8px 20px', borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.2)', color: '#FFFFFF', fontSize: 16, fontWeight: 800}}>
-                    🔴 4K ULTRA HD • DOLBY ATMOS
-                  </div>
-                </div>
-                <div style={{padding: '28px 36px', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                  <div>
-                    <div style={{fontSize: 32, fontWeight: 900, color: textPrimary}}>{brandName} Originals</div>
-                    <div style={{fontSize: 18, color: textSecondary, marginTop: 6}}>Watch anywhere. Cancel anytime.</div>
-                  </div>
-                  <div style={{width: 60, height: 60, borderRadius: '50%', backgroundColor: accent, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 10px 25px ${accent}66`}}>
-                    <span style={{fontSize: 24, color: '#FFFFFF', marginLeft: 4}}>▶</span>
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
-          {/* Scene 3: Bento Proof (Smooth Spatial Glide-In, Zero Pop) */}
-          {t >= 0.49 && t < 0.77 && (
-            <div style={{position: 'absolute', width: 900, opacity: bentoOpacity * bentoExit, transform: `translateY(${bentoY}px) scale(${bentoScale}) translateZ(100px)`, transformStyle: 'preserve-3d'}}>
-              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
-                <div style={{gridColumn: 'span 2', backgroundColor: cardBg, borderRadius: 32, padding: '40px 44px', border: cardBorder, backdropFilter: 'blur(20px)', boxShadow: isLight ? '0 25px 60px -15px rgba(0,0,0,0.1)' : '0 25px 60px -15px rgba(0,0,0,0.4)', transform: 'translateZ(140px)'}}>
-                  <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase'}}>CINEMA GRADE AUDIOVISUAL</div>
-                  <div style={{fontSize: 44, fontWeight: 900, color: textPrimary, marginTop: 8}}>{s3.headline || "STREAM WITHOUT LIMITS"}</div>
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>{s3.subtext || "Crystal clear 4K Ultra HD and immersive Dolby Atmos spatial audio"}</div>
+          {/* SCENE 3: Multi-Device Sync Workflow + Live Offline Download Bar */}
+          {t >= s3Start && t < s3End && (
+            <div style={{position: 'absolute', width: 920, opacity: s3Enter * s3Exit, display: 'flex', flexDirection: 'column', gap: 22}}>
+              <div style={{textAlign: 'center', marginBottom: 8}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  SEAMLESS HANDOFF
                 </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, backdropFilter: 'blur(20px)', transform: 'translateZ(190px)'}}>
-                  <div style={{fontSize: 48, fontWeight: 900, color: textPrimary}}>{verifiedStat1}</div>
-                  <div style={{fontSize: 20, color: accent, fontWeight: 700, marginTop: 8}}>● {verifiedLabel1}</div>
-                </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '36px', border: cardBorder, backdropFilter: 'blur(20px)', transform: 'translateZ(90px)'}}>
-                  <div style={{fontSize: 42, fontWeight: 900, color: accent}}>{verifiedStat2}</div>
-                  <div style={{fontSize: 20, color: textSecondary, fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s3.headline || 'ONE ACCOUNT. EVERY SCREEN.'}
                 </div>
               </div>
+
+              {[
+                {step: '01', title: 'Living Room TV', sub: 'Pause in 4K HDR • Dolby Atmos', badge: '● SYNCED', badgeBg: '#DCFCE7', badgeColor: '#15803D', type: 'tv'},
+                {step: '02', title: 'Laptop Browser', sub: 'Instant resume at exact timestamp', badge: 'LIVE', badgeBg: `${accent}1A`, badgeColor: accent, type: 'laptop'},
+                {step: '03', title: 'Phone Offline Mode', sub: dlPct >= 100 ? 'Ready for your flight — zero Wi-Fi' : 'Downloading episode in HD...', badge: dlPct >= 100 ? '✓ READY' : `${dlPct}%`, badgeBg: dlPct >= 100 ? '#DCFCE7' : chipBg, badgeColor: dlPct >= 100 ? '#15803D' : accent, type: 'phone'},
+              ].map((d, i) => {
+                const rowSpring = spring({frame: frame - (Math.round(s3Start * durationInFrames) + i * 10), fps, config: KINETIC_SPRING_CONFIG});
+                return (
+                  <div
+                    key={d.step}
+                    style={{
+                      backgroundColor: cardBg,
+                      borderRadius: 28,
+                      padding: '28px 34px',
+                      border: cardBorder,
+                      boxShadow: softShadow,
+                      opacity: rowSpring,
+                      transform: `translateY(${(1 - rowSpring) * 34}px)`,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 14,
+                    }}
+                  >
+                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                      <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
+                        <div style={{width: 56, height: 56, borderRadius: 16, backgroundColor: `${accent}16`, color: accent, fontFamily: MONO, fontSize: 22, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                          {d.step}
+                        </div>
+                        <div>
+                          <div style={{fontSize: 32, fontWeight: 900, color: textPrimary}}>{d.title}</div>
+                          <div style={{fontSize: 22, fontWeight: 600, color: textSecondary, marginTop: 2}}>{d.sub}</div>
+                        </div>
+                      </div>
+                      <div style={{padding: '10px 20px', borderRadius: 999, backgroundColor: d.badgeBg, color: d.badgeColor, fontFamily: MONO, fontSize: 18, fontWeight: 900, whiteSpace: 'nowrap'}}>
+                        {d.badge}
+                      </div>
+                    </div>
+
+                    {d.type === 'laptop' && (
+                      <div style={{height: 10, borderRadius: 999, backgroundColor: chipBg, overflow: 'hidden'}}>
+                        <div style={{width: `${laptopScrub}%`, height: '100%', backgroundColor: accent, borderRadius: 999}} />
+                      </div>
+                    )}
+                    {d.type === 'phone' && (
+                      <div style={{height: 14, borderRadius: 999, backgroundColor: chipBg, overflow: 'hidden'}}>
+                        <div style={{width: `${dlPct}%`, height: '100%', backgroundColor: dlPct >= 100 ? '#16A34A' : accent, borderRadius: 999}} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 
-          {/* Scene 4: Grand Theater Outro (Button >= 40px) */}
-          {t >= 0.77 && (
-            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter}}>
-              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: cardBg, border: `2.5px solid ${accent}`, backdropFilter: 'blur(20px)', boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 16}}>
-                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
+          {/* SCENE 4: Kinetic High-Contrast Outro CTA with Shimmer Sweep */}
+          {t >= s4Start && (
+            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter, transform: `scale(${interpolate(outroEnter, [0, 1], [0.92, 1])})`}}>
+              <div style={{width: 148, height: 148, borderRadius: '50%', backgroundColor: cardBg, border: `3px solid ${accent}`, boxShadow: `0 24px 60px ${accent}38`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 34, padding: 18}}>
+                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 104, height: 104, objectFit: 'contain'}} />
               </div>
-              <div style={{fontSize: 92, fontWeight: 900, letterSpacing: '-0.04em', color: textPrimary, marginBottom: 16}}>
+              <div style={{fontSize: 96, fontWeight: 900, letterSpacing: '-0.045em', color: textPrimary, marginBottom: 14}}>
                 {s4.headline || brandName}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 720, marginBottom: 44, lineHeight: 1.35}}>
-                {s4.subtext || tagline}
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 740, marginBottom: 44, lineHeight: 1.35}}>
+                {s4.subtext || 'Zero ads. Zero guesswork. Unlimited cinema.'}
               </div>
-              <div style={{padding: '26px 72px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 800, boxShadow: `0 20px 40px ${accent}44`}}>
-                {s4.raw?.button || "STREAM NOW →"}
+              <div style={{position: 'relative', overflow: 'hidden', padding: '28px 76px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 900, letterSpacing: '0.04em', boxShadow: `0 22px 48px ${accent}48`}}>
+                <span style={{position: 'relative', zIndex: 2}}>{s4.raw?.button || 'START WATCHING →'}</span>
+                <div style={{position: 'absolute', top: 0, bottom: 0, left: shimmerX, width: 120, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)', transform: 'skewX(-20deg)', zIndex: 1}} />
               </div>
-              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>{domain}</div>
+              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>{domain} • Watch anywhere</div>
             </div>
           )}
         </div>
