@@ -457,7 +457,7 @@ async function main() {
     rawSpec.durationSec = totalDuration;
     if (rawSpec.audio) {
       rawSpec.audio.room = {file: '', volume: 0};
-      rawSpec.audio.music = {file: 'audio/music-bed.mp3', mood: rawSpec.audio.music?.mood || 'corporate', volume: 0.14};
+      rawSpec.audio.music = {file: '', mood: 'none', volume: 0};
       if (voResult.hasVoice) {
         rawSpec.audio.voice = {
           provider: 'gemini-tts',
