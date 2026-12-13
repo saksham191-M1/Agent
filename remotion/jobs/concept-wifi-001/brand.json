@@ -1,0 +1,26 @@
+{
+  "name": "How Wi-Fi Works",
+  "domain": "science.explainer",
+  "tagline": "Invisible waves carrying 4K data through thin air.",
+  "description": "Visual breakdown of how routers convert binary 1s and 0s into 2.4GHz & 5GHz radio waves.",
+  "products": ["2.4 GHz", "5 GHz", "Radio Waves"],
+  "colors": {
+    "accent": "#38BDF8",
+    "accentLight": "#7DD3FC",
+    "background": "#0A101F",
+    "background2": "#121D36",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "surface": "rgba(255, 255, 255, 0.06)",
+    "surfaceText": "#F8FAFC",
+    "surfaceMuted": "#94A3B8"
+  },
+  "fonts": {
+    "display": { "family": "Inter, sans-serif", "source": "Google Fonts" },
+    "body": { "family": "Inter, sans-serif", "source": "Google Fonts" }
+  },
+  "claims": [
+    { "id": "band1", "label": "Wall Penetration", "value": "2.4 GHz", "sourceUrl": "" },
+    { "id": "band2", "label": "High Bandwidth", "value": "5 GHz", "sourceUrl": "" }
+  ]
+}

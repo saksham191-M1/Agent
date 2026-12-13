@@ -1,0 +1,8 @@
+{
+  "shots": [
+    { "n": 1, "t0": 0, "t1": 6.2, "headline": "HOW DOES WI-FI WORK?", "subline": "4K movies through thin air" },
+    { "n": 2, "t0": 6.2, "t1": 13.8, "headline": "1s & 0s BECOME WAVES", "subline": "Billions of oscillations per second" },
+    { "n": 3, "t0": 13.8, "t1": 20.8, "headline": "2.4 GHz vs 5 GHz", "subline": "Range vs pure data speed" },
+    { "n": 4, "t0": 20.8, "t1": 26.0, "headline": "DECODED INSTANTLY", "subline": "From radio ripples back to pixels" }
+  ]
+}
