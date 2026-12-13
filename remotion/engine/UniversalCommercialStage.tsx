@@ -237,8 +237,25 @@ const UniversalCommercialStageInner: React.FC<
     const verifiedStat2 = brand.claims?.[1]?.value || "Artifacts";
     const verifiedLabel2 = brand.claims?.[1]?.label || "Interactive Canvas";
 
+    const gridOffset = (frame * 2.0) % 80;
+    const cursorT = interpolate(t, [0.28, 0.44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const cursorX = interpolate(cursorT, [0, 1], [160, 720]);
+    const cursorY = interpolate(cursorT, [0, 1], [340, 140]);
+
     return (
-      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: stageBg, overflow: 'hidden', fontFamily: SANS}}>
+      <div style={{width: 1080, height: 1920, position: 'relative', background: `radial-gradient(circle at 50% 18%, ${accent}33 0%, ${stageBg} 55%, ${brand.colors?.background2 || stageBg} 100%)`, overflow: 'hidden', fontFamily: SANS}}>
+        {/* Continuous 60fps 3D Perspective Grid */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: -200,
+            backgroundImage: `linear-gradient(to right, ${accent}14 1px, transparent 1px), linear-gradient(to bottom, ${accent}14 1px, transparent 1px)`,
+            backgroundSize: '80px 80px',
+            backgroundPosition: `0px ${gridOffset}px`,
+            transform: 'perspective(900px) rotateX(28deg)',
+            pointerEvents: 'none',
+          }}
+        />
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
           {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
           {t < 0.25 && (
@@ -276,10 +293,17 @@ const UniversalCommercialStageInner: React.FC<
                   </div>
                 )}
               </div>
-              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px', border: cardBorder, boxShadow: isLight ? '0 40px 90px -20px rgba(0,0,0,0.18)' : '0 40px 90px -20px rgba(0,0,0,0.5)'}}>
+              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px', border: cardBorder, boxShadow: isLight ? '0 40px 90px -20px rgba(0,0,0,0.18)' : '0 40px 90px -20px rgba(0,0,0,0.5)', position: 'relative'}}>
                 <div style={{width: '100%', height: 460, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
                   <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
                 </div>
+                {cursorT > 0 && cursorT < 1 && (
+                  <div style={{position: 'absolute', left: cursorX, top: cursorY, pointerEvents: 'none', zIndex: 20}}>
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5">
+                      <path d="M5 3l14 9-6 2-3 6z" />
+                    </svg>
+                  </div>
+                )}
               </div>
             </div>
           )}

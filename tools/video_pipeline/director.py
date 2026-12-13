@@ -345,17 +345,17 @@ def call_director(
 
     if not is_mock:
         if not api_key:
-            # Fallback discovery order: GROQ_API_KEY -> GEMINI_API_KEY -> CODECRAFT_API_KEY
-            if os.getenv("GROQ_API_KEY"):
-                api_key = os.getenv("GROQ_API_KEY")
-                model = model or os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
-                base_url = base_url or os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-                adapter_func = openai_adapter
-            elif os.getenv("GEMINI_API_KEY"):
+            # Priority discovery order: GEMINI_API_KEY (highest quality/benchmarks) -> GROQ_API_KEY -> CODECRAFT_API_KEY
+            if os.getenv("GEMINI_API_KEY"):
                 api_key = os.getenv("GEMINI_API_KEY")
                 model = model or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
                 base_url = base_url or "https://generativelanguage.googleapis.com"
                 adapter_func = gemini_adapter
+            elif os.getenv("GROQ_API_KEY"):
+                api_key = os.getenv("GROQ_API_KEY")
+                model = model or os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
+                base_url = base_url or os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+                adapter_func = openai_adapter
             elif os.getenv("CODECRAFT_API_KEY"):
                 api_key = os.getenv("CODECRAFT_API_KEY")
                 model = model or os.getenv("CODECRAFT_MODEL") or "claude-opus-5.5"

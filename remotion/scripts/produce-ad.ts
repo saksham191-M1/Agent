@@ -61,34 +61,34 @@ function hexToRgb(hex: string): [number, number, number] {
 function deriveBrandTintedPalette(accentHex: string, mode: 'bright' | 'dark') {
   const [r, g, b] = hexToRgb(accentHex);
   if (mode === 'bright') {
-    const toHex = (c: number) => Math.round(255 * 0.965 + c * 0.035).toString(16).padStart(2, '0');
-    const toHex2 = (c: number) => Math.round(255 * 0.92 + c * 0.08).toString(16).padStart(2, '0');
+    // Rich brand-tinted porcelain canvas (8%–16% brand accent infusion)
+    const toHex = (c: number) => Math.round(255 * 0.91 + c * 0.09).toString(16).padStart(2, '0');
+    const toHex2 = (c: number) => Math.round(255 * 0.83 + c * 0.17).toString(16).padStart(2, '0');
     return {
       background: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
       background2: `#${toHex2(r)}${toHex2(g)}${toHex2(b)}`,
       surface: '#FFFFFF',
       surfaceText: '#0F172A',
-      surfaceMuted: '#64748B',
+      surfaceMuted: '#475569',
       text: '#0F172A',
-      muted: '#64748B'
+      muted: '#475569'
     };
   } else {
-    // Soothing Velvet Dark Mode (expanded beyond harsh obsidian black):
-    // Blends rich midnight/charcoal slate (base #121622) with a delicate 12% brand accent infusion.
-    // Yields eye-pleasing, comfortable atmospheric dark tones that avoid OLED contrast shock.
-    const baseR = 18; // soothing deep slate foundation
-    const baseG = 22;
-    const baseB = 30;
-    const toHex = (base: number, c: number) => Math.round(base * 0.88 + c * 0.12).toString(16).padStart(2, '0');
-    const toHex2 = (base: number, c: number) => Math.round((base + 8) * 0.85 + c * 0.15).toString(16).padStart(2, '0');
+    // Rich Brand-Infused Dark Mode (24%–34% brand accent infusion):
+    // Produces distinct, unmistakable brand worlds (emerald for Spotify, crimson for Netflix, amber-bronze for Hermes, etc.)
+    const baseR = 12;
+    const baseG = 14;
+    const baseB = 22;
+    const toHex = (base: number, c: number) => Math.min(255, Math.round(base * 0.76 + c * 0.24)).toString(16).padStart(2, '0');
+    const toHex2 = (base: number, c: number) => Math.min(255, Math.round((base + 10) * 0.66 + c * 0.34)).toString(16).padStart(2, '0');
     return {
       background: `#${toHex(baseR, r)}${toHex(baseG, g)}${toHex(baseB, b)}`,
       background2: `#${toHex2(baseR, r)}${toHex2(baseG, g)}${toHex2(baseB, b)}`,
-      surface: 'rgba(255, 255, 255, 0.055)',
+      surface: 'rgba(255, 255, 255, 0.075)',
       surfaceText: '#F8FAFC',
-      surfaceMuted: '#94A3B8',
+      surfaceMuted: '#CBD5E1',
       text: '#F8FAFC',
-      muted: '#94A3B8'
+      muted: '#CBD5E1'
     };
   }
 }
