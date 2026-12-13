@@ -668,96 +668,179 @@ const UniversalCommercialStageInner: React.FC<
   // 2. DEVELOPER & SAAS ARCHETYPE (3D Porcelain Spatial Stage)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'developer_saas') {
-    const isLight = spec?.palette?.isLightTheme ?? (brand.colors?.background ? brand.colors.background.toLowerCase() !== '#000000' && !brand.colors.background.toLowerCase().startsWith('#0') && !brand.colors.background.toLowerCase().startsWith('#1') : false);
-    const stageBg = brand.colors?.background || (isLight ? '#FAF9F5' : '#0A0E17');
-    const textPrimary = isLight ? '#0F172A' : '#FFFFFF';
-    const textSecondary = isLight ? '#64748B' : '#94A3B8';
-    const cardBg = isLight ? (brand.colors?.surface || '#FFFFFF') : (brand.colors?.surface || 'rgba(255, 255, 255, 0.05)');
-    const cardBorder = isLight ? '1.5px solid rgba(0,0,0,0.08)' : '1.5px solid rgba(255, 255, 255, 0.12)';
+    const isLight = spec?.palette?.isLightTheme ?? true;
+    const warmBg = '#FFFBEB';
+    const warmBg2 = '#FDE68A';
+    const stageBg = isLight
+      ? `radial-gradient(circle at 50% 14%, #FEF0C7 0%, ${warmBg} 48%, ${warmBg2} 100%)`
+      : `radial-gradient(circle at 50% 18%, #3B1F0A 0%, #14100C 52%, #0B0907 100%)`;
+    const textPrimary = isLight ? '#0F172A' : '#F8FAFC';
+    const textSecondary = isLight ? '#475569' : '#94A3B8';
+    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)';
+    const cardBorder = isLight ? '1.5px solid rgba(217, 119, 6, 0.24)' : '1px solid rgba(245, 158, 11, 0.3)';
+    const chipBg = isLight ? '#FEF3C7' : 'rgba(255, 255, 255, 0.08)';
+    const softShadow = isLight ? '0 26px 60px -18px rgba(15, 23, 42, 0.13)' : '0 32px 80px -18px rgba(0, 0, 0, 0.55)';
+    const hermesAmber = accent || '#EA580C';
 
-    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.06], {extrapolateRight: 'clamp'});
-    const barEnter = spring({frame: frame - 6, fps, config: KINETIC_SPRING_CONFIG});
-    const barExit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const s1End = 0.24;
+    const s2Start = 0.24;
+    const s2End = 0.52;
+    const s3Start = 0.52;
+    const s3End = 0.77;
+    const s4Start = 0.77;
 
-    const mockupEnter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const mockupExit = t > 0.49 ? interpolate(t, [0.49, 0.52], [1, 0], {extrapolateRight: 'clamp'}) : 1;
-    const orbitX = interpolate(t, [0.25, 0.52], [14, 8], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    const orbitY = interpolate(t, [0.25, 0.52], [-18, -4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    // Scene 1: Fear Hook + Strikethrough Panic Pills + Auto-Typing Command
+    const s1Enter = spring({frame: frame - 2, fps, config: {damping: 13, stiffness: 200}});
+    const s1Exit = t > 0.21 ? interpolate(t, [0.21, s1End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const panicStrike = interpolate(t, [0.05, 0.13], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const cmdTarget = '/run launch deck + QA';
+    const typedCount = Math.floor(interpolate(t, [0.07, 0.18], [0, cmdTarget.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const typedText = cmdTarget.slice(0, typedCount);
+    const cursorBlink = Math.floor(frame / 14) % 2 === 0;
 
-    const bentoEnter = spring({frame: frame - Math.round(0.52 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const bentoExit = t > 0.75 ? interpolate(t, [0.75, 0.78], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    // Scene 2: Live Hermes Agent Workspace + Cursor Click + 3-Step Execution
+    const s2Enter = spring({frame: frame - Math.round(s2Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s2Exit = t > 0.49 ? interpolate(t, [0.49, s2End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const clickT = 0.33;
+    const cursorMove = interpolate(t, [0.26, clickT], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const cursorX = interpolate(cursorMove, [0, 1], [720, 460]);
+    const cursorY = interpolate(cursorMove, [0, 1], [480, 260]);
+    const isClicked = t >= clickT;
+    const pressScale = t >= clickT - 0.015 && t <= clickT + 0.025 ? 0.94 : 1.0;
+    const execProgress = interpolate(t, [clickT, 0.50], [0, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const step1Done = execProgress >= 32;
+    const step2Done = execProgress >= 66;
+    const step3Done = execProgress >= 95;
 
-    const outroEnter = spring({frame: frame - Math.round(0.78 * durationInFrames), fps, config: {damping: 15, stiffness: 180}});
+    // Scene 3: 3-Situation Indian Office Life Handoff + Revision #17 Progress
+    const s3Enter = spring({frame: frame - Math.round(s3Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s3Exit = t > 0.74 ? interpolate(t, [0.74, s3End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const revPct = Math.round(interpolate(t, [0.55, 0.70], [0, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 
-    // Verified claims / stats (never invent stats; fall back to verified product benefits)
-    const verifiedStat1 = brand.claims?.[0]?.value || "200K";
-    const verifiedLabel1 = brand.claims?.[0]?.label || "Context Window";
-    const verifiedStat2 = brand.claims?.[1]?.value || "Artifacts";
-    const verifiedLabel2 = brand.claims?.[1]?.label || "Interactive Canvas";
+    // Scene 4: Amber Shimmer Outro CTA
+    const outroEnter = spring({frame: frame - Math.round(s4Start * durationInFrames), fps, config: {damping: 14, stiffness: 185}});
+    const shimmerX = interpolate(t, [0.79, 0.98], [-220, 620], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-    const gridOffset = (frame * 2.0) % 80;
-    const cursorT = interpolate(t, [0.28, 0.44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    const cursorX = interpolate(cursorT, [0, 1], [160, 720]);
-    const cursorY = interpolate(cursorT, [0, 1], [340, 140]);
+    const gridOffset = (frame * 1.6) % 72;
+    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.04], {extrapolateRight: 'clamp'});
 
     return (
-      <div style={{width: 1080, height: 1920, position: 'relative', background: `radial-gradient(circle at 50% 18%, ${accent}33 0%, ${stageBg} 55%, ${brand.colors?.background2 || stageBg} 100%)`, overflow: 'hidden', fontFamily: SANS}}>
-        {/* Continuous 60fps 3D Perspective Grid */}
+      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: isLight ? warmBg : '#0B0907', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
+        {/* Subtle Warm Grid */}
         <div
           style={{
             position: 'absolute',
-            inset: -200,
-            backgroundImage: `linear-gradient(to right, ${accent}14 1px, transparent 1px), linear-gradient(to bottom, ${accent}14 1px, transparent 1px)`,
-            backgroundSize: '80px 80px',
+            inset: -120,
+            backgroundImage: `linear-gradient(to right, rgba(234, 88, 12, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(234, 88, 12, 0.08) 1px, transparent 1px)`,
+            backgroundSize: '72px 72px',
             backgroundPosition: `0px ${gridOffset}px`,
-            transform: 'perspective(900px) rotateX(28deg)',
             pointerEvents: 'none',
           }}
         />
-        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1600, transformStyle: 'preserve-3d'}}>
-          {/* Scene 1: Hook (Dynamic Headline >= 80px, Subtext >= 36px) */}
-          {t < 0.25 && (
-            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: barEnter * barExit, transform: `translateY(${(1 - barEnter) * 50}px)`}}>
-              <div style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderRadius: 999, backgroundColor: `${accent}18`, border: `1.5px solid ${accent}`, color: accent, fontSize: 22, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 36, textTransform: 'uppercase'}}>
-                ● {brandName.toUpperCase()} INTELLIGENCE
+
+        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1500}}>
+          {/* SCENE 1: Fear Hook + Panic Pills + Live Command Typing */}
+          {t < s1End && (
+            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: s1Enter * s1Exit}}>
+              <div style={{alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 22px', borderRadius: 999, backgroundColor: cardBg, border: cardBorder, color: hermesAmber, fontSize: 20, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 32, boxShadow: softShadow}}>
+                ● 5:59 PM • PANIC ALERT
               </div>
-              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, color: textPrimary, letterSpacing: '-0.04em'}}>
-                {s1.headline || brandName.toUpperCase()}
+              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.96, color: textPrimary, letterSpacing: '-0.04em'}}>
+                {s1.headline || 'BOSS: "QUICK UPDATE?"'}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, lineHeight: 1.35, color: textSecondary, marginTop: 24, maxWidth: 920}}>
-                {s1.subtext || tagline}
+
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 32, marginBottom: 40}}>
+                {['14 tabs open', 'Zero work done', 'Sweating on Zoom'].map((lbl, idx) => (
+                  <div
+                    key={lbl}
+                    style={{
+                      position: 'relative',
+                      padding: '12px 22px',
+                      borderRadius: 999,
+                      backgroundColor: chipBg,
+                      border: cardBorder,
+                      color: textSecondary,
+                      fontSize: 24,
+                      fontWeight: 700,
+                      opacity: interpolate(panicStrike, [0, 1], [1, 0.45]),
+                      transform: `translateY(${panicStrike * (idx % 2 === 0 ? -6 : 6)}px)`,
+                    }}
+                  >
+                    {lbl}
+                    <div style={{position: 'absolute', left: 14, right: 14, top: '50%', height: 3.5, backgroundColor: '#DC2626', transformOrigin: 'left center', transform: `scaleX(${panicStrike})`}} />
+                  </div>
+                ))}
               </div>
-              <div style={{marginTop: 48, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 16, backgroundColor: cardBg, borderRadius: 20, padding: '16px 28px', border: cardBorder, boxShadow: isLight ? '0 20px 50px -10px rgba(0,0,0,0.1)' : '0 20px 50px -10px rgba(0,0,0,0.3)'}}>
-                <div style={{width: 40, height: 40, borderRadius: 10, backgroundColor: `${accent}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent, fontSize: 20, fontWeight: 900}}>⌘</div>
-                <div style={{fontSize: 22, fontWeight: 700, color: textPrimary}}>{brand.what_it_is || "Writing, code, analysis, and long documents"}</div>
-                <div style={{padding: '6px 14px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: 14, fontWeight: 800}}>READY</div>
+
+              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px 30px', border: `2px solid ${hermesAmber}`, boxShadow: softShadow, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+                  <div style={{width: 52, height: 52, borderRadius: 14, backgroundColor: chipBg, display: 'flex', alignItems: 'center', justifyContent: 'center', color: hermesAmber, fontFamily: MONO, fontSize: 26, fontWeight: 900}}>&gt;_</div>
+                  <div style={{fontFamily: MONO, fontSize: 30, fontWeight: 700, color: textPrimary, minHeight: 40}}>
+                    {typedText}
+                    <span style={{display: 'inline-block', width: 3.5, height: 32, backgroundColor: hermesAmber, marginLeft: 4, verticalAlign: 'middle', opacity: cursorBlink ? 1 : 0}} />
+                  </div>
+                </div>
+                <div style={{padding: '12px 22px', borderRadius: 16, backgroundColor: hermesAmber, color: '#FFFFFF', fontSize: 20, fontWeight: 900, whiteSpace: 'nowrap'}}>
+                  RUN →
+                </div>
               </div>
             </div>
           )}
 
-          {/* Scene 2: 3D Spatial Mockup & Feature Headline */}
-          {t >= 0.25 && t < 0.52 && (
-            <div style={{position: 'absolute', width: 920, opacity: mockupEnter * mockupExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
-              <div style={{marginBottom: 28, textAlign: 'center'}}>
-                <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8}}>
-                  INTERACTIVE WORKFLOW
+          {/* SCENE 2: Live Hermes Agent Execution Workspace + Cursor Click */}
+          {t >= s2Start && t < s2End && (
+            <div style={{position: 'absolute', width: 940, opacity: s2Enter * s2Exit, transform: `rotateY(${interpolate(t, [s2Start, s2End], [-7, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}deg)`}}>
+              <div style={{textAlign: 'center', marginBottom: 24}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: hermesAmber, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  {isClicked ? '● AGENT EXECUTING AUTONOMOUSLY' : 'ONE CLICK. ZERO OVERTIME.'}
                 </div>
-                <div style={{fontSize: 52, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
-                  {s2.headline || "INTERACTIVE ARTIFACTS"}
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s2.headline || 'CHAI SE PEHLE READY'}
                 </div>
-                {s2.subtext && (
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>
-                    {s2.subtext}
-                  </div>
-                )}
               </div>
-              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px', border: cardBorder, boxShadow: isLight ? '0 40px 90px -20px rgba(0,0,0,0.18)' : '0 40px 90px -20px rgba(0,0,0,0.5)', position: 'relative'}}>
-                <div style={{width: '100%', height: 460, borderRadius: 16, overflow: 'hidden', position: 'relative'}}>
-                  <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center'}} />
+
+              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, boxShadow: softShadow, position: 'relative', transform: `scale(${pressScale})`}}>
+                <div style={{height: 54, padding: '0 24px', borderBottom: cardBorder, display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FEF3C7'}}>
+                  <div style={{display: 'flex', gap: 10}}>
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#EF4444'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#10B981'}} />
+                  </div>
+                  <div style={{fontFamily: MONO, fontSize: 16, fontWeight: 700, color: textSecondary}}>hermes-agent://run/launch-deck</div>
+                  <div style={{padding: '4px 12px', borderRadius: 999, backgroundColor: step3Done ? '#16A34A' : hermesAmber, color: '#FFFFFF', fontFamily: MONO, fontSize: 14, fontWeight: 900}}>
+                    {step3Done ? 'ALL DONE ✓' : isClicked ? `${Math.round(execProgress)}% LIVE` : 'READY'}
+                  </div>
                 </div>
-                {cursorT > 0 && cursorT < 1 && (
-                  <div style={{position: 'absolute', left: cursorX, top: cursorY, pointerEvents: 'none', zIndex: 20}}>
-                    <svg width="38" height="38" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5">
+
+                {/* Dark Terminal Workspace inside bright frame */}
+                <div style={{padding: '38px 38px', background: 'linear-gradient(155deg, #1E1610 0%, #120E0B 100%)', color: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 18, position: 'relative'}}>
+                  {isClicked && t < clickT + 0.08 && (
+                    <div style={{position: 'absolute', left: '50%', top: '42%', width: 120, height: 120, borderRadius: '50%', border: `4px solid ${hermesAmber}`, transform: `translate(-50%, -50%) scale(${interpolate(t, [clickT, clickT + 0.08], [0.6, 2.2])})`, opacity: interpolate(t, [clickT, clickT + 0.08], [1, 0])}} />
+                  )}
+
+                  {[
+                    {label: '01  Research competitors & facts', done: step1Done},
+                    {label: '02  Write crisp pitch + copy', done: step2Done},
+                    {label: '03  Build assets & pass QA', done: step3Done},
+                  ].map((item) => (
+                    <div key={item.label} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderRadius: 18, backgroundColor: item.done ? 'rgba(22, 163, 74, 0.16)' : 'rgba(255,255,255,0.06)', border: item.done ? '1px solid rgba(34, 197, 94, 0.45)' : '1px solid rgba(255,255,255,0.1)'}}>
+                      <span style={{fontFamily: MONO, fontSize: 23, fontWeight: 700, color: item.done ? '#DCFCE7' : '#E5E7EB'}}>{item.label}</span>
+                      <span style={{fontFamily: MONO, fontSize: 18, fontWeight: 900, color: item.done ? '#4ADE80' : '#FBBF24'}}>{item.done ? '✓ DONE' : 'RUNNING'}</span>
+                    </div>
+                  ))}
+
+                  <div style={{padding: '16px 24px', borderRadius: 16, backgroundColor: 'rgba(234, 88, 12, 0.18)', border: '1px solid rgba(234, 88, 12, 0.45)', fontSize: 25, fontWeight: 800, color: '#FED7AA', marginTop: 6}}>
+                    "Chai bhi thandi nahi hui — kaam ready!"
+                  </div>
+
+                  <div style={{height: 12, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.16)', overflow: 'hidden'}}>
+                    <div style={{width: `${execProgress}%`, height: '100%', backgroundColor: step3Done ? '#22C55E' : hermesAmber, borderRadius: 999}} />
+                  </div>
+                </div>
+
+                {t >= 0.26 && t <= clickT + 0.06 && (
+                  <div style={{position: 'absolute', left: cursorX, top: cursorY, pointerEvents: 'none', zIndex: 25, transform: `scale(${isClicked ? 0.85 : 1})`}}>
+                    <svg width="46" height="46" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.6">
                       <path d="M5 3l14 9-6 2-3 6z" />
                     </svg>
                   </div>
@@ -766,45 +849,83 @@ const UniversalCommercialStageInner: React.FC<
             </div>
           )}
 
-          {/* Scene 3: Bento Proof (Verified Stats or Benefits Only) */}
-          {t >= 0.52 && t < 0.78 && (
-            <div style={{position: 'absolute', width: 880, opacity: bentoEnter * bentoExit, transform: `rotateX(${orbitX}deg) rotateY(${orbitY}deg)`, transformStyle: 'preserve-3d'}}>
-              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, transformStyle: 'preserve-3d'}}>
-                <div style={{gridColumn: 'span 2', backgroundColor: cardBg, borderRadius: 28, padding: '36px 40px', border: cardBorder, boxShadow: isLight ? '0 25px 60px -15px rgba(0,0,0,0.1)' : '0 25px 60px -15px rgba(0,0,0,0.3)', transform: 'translateZ(140px)'}}>
-                  <div style={{fontSize: 20, fontWeight: 800, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase'}}>CORE CAPABILITY</div>
-                  <div style={{fontSize: 44, fontWeight: 900, color: textPrimary, marginTop: 8}}>{s3.headline || "VERIFIED INTELLIGENCE"}</div>
-                  <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, marginTop: 8}}>{s3.subtext || "Nuanced writing, complex coding, and deep reasoning"}</div>
+          {/* SCENE 3: 3-Situation Indian Office Life Handoff */}
+          {t >= s3Start && t < s3End && (
+            <div style={{position: 'absolute', width: 920, opacity: s3Enter * s3Exit, display: 'flex', flexDirection: 'column', gap: 22}}>
+              <div style={{textAlign: 'center', marginBottom: 8}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: hermesAmber, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  OFFICE SURVIVAL KIT
                 </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '32px 36px', border: cardBorder, transform: 'translateZ(190px)'}}>
-                  <div style={{fontSize: 56, fontWeight: 900, color: textPrimary}}>{verifiedStat1}</div>
-                  <div style={{fontSize: 20, color: accent, fontWeight: 700, marginTop: 8}}>● {verifiedLabel1}</div>
-                </div>
-                <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '32px 36px', border: cardBorder, transform: 'translateZ(90px)'}}>
-                  <div style={{fontSize: 48, fontWeight: 900, color: accent}}>{verifiedStat2}</div>
-                  <div style={{fontSize: 20, color: textSecondary, fontWeight: 700, marginTop: 8}}>● {verifiedLabel2}</div>
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s3.headline || 'NO MORE OVERTIME.'}
                 </div>
               </div>
+
+              {[
+                {step: '01', title: 'Monday Manager Call', sub: 'Deck sent before you even unmute.', badge: '✓ SENT', badgeBg: '#DCFCE7', badgeColor: '#15803D', type: 'done'},
+                {step: '02', title: 'Friday 6 PM Surprise Task', sub: 'Agent finished while you packed bag.', badge: '● SAVED', badgeBg: '#FEF3C7', badgeColor: '#B45309', type: 'saved'},
+                {step: '03', title: 'Client Revision #17', sub: revPct >= 100 ? 'Updated, verified, zero stress.' : 'Applying feedback automatically...', badge: revPct >= 100 ? '✓ DONE' : `${revPct}%`, badgeBg: revPct >= 100 ? '#DCFCE7' : chipBg, badgeColor: revPct >= 100 ? '#15803D' : hermesAmber, type: 'rev'},
+              ].map((d, i) => {
+                const rowSpring = spring({frame: frame - (Math.round(s3Start * durationInFrames) + i * 10), fps, config: KINETIC_SPRING_CONFIG});
+                return (
+                  <div
+                    key={d.step}
+                    style={{
+                      backgroundColor: cardBg,
+                      borderRadius: 28,
+                      padding: '28px 34px',
+                      border: cardBorder,
+                      boxShadow: softShadow,
+                      opacity: rowSpring,
+                      transform: `translateY(${(1 - rowSpring) * 34}px)`,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 14,
+                    }}
+                  >
+                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                      <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
+                        <div style={{width: 56, height: 56, borderRadius: 16, backgroundColor: chipBg, color: hermesAmber, fontFamily: MONO, fontSize: 22, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                          {d.step}
+                        </div>
+                        <div>
+                          <div style={{fontSize: 32, fontWeight: 900, color: textPrimary}}>{d.title}</div>
+                          <div style={{fontSize: 22, fontWeight: 600, color: textSecondary, marginTop: 2}}>{d.sub}</div>
+                        </div>
+                      </div>
+                      <div style={{padding: '10px 20px', borderRadius: 999, backgroundColor: d.badgeBg, color: d.badgeColor, fontFamily: MONO, fontSize: 18, fontWeight: 900, whiteSpace: 'nowrap'}}>
+                        {d.badge}
+                      </div>
+                    </div>
+
+                    {d.type === 'rev' && (
+                      <div style={{height: 14, borderRadius: 999, backgroundColor: chipBg, overflow: 'hidden'}}>
+                        <div style={{width: `${revPct}%`, height: '100%', backgroundColor: revPct >= 100 ? '#16A34A' : hermesAmber, borderRadius: 999}} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 
-          {/* Scene 4: Outro CTA (Button >= 40px) */}
-          {t >= 0.78 && (
-            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter}}>
-              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: cardBg, boxShadow: `0 25px 60px ${accent}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 36, padding: 12}}>
-                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 110, height: 110, objectFit: 'contain'}} />
+          {/* SCENE 4: Warm Amber Shimmer CTA Outro */}
+          {t >= s4Start && (
+            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter, transform: `scale(${interpolate(outroEnter, [0, 1], [0.92, 1])})`}}>
+              <div style={{width: 148, height: 148, borderRadius: '50%', backgroundColor: cardBg, border: `3px solid ${hermesAmber}`, boxShadow: '0 24px 60px rgba(234, 88, 12, 0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 34, fontSize: 72, fontWeight: 900, color: hermesAmber}}>
+                H
               </div>
-              <div style={{fontSize: 92, fontWeight: 900, color: textPrimary, letterSpacing: '-0.04em', marginBottom: 16}}>
-                {s4.headline || brandName}
+              <div style={{fontSize: 92, fontWeight: 900, letterSpacing: '-0.045em', color: textPrimary, marginBottom: 14}}>
+                {s4.headline || 'HERMES AGENT'}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 720, marginBottom: 44, lineHeight: 1.35}}>
-                {s4.subtext || tagline}
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 740, marginBottom: 44, lineHeight: 1.35}}>
+                {s4.subtext || 'Close your laptop on time. Let your agent panic for you.'}
               </div>
-              <div style={{padding: '26px 72px', borderRadius: 999, backgroundColor: accent, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 800, letterSpacing: '0.04em', boxShadow: `0 20px 40px ${accent}44`}}>
-                {s4.raw?.button || "START BUILDING FREE →"}
+              <div style={{position: 'relative', overflow: 'hidden', padding: '28px 76px', borderRadius: 999, backgroundColor: hermesAmber, color: '#FFFFFF', fontSize: MIN_FONT_BUTTON, fontWeight: 900, letterSpacing: '0.04em', boxShadow: '0 22px 48px rgba(234, 88, 12, 0.36)'}}>
+                <span style={{position: 'relative', zIndex: 2}}>{s4.raw?.button || 'TRY HERMES FREE →'}</span>
+                <div style={{position: 'absolute', top: 0, bottom: 0, left: shimmerX, width: 120, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)', transform: 'skewX(-20deg)', zIndex: 1}} />
               </div>
-              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>
-                {domain}
-              </div>
+              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>{domain} • Leave office on time</div>
             </div>
           )}
         </div>
