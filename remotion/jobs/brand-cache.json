@@ -1736,5 +1736,139 @@
       }
     ],
     "what_it_does": "Unlimited movies, TV shows, and award-winning originals in 4K Ultra HD"
+  },
+  "hermes-agent.ai": {
+    "name": "Hermes Agent",
+    "domain": "hermes-agent.ai",
+    "tagline": "The self-improving AI agent that builds its own skills.",
+    "description": "Open-source autonomous agent by Nous Research with persistent memory, 40+ native tools, and autonomous skill generation.",
+    "what_it_does": "Plan -> Act -> Observe -> Refine execution loop with autonomous /skills creation",
+    "products": [
+      "Execution Loop",
+      "Autonomous /skills",
+      "MEMORY.md FTS5",
+      "MCP & TUI"
+    ],
+    "logo": {
+      "src": "jobs/hermes-patha-001/assets/logo.png",
+      "text": "Hermes Agent",
+      "alt": "Hermes Agent Logo",
+      "source": "https://hermes-agent.ai"
+    },
+    "colors": {
+      "accent": "#F59E0B",
+      "accentLight": "#FBBF24",
+      "background": "#2B1B07",
+      "background2": "#422809",
+      "text": "#F8FAFC",
+      "muted": "#CBD5E1",
+      "surface": "rgba(255, 255, 255, 0.075)",
+      "surfaceText": "#F8FAFC",
+      "surfaceMuted": "#CBD5E1"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/hermes-patha-001/assets/studio-hero.png",
+        "alt": "Hermes Agent TUI & Skills",
+        "source": "https://hermes-agent.ai"
+      }
+    ],
+    "claims": [
+      {
+        "id": "tools",
+        "label": "Native Tools",
+        "value": "40+ Tools",
+        "sourceUrl": "https://hermes-agent.ai"
+      },
+      {
+        "id": "skills",
+        "label": "Open Standard",
+        "value": "agentskills.io",
+        "sourceUrl": "https://nousresearch.com"
+      },
+      {
+        "id": "memory",
+        "label": "Persistent Recall",
+        "value": "FTS5 Memory",
+        "sourceUrl": "https://hermes-agent.ai"
+      }
+    ]
+  },
+  "hermes agent": {
+    "name": "Hermes Agent",
+    "domain": "hermes-agent.ai",
+    "tagline": "The self-improving AI agent that builds its own skills.",
+    "description": "Open-source autonomous agent by Nous Research with persistent memory, 40+ native tools, and autonomous skill generation.",
+    "what_it_does": "Plan -> Act -> Observe -> Refine execution loop with autonomous /skills creation",
+    "products": [
+      "Execution Loop",
+      "Autonomous /skills",
+      "MEMORY.md FTS5",
+      "MCP & TUI"
+    ],
+    "logo": {
+      "src": "jobs/hermes-patha-001/assets/logo.png",
+      "text": "Hermes Agent",
+      "alt": "Hermes Agent Logo",
+      "source": "https://hermes-agent.ai"
+    },
+    "colors": {
+      "accent": "#F59E0B",
+      "accentLight": "#FBBF24",
+      "background": "#2B1B07",
+      "background2": "#422809",
+      "text": "#F8FAFC",
+      "muted": "#CBD5E1",
+      "surface": "rgba(255, 255, 255, 0.075)",
+      "surfaceText": "#F8FAFC",
+      "surfaceMuted": "#CBD5E1"
+    },
+    "fonts": {
+      "display": {
+        "family": "Inter, system-ui, sans-serif",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Inter, system-ui, sans-serif",
+        "source": "Google Fonts"
+      }
+    },
+    "imagery": [
+      {
+        "src": "jobs/hermes-patha-001/assets/studio-hero.png",
+        "alt": "Hermes Agent TUI & Skills",
+        "source": "https://hermes-agent.ai"
+      }
+    ],
+    "claims": [
+      {
+        "id": "tools",
+        "label": "Native Tools",
+        "value": "40+ Tools",
+        "sourceUrl": "https://hermes-agent.ai"
+      },
+      {
+        "id": "skills",
+        "label": "Open Standard",
+        "value": "agentskills.io",
+        "sourceUrl": "https://nousresearch.com"
+      },
+      {
+        "id": "memory",
+        "label": "Persistent Recall",
+        "value": "FTS5 Memory",
+        "sourceUrl": "https://hermes-agent.ai"
+      }
+    ]
   }
 }
