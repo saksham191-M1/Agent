@@ -380,119 +380,286 @@ const UniversalCommercialStageInner: React.FC<
   // 1. AUDIO & MUSIC ARCHETYPE (Spotify Wrapped Style)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'audio_music') {
-    const bassHit = (t > 0.04 && t < 0.08) || (t > 0.24 && t < 0.28) || (t > 0.50 && t < 0.54) || (t > 0.76 && t < 0.80);
-    const shakeX = bassHit ? Math.sin(frame * 1.5) * 8 : 0;
-    const shakeY = bassHit ? Math.cos(frame * 1.5) * 6 : 0;
+    const isLight = spec?.palette?.isLightTheme ?? true;
+    const softGreenBg = '#EDFDF4';
+    const softGreenBg2 = '#D7F9E5';
+    const stageBg = isLight
+      ? `radial-gradient(circle at 50% 14%, #CCF8DC 0%, ${softGreenBg} 48%, ${softGreenBg2} 100%)`
+      : `radial-gradient(circle at 50% 18%, #0E3B21 0%, #0A1610 52%, #070C09 100%)`;
+    const textPrimary = isLight ? '#0F172A' : '#F8FAFC';
+    const textSecondary = isLight ? '#475569' : '#94A3B8';
+    const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)';
+    const cardBorder = isLight ? '1.5px solid rgba(29, 185, 84, 0.22)' : '1px solid rgba(29, 185, 84, 0.28)';
+    const chipBg = isLight ? '#ECFDF5' : 'rgba(255, 255, 255, 0.08)';
+    const softShadow = isLight ? '0 26px 60px -18px rgba(15, 23, 42, 0.13)' : '0 32px 80px -18px rgba(0, 0, 0, 0.55)';
+    const spGreen = accent || '#1DB954';
 
-    const word1 = spring({frame: frame - 0, fps, config: {damping: 12, stiffness: 220}});
-    const word2 = spring({frame: frame - 28, fps, config: {damping: 12, stiffness: 220}});
-    const word3 = spring({frame: frame - 56, fps, config: {damping: 12, stiffness: 220}});
-    const word4 = spring({frame: frame - 84, fps, config: {damping: 12, stiffness: 220}});
-    const beat1Exit = t > 0.22 ? interpolate(t, [0.22, 0.25], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const s1End = 0.24;
+    const s2Start = 0.24;
+    const s2End = 0.52;
+    const s3Start = 0.52;
+    const s3End = 0.77;
+    const s4Start = 0.77;
 
-    const beat2Enter = spring({frame: frame - Math.round(0.25 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const beat2Exit = t > 0.47 ? interpolate(t, [0.47, 0.50], [1, 0], {extrapolateRight: 'clamp'}) : 1;
-    const marqueeLeft = (frame * 6) % 1080;
-    const marqueeRight = (frame * 5) % 1080;
-    const statCounter = Math.round(interpolate(t, [0.26, 0.44], [0, 84200], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    // Scene 1: Comedy Problem Pills + Live Auto-Typing Search
+    const s1Enter = spring({frame: frame - 2, fps, config: {damping: 13, stiffness: 200}});
+    const s1Exit = t > 0.21 ? interpolate(t, [0.21, s1End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const problemStrike = interpolate(t, [0.05, 0.13], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const searchTarget = 'Arijit + Gym Pump Mix';
+    const typedCount = Math.floor(interpolate(t, [0.07, 0.18], [0, searchTarget.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const typedText = searchTarget.slice(0, typedCount);
+    const cursorBlink = Math.floor(frame / 14) % 2 === 0;
 
-    const beat3Enter = spring({frame: frame - Math.round(0.50 * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
-    const beat3Exit = t > 0.73 ? interpolate(t, [0.73, 0.76], [1, 0], {extrapolateRight: 'clamp'}) : 1;
-    const lyric1Active = t >= 0.51 && t < 0.59;
-    const lyric2Active = t >= 0.59 && t < 0.67;
-    const lyric3Active = t >= 0.67 && t < 0.76;
+    // Scene 2: Live Spotify App Player + Cursor Click
+    const s2Enter = spring({frame: frame - Math.round(s2Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s2Exit = t > 0.49 ? interpolate(t, [0.49, s2End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const clickT = 0.34;
+    const cursorMove = interpolate(t, [0.26, clickT], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const cursorX = interpolate(cursorMove, [0, 1], [720, 445]);
+    const cursorY = interpolate(cursorMove, [0, 1], [480, 260]);
+    const isClicked = t >= clickT;
+    const pressScale = t >= clickT - 0.015 && t <= clickT + 0.025 ? 0.94 : 1.0;
+    const playerProgress = interpolate(t, [clickT, 0.50], [0.08, 0.82], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const elapsedSec = Math.floor(interpolate(t, [clickT, 0.50], [18, 164], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const qualityUpgraded = t >= 0.37;
 
-    const beat4Enter = spring({frame: frame - Math.round(0.76 * durationInFrames), fps, config: {damping: 14, stiffness: 180}});
+    // Scene 3: 3-Mood Desi Handoff + Metro Offline Download
+    const s3Enter = spring({frame: frame - Math.round(s3Start * durationInFrames), fps, config: KINETIC_SPRING_CONFIG});
+    const s3Exit = t > 0.74 ? interpolate(t, [0.74, s3End], [1, 0], {extrapolateRight: 'clamp'}) : 1;
+    const dlPct = Math.round(interpolate(t, [0.55, 0.70], [0, 100], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+    const arijitScrub = interpolate(t, [0.54, 0.73], [22, 88], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+    // Scene 4: Green Shimmer Outro CTA
+    const outroEnter = spring({frame: frame - Math.round(s4Start * durationInFrames), fps, config: {damping: 14, stiffness: 185}});
+    const shimmerX = interpolate(t, [0.79, 0.98], [-220, 620], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+    const gridOffset = (frame * 1.6) % 72;
+    const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.04], {extrapolateRight: 'clamp'});
 
     return (
-      <div
-        style={{
-          width: 1080,
-          height: 1920,
-          position: 'relative',
-          backgroundColor: t >= 0.76 ? accent : '#000000',
-          overflow: 'hidden',
-          fontFamily: SANS,
-          transform: `translate(${shakeX}px, ${shakeY}px)`,
-        }}
-      >
-        {t < 0.25 && (
-          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 48px', opacity: beat1Exit, backgroundColor: '#000000'}}>
-            <div style={{fontSize: 26, fontWeight: 800, letterSpacing: '0.2em', color: accent, marginBottom: 40, textTransform: 'uppercase'}}>
-              ● {brandName.toUpperCase()} WRAPPED MOTION
-            </div>
-            <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.95, letterSpacing: '-0.05em', color: '#FFFFFF', transform: `translateX(${(1 - word1) * -80}px)`, opacity: word1}}>
-              {s1.headline || "NO LIMITS"}
-            </div>
-            <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 800, lineHeight: 1.3, color: accent, marginTop: 24, transform: `translateX(${(1 - word2) * 80}px)`, opacity: word2}}>
-              {s1.subtext || "ZERO ADS • UNLIMITED STREAMING"}
-            </div>
-          </div>
-        )}
-        {t >= 0.25 && t < 0.50 && (
-          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '80px 0', opacity: interpolate(beat2Enter, [0, 1], [0, 1]) * beat2Exit, backgroundColor: '#0B0F19'}}>
-            <div style={{whiteSpace: 'nowrap', overflow: 'hidden', backgroundColor: accent, padding: '16px 0', transform: 'rotate(-2deg) scale(1.04)'}}>
-              <div style={{fontSize: 32, fontWeight: 900, color: '#000000', letterSpacing: '0.08em', transform: `translateX(-${marqueeLeft}px)`}}>
-                DISCOVER WEEKLY • DAILY MIX 1 • DAILY MIX 2 • RELEASE RADAR • TOP 50 GLOBAL • TODAY'S TOP HITS •
+      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: isLight ? softGreenBg : '#070C09', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
+        {/* Subtle Green Grid */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: -120,
+            backgroundImage: `linear-gradient(to right, rgba(29, 185, 84, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(29, 185, 84, 0.08) 1px, transparent 1px)`,
+            backgroundSize: '72px 72px',
+            backgroundPosition: `0px ${gridOffset}px`,
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${cameraScale})`, perspective: 1500}}>
+          {/* SCENE 1: Comedy Problem Pills + Live Search */}
+          {t < s1End && (
+            <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', opacity: s1Enter * s1Exit}}>
+              <div style={{alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 22px', borderRadius: 999, backgroundColor: cardBg, border: cardBorder, color: '#15803D', fontSize: 20, fontWeight: 900, letterSpacing: '0.12em', marginBottom: 32, boxShadow: softShadow}}>
+                ● {brandName.toUpperCase()} INDIA • DESI MODE
+              </div>
+              <div style={{fontSize: MIN_FONT_HEADLINE, fontWeight: 900, lineHeight: 0.96, color: textPrimary, letterSpacing: '-0.04em'}}>
+                {s1.headline || 'WRONG SONG. WRONG VIBE.'}
+              </div>
+
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 32, marginBottom: 40}}>
+                {['Soap ad at gym PR', 'Sad song at shaadi', 'No signal in metro'].map((lbl, idx) => (
+                  <div
+                    key={lbl}
+                    style={{
+                      position: 'relative',
+                      padding: '12px 22px',
+                      borderRadius: 999,
+                      backgroundColor: chipBg,
+                      border: cardBorder,
+                      color: textSecondary,
+                      fontSize: 24,
+                      fontWeight: 700,
+                      opacity: interpolate(problemStrike, [0, 1], [1, 0.45]),
+                      transform: `translateY(${problemStrike * (idx % 2 === 0 ? -6 : 6)}px)`,
+                    }}
+                  >
+                    {lbl}
+                    <div style={{position: 'absolute', left: 14, right: 14, top: '50%', height: 3.5, backgroundColor: '#EF4444', transformOrigin: 'left center', transform: `scaleX(${problemStrike})`}} />
+                  </div>
+                ))}
+              </div>
+
+              <div style={{backgroundColor: cardBg, borderRadius: 28, padding: '24px 30px', border: `2px solid ${spGreen}`, boxShadow: softShadow, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+                  <div style={{width: 52, height: 52, borderRadius: 14, backgroundColor: chipBg, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#15803D', fontSize: 26, fontWeight: 900}}>⌕</div>
+                  <div style={{fontSize: 34, fontWeight: 700, color: textPrimary, minHeight: 42}}>
+                    {typedText}
+                    <span style={{display: 'inline-block', width: 3.5, height: 34, backgroundColor: spGreen, marginLeft: 4, verticalAlign: 'middle', opacity: cursorBlink ? 1 : 0}} />
+                  </div>
+                </div>
+                <div style={{padding: '12px 22px', borderRadius: 16, backgroundColor: spGreen, color: '#052E16', fontSize: 20, fontWeight: 900, whiteSpace: 'nowrap'}}>
+                  PLAY →
+                </div>
               </div>
             </div>
-            <div style={{padding: '0 56px'}}>
-              <div style={{fontSize: 22, fontWeight: 800, color: accent, letterSpacing: '0.15em', marginBottom: 12}}>YOUR AUDIO JOURNEY</div>
-              <div style={{fontSize: 140, fontWeight: 900, lineHeight: 0.88, letterSpacing: '-0.06em', color: '#FFFFFF'}}>{statCounter.toLocaleString()}</div>
-              <div style={{fontSize: 36, fontWeight: 800, color: '#94A3B8', marginTop: 16}}>MINUTES STREAMED THIS YEAR</div>
-              <div style={{display: 'inline-block', marginTop: 28, padding: '12px 28px', borderRadius: 999, backgroundColor: 'rgba(255, 255, 255, 0.1)', border: `1.5px solid ${accent}`, color: accent, fontSize: 22, fontWeight: 800}}>
-                ★ TOP 0.1% GLOBAL LISTENER
+          )}
+
+          {/* SCENE 2: Live Spotify App Player + Cursor Click */}
+          {t >= s2Start && t < s2End && (
+            <div style={{position: 'absolute', width: 940, opacity: s2Enter * s2Exit, transform: `rotateY(${interpolate(t, [s2Start, s2End], [-7, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}deg)`}}>
+              <div style={{textAlign: 'center', marginBottom: 24}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: '#15803D', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  {isClicked ? '● BASS DROP • ZERO ADS' : 'TAP ONCE TO SAVE THE VIBE'}
+                </div>
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s2.headline || 'FULL PUNJABI PR ENERGY'}
+                </div>
+              </div>
+
+              <div style={{backgroundColor: cardBg, borderRadius: 32, overflow: 'hidden', border: cardBorder, boxShadow: softShadow, position: 'relative', transform: `scale(${pressScale})`}}>
+                <div style={{height: 54, padding: '0 24px', borderBottom: cardBorder, display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#ECFDF5'}}>
+                  <div style={{display: 'flex', gap: 10}}>
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#EF4444'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#F59E0B'}} />
+                    <span style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#1DB954'}} />
+                  </div>
+                  <div style={{fontFamily: MONO, fontSize: 16, fontWeight: 700, color: textSecondary}}>spotify.com/mix/desi-gym-pr</div>
+                  <div style={{padding: '4px 12px', borderRadius: 999, backgroundColor: qualityUpgraded ? spGreen : chipBg, color: qualityUpgraded ? '#052E16' : textSecondary, fontFamily: MONO, fontSize: 14, fontWeight: 900}}>
+                    {qualityUpgraded ? 'LOSSLESS • NO ADS' : 'FREE SHUFFLE'}
+                  </div>
+                </div>
+
+                {/* Live Dark Player Surface inside clean bright frame */}
+                <div style={{padding: '40px 38px', background: 'linear-gradient(155deg, #0D2B1B 0%, #09130E 100%)', color: '#FFFFFF', position: 'relative'}}>
+                  {isClicked && t < clickT + 0.08 && (
+                    <div style={{position: 'absolute', left: '50%', top: '42%', width: 120, height: 120, borderRadius: '50%', border: `4px solid ${spGreen}`, transform: `translate(-50%, -50%) scale(${interpolate(t, [clickT, clickT + 0.08], [0.6, 2.2])})`, opacity: interpolate(t, [clickT, clickT + 0.08], [1, 0])}} />
+                  )}
+
+                  <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 30}}>
+                    <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
+                      <div style={{width: 96, height: 96, borderRadius: 22, backgroundColor: spGreen, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44, color: '#052E16', fontWeight: 900}}>
+                        {isClicked ? '❚❚' : '▶'}
+                      </div>
+                      <div>
+                        <div style={{fontFamily: MONO, fontSize: 15, color: spGreen, fontWeight: 800, letterSpacing: '0.1em'}}>LIVE SYNCED LYRICS</div>
+                        <div style={{fontSize: 38, fontWeight: 900, marginTop: 4}}>PR Set: Punjabi Beat</div>
+                        <div style={{fontSize: 20, opacity: 0.78, marginTop: 2}}>No detergent ads • 100% pure bass</div>
+                      </div>
+                    </div>
+                    <div style={{display: 'flex', alignItems: 'flex-end', gap: 6, height: 48}}>
+                      {[0.7, 1.0, 0.5, 0.9, 0.65, 0.85].map((amp, i) => (
+                        <div key={i} style={{width: 7, borderRadius: 4, backgroundColor: isClicked ? spGreen : 'rgba(255,255,255,0.35)', height: isClicked ? `${12 + Math.abs(Math.sin(frame * 0.28 + i)) * 34 * amp}px` : '10px'}} />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Live Lyric Line */}
+                  <div style={{padding: '18px 24px', borderRadius: 18, backgroundColor: 'rgba(29, 185, 84, 0.14)', border: '1px solid rgba(29, 185, 84, 0.35)', fontSize: 28, fontWeight: 800, color: '#DCFCE7', marginBottom: 28}}>
+                    "Aaj gym tod denge... bina kisi ad ke!"
+                  </div>
+
+                  {/* Scrubber */}
+                  <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+                    <span style={{fontFamily: MONO, fontSize: 16, fontWeight: 700}}>{fmtTime(elapsedSec)}</span>
+                    <div style={{flex: 1, height: 10, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.2)', overflow: 'hidden'}}>
+                      <div style={{width: `${playerProgress * 100}%`, height: '100%', backgroundColor: spGreen, borderRadius: 999}} />
+                    </div>
+                    <span style={{fontFamily: MONO, fontSize: 16, opacity: 0.72}}>3:24</span>
+                  </div>
+                </div>
+
+                {t >= 0.26 && t <= clickT + 0.06 && (
+                  <div style={{position: 'absolute', left: cursorX, top: cursorY, pointerEvents: 'none', zIndex: 25, transform: `scale(${isClicked ? 0.85 : 1})`}}>
+                    <svg width="46" height="46" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.6">
+                      <path d="M5 3l14 9-6 2-3 6z" />
+                    </svg>
+                  </div>
+                )}
               </div>
             </div>
-            <div style={{whiteSpace: 'nowrap', overflow: 'hidden', backgroundColor: '#FFFFFF', padding: '16px 0', transform: 'rotate(2deg) scale(1.04)'}}>
-              <div style={{fontSize: 32, fontWeight: 900, color: '#000000', letterSpacing: '0.08em', transform: `translateX(${marqueeRight - 500}px)`}}>
-                100M+ SONGS • LOSSLESS AUDIO • DOLBY ATMOS • PODCASTS • HI-FI STREAMING •
+          )}
+
+          {/* SCENE 3: 3-Mood Indian Life Handoff + Metro Offline Download */}
+          {t >= s3Start && t < s3End && (
+            <div style={{position: 'absolute', width: 920, opacity: s3Enter * s3Exit, display: 'flex', flexDirection: 'column', gap: 22}}>
+              <div style={{textAlign: 'center', marginBottom: 8}}>
+                <div style={{fontSize: 20, fontWeight: 800, color: '#15803D', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6}}>
+                  EVERY DESI MOOD COVERED
+                </div>
+                <div style={{fontSize: 54, fontWeight: 900, color: textPrimary, letterSpacing: '-0.03em'}}>
+                  {s3.headline || 'METRO. SHAADI. 2 AM.'}
+                </div>
               </div>
+
+              {[
+                {step: '01', title: 'Delhi Metro / Local Train', sub: dlPct >= 100 ? 'Zero network? Still full vibes offline.' : 'Downloading playlist before tunnel...', badge: dlPct >= 100 ? '✓ OFFLINE' : `${dlPct}%`, badgeBg: dlPct >= 100 ? '#DCFCE7' : chipBg, badgeColor: '#15803D', type: 'dl'},
+                {step: '02', title: 'Shaadi Aux Cord Duty', sub: 'One tap. Whole family dancing instantly.', badge: '● AUX HERO', badgeBg: '#DCFCE7', badgeColor: '#15803D', type: 'aux'},
+                {step: '03', title: '2 AM Overthinking Mode', sub: 'Arijit queued automatically. No judgment.', badge: 'PLAYING', badgeBg: '#FEF3C7', badgeColor: '#B45309', type: 'arijit'},
+              ].map((d, i) => {
+                const rowSpring = spring({frame: frame - (Math.round(s3Start * durationInFrames) + i * 10), fps, config: KINETIC_SPRING_CONFIG});
+                return (
+                  <div
+                    key={d.step}
+                    style={{
+                      backgroundColor: cardBg,
+                      borderRadius: 28,
+                      padding: '28px 34px',
+                      border: cardBorder,
+                      boxShadow: softShadow,
+                      opacity: rowSpring,
+                      transform: `translateY(${(1 - rowSpring) * 34}px)`,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 14,
+                    }}
+                  >
+                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18}}>
+                      <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
+                        <div style={{width: 56, height: 56, borderRadius: 16, backgroundColor: chipBg, color: '#15803D', fontFamily: MONO, fontSize: 22, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                          {d.step}
+                        </div>
+                        <div>
+                          <div style={{fontSize: 32, fontWeight: 900, color: textPrimary}}>{d.title}</div>
+                          <div style={{fontSize: 22, fontWeight: 600, color: textSecondary, marginTop: 2}}>{d.sub}</div>
+                        </div>
+                      </div>
+                      <div style={{padding: '10px 20px', borderRadius: 999, backgroundColor: d.badgeBg, color: d.badgeColor, fontFamily: MONO, fontSize: 18, fontWeight: 900, whiteSpace: 'nowrap'}}>
+                        {d.badge}
+                      </div>
+                    </div>
+
+                    {d.type === 'dl' && (
+                      <div style={{height: 14, borderRadius: 999, backgroundColor: chipBg, overflow: 'hidden'}}>
+                        <div style={{width: `${dlPct}%`, height: '100%', backgroundColor: spGreen, borderRadius: 999}} />
+                      </div>
+                    )}
+                    {d.type === 'arijit' && (
+                      <div style={{height: 10, borderRadius: 999, backgroundColor: '#FEF3C7', overflow: 'hidden'}}>
+                        <div style={{width: `${arijitScrub}%`, height: '100%', backgroundColor: '#F59E0B', borderRadius: 999}} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          </div>
-        )}
-        {t >= 0.50 && t < 0.76 && (
-          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', backgroundColor: '#111827', opacity: interpolate(beat3Enter, [0, 1], [0, 1]) * beat3Exit}}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 60}}>
-              <div style={{width: 14, height: 14, borderRadius: '50%', backgroundColor: accent, boxShadow: `0 0 16px ${accent}`}} />
-              <span style={{fontSize: 22, fontWeight: 800, color: accent, letterSpacing: '0.12em'}}>LIVE SYNCED LYRICS</span>
-            </div>
-            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric1Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)', transform: `scale(${lyric1Active ? 1.04 : 1.0})`, marginBottom: 44}}>
-              "Turn the volume all the way up."
-            </div>
-            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric2Active ? accent : 'rgba(255,255,255,0.2)', transform: `scale(${lyric2Active ? 1.04 : 1.0})`, marginBottom: 44}}>
-              "Every beat tailored to your mind."
-            </div>
-            <div style={{fontSize: 64, fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.03em', color: lyric3Active ? '#FFFFFF' : 'rgba(255,255,255,0.2)', transform: `scale(${lyric3Active ? 1.04 : 1.0})`}}>
-              "Soundtrack every single moment."
-            </div>
-          </div>
-        )}
-        {t >= 0.76 && (
-          <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '96px 64px 80px', backgroundColor: accent, opacity: interpolate(beat4Enter, [0, 1], [0, 1])}}>
-            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-              <span style={{fontSize: 28, fontWeight: 900, color: '#000000', letterSpacing: '0.04em'}}>{brandName.toUpperCase()} PREMIUM</span>
-              <span style={{fontSize: 18, fontWeight: 900, color: '#FFFFFF', backgroundColor: '#000000', padding: '8px 18px', borderRadius: 999}}>FREE FOREVER</span>
-            </div>
-            <div>
-              <div style={{width: 140, height: 140, borderRadius: '50%', backgroundColor: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 48, padding: 16}}>
-                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 100, height: 100, objectFit: 'contain'}} />
+          )}
+
+          {/* SCENE 4: Spotify Green Shimmer CTA Outro */}
+          {t >= s4Start && (
+            <div style={{position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '0 64px', opacity: outroEnter, transform: `scale(${interpolate(outroEnter, [0, 1], [0.92, 1])})`}}>
+              <div style={{width: 148, height: 148, borderRadius: '50%', backgroundColor: cardBg, border: `3px solid ${spGreen}`, boxShadow: '0 24px 60px rgba(29, 185, 84, 0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 34, padding: 18}}>
+                <Img src={staticFile(`jobs/${jobId}/assets/logo.png`)} style={{width: 104, height: 104, objectFit: 'contain'}} />
               </div>
-              <div style={{fontSize: 92, fontWeight: 900, lineHeight: 0.92, letterSpacing: '-0.05em', color: '#000000'}}>
-                {s4.headline || "READY TO LISTEN?"}
+              <div style={{fontSize: 92, fontWeight: 900, letterSpacing: '-0.045em', color: textPrimary, marginBottom: 14}}>
+                {s4.headline || 'SPOTIFY INDIA'}
               </div>
-              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 700, lineHeight: 1.3, color: '#000000', marginTop: 24, maxWidth: 820}}>
-                {s4.subtext || "Join over 600 million people streaming without limits."}
+              <div style={{fontSize: MIN_FONT_SUBTEXT, fontWeight: 600, color: textSecondary, maxWidth: 740, marginBottom: 44, lineHeight: 1.35}}>
+                {s4.subtext || 'From auto traffic to after-party. Zero ads.'}
               </div>
+              <div style={{position: 'relative', overflow: 'hidden', padding: '28px 76px', borderRadius: 999, backgroundColor: spGreen, color: '#052E16', fontSize: MIN_FONT_BUTTON, fontWeight: 900, letterSpacing: '0.04em', boxShadow: '0 22px 48px rgba(29, 185, 84, 0.36)'}}>
+                <span style={{position: 'relative', zIndex: 2}}>{s4.raw?.button || 'START FREE NOW →'}</span>
+                <div style={{position: 'absolute', top: 0, bottom: 0, left: shimmerX, width: 120, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)', transform: 'skewX(-20deg)', zIndex: 1}} />
+              </div>
+              <div style={{fontSize: 24, color: textSecondary, fontWeight: 600, marginTop: 24}}>{domain} • Play your mood</div>
             </div>
-            <div>
-              <div style={{width: '100%', padding: '30px 0', backgroundColor: '#000000', color: accent, borderRadius: 24, fontSize: MIN_FONT_BUTTON, fontWeight: 900, textAlign: 'center', letterSpacing: '0.08em', boxShadow: '0 20px 40px rgba(0,0,0,0.25)'}}>
-                {s4.raw?.button || "START FREE NOW →"}
-              </div>
-              <div style={{textAlign: 'center', marginTop: 24, fontSize: 22, fontWeight: 700, color: '#000000'}}>{domain} • Terms apply</div>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     );
   }
