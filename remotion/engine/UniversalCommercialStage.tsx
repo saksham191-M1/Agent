@@ -653,8 +653,8 @@ const UniversalCommercialStageInner: React.FC<
     const softRedBg = brand.colors?.background || '#FDF2F2';
     const softRedBg2 = brand.colors?.background2 || '#F9E0E1';
     const stageBg = isLight
-      ? `radial-gradient(circle at 50% 14%, ${accent}18 0%, ${softRedBg} 48%, ${softRedBg2} 100%)`
-      : `radial-gradient(circle at 50% 18%, ${accent}22 0%, rgba(22, 26, 38, 0.96) 48%, #10131B 100%)`;
+      ? `radial-gradient(circle at 50% 14%, #FDE2E2 0%, ${softRedBg} 48%, ${softRedBg2} 100%)`
+      : `radial-gradient(circle at 50% 18%, #3A0B12 0%, rgba(22, 26, 38, 0.96) 48%, #10131B 100%)`;
     const textPrimary = isLight ? '#0F172A' : '#F8FAFC';
     const textSecondary = isLight ? '#475569' : '#94A3B8';
     const cardBg = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)';
@@ -707,7 +707,7 @@ const UniversalCommercialStageInner: React.FC<
     const cameraScale = interpolate(frame, [0, durationInFrames], [1, 1.04], {extrapolateRight: 'clamp'});
 
     return (
-      <div style={{width: 1080, height: 1920, position: 'relative', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
+      <div style={{width: 1080, height: 1920, position: 'relative', backgroundColor: isLight ? softRedBg : '#10131B', background: stageBg, overflow: 'hidden', fontFamily: SANS}}>
         {/* Subtle Animated Perspective Grid */}
         <div
           style={{
