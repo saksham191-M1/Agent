@@ -4,6 +4,7 @@ export type VisualArchetype =
   | 'audio_music'
   | 'developer_saas'
   | 'video_streaming'
+  | 'editorial_infographic'
   | 'ecommerce_delivery'
   | 'fintech_security'
   | 'education_gamified'

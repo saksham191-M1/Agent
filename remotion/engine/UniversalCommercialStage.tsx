@@ -86,6 +86,264 @@ const UniversalCommercialStageInner: React.FC<
   const s4 = getScene(3);
 
   // ──────────────────────────────────────────────────────────────────────────
+  // 0. EDITORIAL INFOGRAPHIC ARCHETYPE (cc.mp4 Documentary / Paper Grid)
+  // ──────────────────────────────────────────────────────────────────────────
+  if (archetype === 'editorial_infographic') {
+    const PAPER_BG = '#F7F3EA';
+    const CARD_CREAM = '#EFE9DC';
+    const FOREST = '#1A3A2E';
+    const CRIMSON = '#B91C1C';
+    const INK = '#18181B';
+    const SERIF = 'Georgia, "Playfair Display", "Times New Roman", serif';
+
+    const splitEditorialHeadline = (raw: string) => {
+      const words = (raw || brandName).trim().split(/\s+/);
+      if (words.length <= 2) return { main: raw, italic: '' };
+      return {
+        main: words.slice(0, -2).join(' ') + ' ',
+        italic: words.slice(-2).join(' '),
+      };
+    };
+
+    const s1Enter = spring({ frame: frame - 3, fps, config: KINETIC_SPRING_CONFIG });
+    const s1Exit = t > 0.23 ? interpolate(t, [0.23, 0.25], [1, 0], { extrapolateRight: 'clamp' }) : 1;
+
+    const s2Prog = interpolate(t, [0.24, 0.28], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const s2Exit = t > 0.48 ? interpolate(t, [0.48, 0.50], [1, 0], { extrapolateRight: 'clamp' }) : 1;
+    const chartDraw = interpolate(t, [0.26, 0.43], [900, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+    const s3Prog = interpolate(t, [0.49, 0.53], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const s3Exit = t > 0.73 ? interpolate(t, [0.73, 0.75], [1, 0], { extrapolateRight: 'clamp' }) : 1;
+    const strikePct = interpolate(t, [0.54, 0.62], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+    const s4Prog = interpolate(t, [0.74, 0.78], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const loopRot = (frame * 0.45) % 360;
+
+    const h1 = splitEditorialHeadline(s1.headline || 'The best plan in the world can still fail');
+    const h2 = splitEditorialHeadline(s2.headline || 'Chasing new tools zero consistency');
+    const h3 = splitEditorialHeadline(s3.headline || 'Stop rebuilding context shrink it down');
+    const h4 = splitEditorialHeadline(s4.headline || 'People start seeing you as steady');
+
+    const activeCaption = t < 0.25 ? s1.subtext : t < 0.50 ? s2.subtext : t < 0.75 ? s3.subtext : s4.subtext;
+
+    return (
+      <div
+        style={{
+          width: 1080,
+          height: 1920,
+          position: 'relative',
+          backgroundColor: PAPER_BG,
+          backgroundImage:
+            'linear-gradient(to right, rgba(24,24,27,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.045) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          overflow: 'hidden',
+          fontFamily: SANS,
+        }}
+      >
+        {/* Top Series Header + Live Progress Bar */}
+        <div style={{ position: 'absolute', top: 76, left: 64, right: 64, zIndex: 30 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: MONO, fontSize: 18, fontWeight: 700, color: INK, letterSpacing: '0.1em', marginBottom: 12 }}>
+            <span>SERIES // {brandName.toUpperCase()}</span>
+            <span>REEL 01 • WORKFLOW</span>
+          </div>
+          <div style={{ width: '100%', height: 4, backgroundColor: 'rgba(24,24,27,0.12)', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ width: `${t * 100}%`, height: '100%', backgroundColor: FOREST }} />
+          </div>
+        </div>
+
+        {/* SCENE 1: Media Card + Checklist Rows */}
+        {t < 0.25 && (
+          <div style={{ position: 'absolute', top: 170, left: 64, right: 64, opacity: s1Enter * s1Exit, transform: `translateY(${(1 - s1Enter) * 30}px)` }}>
+            <div style={{ display: 'flex', gap: 12, marginBottom: 24 }}>
+              <span style={{ padding: '8px 20px', borderRadius: 999, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                01 // THE TRAP
+              </span>
+              <span style={{ padding: '8px 20px', borderRadius: 999, border: `1.5px solid ${CRIMSON}`, color: CRIMSON, fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                STILL FAILS
+              </span>
+            </div>
+
+            <div style={{ position: 'relative', width: '100%', height: 400, borderRadius: 24, overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.14)', marginBottom: 32 }}>
+              <Img src={staticFile(`jobs/${jobId}/assets/studio-hero.png`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <div style={{ position: 'absolute', bottom: 18, left: 18, padding: '8px 18px', borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.92)', fontFamily: MONO, fontSize: 15, fontWeight: 800, color: INK }}>
+                PLAN • PROMPT • REPEAT
+              </div>
+            </div>
+
+            <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1.05, color: INK, letterSpacing: '-0.03em', marginBottom: 28 }}>
+              {h1.main}
+              <span style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: CRIMSON }}>{h1.italic}</span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {(brand.products?.slice(0, 3) || ['Execution Loop', 'Autonomous /skills', 'Persistent Memory']).map((item, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: CARD_CREAM, borderRadius: 16, padding: '18px 24px', border: '1px solid rgba(24,24,27,0.12)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                    <span style={{ padding: '4px 12px', borderRadius: 8, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 16, fontWeight: 800 }}>
+                      0{i + 1}
+                    </span>
+                    <span style={{ fontSize: 26, fontWeight: 700, color: INK }}>{item}</span>
+                  </div>
+                  <span style={{ padding: '6px 14px', borderRadius: 999, backgroundColor: '#CCFBF1', color: '#0F766E', fontFamily: MONO, fontSize: 15, fontWeight: 800 }}>
+                    ✓ ON PAPER
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* SCENE 2: Animated Live Line Chart */}
+        {t >= 0.24 && t < 0.50 && (
+          <div style={{ position: 'absolute', top: 170, left: 64, right: 64, opacity: s2Prog * s2Exit, transform: `translateY(${(1 - s2Prog) * 30}px)` }}>
+            <div style={{ display: 'inline-block', padding: '8px 20px', borderRadius: 999, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 17, fontWeight: 800, marginBottom: 22 }}>
+              WHY PLANS BREAK
+            </div>
+
+            <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1.05, color: INK, letterSpacing: '-0.03em', marginBottom: 32 }}>
+              {h2.main}
+              <span style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: CRIMSON }}>{h2.italic}</span>
+            </div>
+
+            <div style={{ backgroundColor: CARD_CREAM, borderRadius: 24, padding: '36px', border: '1px solid rgba(24,24,27,0.14)', boxShadow: '0 20px 50px rgba(0,0,0,0.08)', marginBottom: 28 }}>
+              <div style={{ fontFamily: MONO, fontSize: 16, fontWeight: 800, color: FOREST, letterSpacing: '0.08em', marginBottom: 16 }}>
+                STEADY BASELINE
+              </div>
+              <svg viewBox="0 0 820 320" style={{ width: '100%', height: 320 }}>
+                <line x1="0" y1="30" x2="820" y2="30" stroke={FOREST} strokeWidth="4" strokeDasharray="10 10" />
+                <line x1="0" y1="160" x2="820" y2="160" stroke="rgba(24,24,27,0.12)" strokeWidth="2" />
+                <line x1="0" y1="280" x2="820" y2="280" stroke="rgba(24,24,27,0.12)" strokeWidth="2" />
+                <path
+                  d="M 20 200 L 140 60 L 260 220 L 390 75 L 520 230 L 660 80 L 790 190"
+                  fill="none"
+                  stroke="#B45309"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray="900"
+                  strokeDashoffset={chartDraw}
+                />
+              </svg>
+              <div style={{ fontFamily: MONO, fontSize: 16, fontWeight: 800, color: '#9A3412', marginTop: 12 }}>
+                NEW PROMPT SPIKES
+              </div>
+            </div>
+
+            <div style={{ display: 'inline-block', padding: '14px 28px', borderRadius: 14, backgroundColor: '#FEE2E2', border: `1.5px solid ${CRIMSON}`, color: CRIMSON, fontSize: 24, fontWeight: 800 }}>
+              × Re-explaining context daily
+            </div>
+          </div>
+        )}
+
+        {/* SCENE 3: Strikethrough Target -> Solution Card */}
+        {t >= 0.49 && t < 0.75 && (
+          <div style={{ position: 'absolute', top: 170, left: 64, right: 64, opacity: s3Prog * s3Exit, transform: `translateY(${(1 - s3Prog) * 30}px)` }}>
+            <div style={{ display: 'flex', gap: 12, marginBottom: 22 }}>
+              <span style={{ padding: '8px 20px', borderRadius: 999, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                02 // THE SOLUTION
+              </span>
+              <span style={{ padding: '8px 20px', borderRadius: 999, border: '1.5px solid #B45309', color: '#B45309', fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                SHRINK THE SCOPE
+              </span>
+            </div>
+
+            <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1.05, color: INK, letterSpacing: '-0.03em', marginBottom: 36 }}>
+              {h3.main}
+              <span style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: FOREST }}>{h3.italic}</span>
+            </div>
+
+            {/* Strikethrough Card */}
+            <div style={{ backgroundColor: '#FDF2F2', borderRadius: 24, padding: '32px 36px', border: `1.5px solid ${CRIMSON}55`, marginBottom: 24 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: MONO, fontSize: 16, fontWeight: 800, color: CRIMSON, marginBottom: 14 }}>
+                <span>× STATELESS PROMPTING</span>
+                <span>EVERY SESSION</span>
+              </div>
+              <div style={{ position: 'relative', display: 'inline-block', fontSize: 40, fontWeight: 900, color: '#7F1D1D', marginBottom: 10 }}>
+                Rebuild Context Manually
+                <div style={{ position: 'absolute', top: '52%', left: 0, width: `${strikePct}%`, height: 6, backgroundColor: CRIMSON }} />
+              </div>
+              <div style={{ fontSize: 24, color: '#64748B', fontWeight: 600 }}>
+                Re-explaining tools and habits breaks velocity.
+              </div>
+            </div>
+
+            <div style={{ display: 'inline-block', padding: '8px 20px', borderRadius: 999, border: `1.5px solid ${FOREST}`, color: FOREST, fontFamily: MONO, fontSize: 16, fontWeight: 800, marginBottom: 24 }}>
+              ↓ AUTOMATE ONCE
+            </div>
+
+            {/* Solution Card */}
+            <div style={{ backgroundColor: CARD_CREAM, borderRadius: 24, padding: '36px', border: `2px solid ${FOREST}`, boxShadow: '0 20px 50px rgba(0,0,0,0.08)' }}>
+              <div style={{ fontFamily: MONO, fontSize: 16, fontWeight: 800, color: FOREST, marginBottom: 10 }}>
+                LEVEL 01 // AUTONOMOUS
+              </div>
+              <div style={{ fontSize: 44, fontWeight: 900, color: INK, marginBottom: 10 }}>
+                {brandName} /skills
+              </div>
+              <div style={{ fontSize: 26, color: '#475569', fontWeight: 600 }}>
+                {brand.claims?.[1]?.value || 'agentskills.io'} • {brand.claims?.[2]?.value || 'Persistent Memory'}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* SCENE 4: Circular Loop Diagram + Forest Green Payoff Card */}
+        {t >= 0.74 && (
+          <div style={{ position: 'absolute', top: 170, left: 64, right: 64, opacity: s4Prog, transform: `translateY(${(1 - s4Prog) * 30}px)` }}>
+            <div style={{ display: 'flex', gap: 12, marginBottom: 22 }}>
+              <span style={{ padding: '8px 20px', borderRadius: 999, backgroundColor: FOREST, color: '#FFFFFF', fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                03 // THE LOOP
+              </span>
+              <span style={{ padding: '8px 20px', borderRadius: 999, border: `1.5px solid ${FOREST}`, color: FOREST, fontFamily: MONO, fontSize: 17, fontWeight: 800 }}>
+                SELF-IMPROVING
+              </span>
+            </div>
+
+            <div style={{ fontSize: 60, fontWeight: 900, lineHeight: 1.05, color: INK, letterSpacing: '-0.03em', marginBottom: 28 }}>
+              {h4.main}
+              <span style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: FOREST }}>{h4.italic}</span>
+            </div>
+
+            {/* Circular Loop Diagram */}
+            <div style={{ backgroundColor: CARD_CREAM, borderRadius: 28, padding: '36px', border: '1px solid rgba(24,24,27,0.15)', marginBottom: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', height: 420 }}>
+              <div style={{ width: 290, height: 290, borderRadius: '50%', border: `2px dashed rgba(26,58,46,0.35)`, transform: `rotate(${loopRot}deg)`, position: 'relative' }}>
+                <div style={{ position: 'absolute', top: -18, left: '50%', transform: `translateX(-50%) rotate(${-loopRot}deg)`, padding: '8px 18px', borderRadius: 12, backgroundColor: '#FFFFFF', border: `1.5px solid ${FOREST}`, fontFamily: MONO, fontSize: 14, fontWeight: 800, color: FOREST, whiteSpace: 'nowrap' }}>
+                  01 // ACT & LEARN
+                </div>
+              </div>
+              <div style={{ position: 'absolute', padding: '22px 32px', borderRadius: 18, backgroundColor: FOREST, color: '#FFFFFF', textAlign: 'center', boxShadow: '0 15px 35px rgba(26,58,46,0.35)' }}>
+                <div style={{ fontFamily: MONO, fontSize: 14, color: '#A7F3D0', fontWeight: 700 }}>AUTONOMOUS</div>
+                <div style={{ fontSize: 28, fontWeight: 900, marginTop: 4 }}>{brandName.toUpperCase()}</div>
+              </div>
+            </div>
+
+            {/* Payoff Card */}
+            <div style={{ backgroundColor: FOREST, borderRadius: 28, padding: '36px 40px', color: '#FFFFFF', boxShadow: '0 25px 60px rgba(26,58,46,0.3)' }}>
+              <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: 999, backgroundColor: '#10B981', color: '#064E3B', fontFamily: MONO, fontSize: 15, fontWeight: 900, marginBottom: 16 }}>
+                04 // THE PAYOFF
+              </div>
+              <div style={{ fontSize: 44, fontWeight: 900, lineHeight: 1.1 }}>
+                BUILD ONCE. REMEMBER FOREVER.
+              </div>
+              <div style={{ fontSize: 24, color: '#D1FAE5', marginTop: 12 }}>
+                {domain}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Floating Dark Pill Karaoke Caption */}
+        {activeCaption && (
+          <div style={{ position: 'absolute', bottom: 130, left: '50%', transform: 'translateX(-50%)', zIndex: 40, maxWidth: 920 }}>
+            <div style={{ padding: '18px 34px', borderRadius: 18, backgroundColor: FOREST, color: '#FFFFFF', fontSize: 30, fontWeight: 700, textAlign: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.28)' }}>
+              {activeCaption}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────────────────
   // 1. AUDIO & MUSIC ARCHETYPE (Spotify Wrapped Style)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'audio_music') {

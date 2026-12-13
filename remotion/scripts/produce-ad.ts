@@ -395,7 +395,7 @@ async function main() {
   const storyboard = JSON.parse(fs.readFileSync(actualStoryboardPath, 'utf8'));
   console.log(`[produce-ad] ✅ Storyboard: ${storyboard.scenes?.length} scenes, template="${storyboard.selected_template}"`);
 
-  if (storyboard.visual_archetype) {
+  if (!templateArg && storyboard.visual_archetype) {
     selectedArchetype = detectArchetype(name, url, brand, storyboard.visual_archetype);
     console.log(`[produce-ad] 🤖 LLM Director refined archetype to: [${selectedArchetype.toUpperCase()}]`);
   }
