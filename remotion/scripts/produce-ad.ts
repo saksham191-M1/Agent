@@ -18,13 +18,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {execSync, spawnSync} from 'node:child_process';
 import {scrapeBrand} from './scrape-brand';
 import {assembleScenes} from './scene-assembler';
 import {generateJobRegistry} from './job-discovery';
 import {getCachedBrand, saveBrandToCache} from './brand-cache';
 import {validateJob} from './lib/job-guard';
 import {verifyHeadlineRendered} from './lib/check-headline-rendered';
+import {generatePathAVoiceoverTrack} from './lib/gemini-tts-sync';
 import type {BrandJson} from '../engine/types';
 import {detectArchetype, generateArchetypeScene, type VisualArchetype} from './archetypes';
 
@@ -202,35 +203,46 @@ async function main() {
       const dst = path.join(jobDir, 'assets', 'audio', f);
       if (fs.existsSync(src) && !fs.existsSync(dst)) fs.copyFileSync(src, dst);
     }
+    // Always prefer clean CC0 browser-sourced music bed over legacy synthetic music-bed.mp3
+    const cc0Bed = path.join(sfxSrc, 'beds', 'bed-modern-lofi.mp3');
+    if (fs.existsSync(cc0Bed)) {
+      fs.copyFileSync(cc0Bed, path.join(jobDir, 'assets', 'audio', 'music-bed.mp3'));
+    }
   }
 
-  // Upgrade & seed with initialized Openverse CC0/PDM 48kHz SFX pack
+  // Upgrade & seed with initialized Openverse CC0/PDM 48kHz SFX pack (trimmed to crisp 0.45s hits)
   const openverseSfxRoot = path.resolve(process.cwd(), '..', '..', 'clipper', 'assets', 'sfx');
   const openverseManifestPath = path.join(openverseSfxRoot, 'manifest.json');
   if (fs.existsSync(openverseManifestPath)) {
     try {
       const manifest = JSON.parse(fs.readFileSync(openverseManifestPath, 'utf8'));
       const entries: Array<{category: string; file: string}> = manifest.sfx || [];
-      const categoryToTarget: Record<string, string[]> = {
-        whoosh: ['whoosh.wav'],
-        riser: ['riser.wav'],
-        bass_impact: ['thud.wav', 'logo-sting.wav'],
-        camera_flash: ['pop.wav'],
-        glitch: ['glitch.wav'],
+      const categoryToTarget: Record<string, {targets: string[]; maxDur: number}> = {
+        whoosh: {targets: ['whoosh.wav'], maxDur: 0.45},
+        riser: {targets: ['riser.wav'], maxDur: 1.1},
+        bass_impact: {targets: ['thud.wav', 'logo-sting.wav'], maxDur: 0.55},
+        camera_flash: {targets: ['pop.wav'], maxDur: 0.35},
+        glitch: {targets: ['glitch.wav'], maxDur: 0.40},
       };
       let copiedCount = 0;
-      for (const [cat, targets] of Object.entries(categoryToTarget)) {
+      for (const [cat, cfg] of Object.entries(categoryToTarget)) {
         const match = entries.find(e => e.category === cat && fs.existsSync(path.join(openverseSfxRoot, e.file)));
         if (match) {
           const srcFile = path.join(openverseSfxRoot, match.file);
-          for (const targetName of targets) {
-            fs.copyFileSync(srcFile, path.join(jobDir, 'assets', 'audio', targetName));
+          for (const targetName of cfg.targets) {
+            const dstFile = path.join(jobDir, 'assets', 'audio', targetName);
+            const fadeStart = Math.max(0.05, cfg.maxDur - 0.15).toFixed(2);
+            try {
+              execSync(`ffmpeg -y -i "${srcFile}" -t ${cfg.maxDur} -af "afade=t=out:st=${fadeStart}:d=0.15" "${dstFile}"`, {stdio: 'ignore'});
+            } catch {
+              fs.copyFileSync(srcFile, dstFile);
+            }
             copiedCount++;
           }
         }
       }
       if (copiedCount > 0) {
-        console.log(`[produce-ad] 🔊 Loaded ${copiedCount} Openverse CC0/PDM 48kHz SFX assets`);
+        console.log(`[produce-ad] 🔊 Loaded & trimmed ${copiedCount} crisp Openverse CC0/PDM 48kHz SFX hits`);
       }
     } catch (_err) {
       void _err;
@@ -406,11 +418,51 @@ async function main() {
   step(3, `Assembling scenes for: ${brand.name} (${storyboard.scenes?.length} scenes)`);
   assembleScenes({storyboard, brand, jobId, fps: 60, format: args['format'] as any});
 
-  // Unify spec.scenes into a single continuous Master 3D Spatial Stage
+  // Synthesize Gemini TTS Voiceovers & unify spec.scenes into Master Spatial Stage while preserving SFX
   const specPath = path.join(jobDir, 'spec.json');
   if (fs.existsSync(specPath)) {
     const rawSpec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-    const totalDuration = rawSpec.durationSec || 15.0;
+    const origScenes: any[] = rawSpec.scenes || [];
+    const origDurations = origScenes.map((s: any) => Number(s.duration) || 4.0);
+    const voResult = await generatePathAVoiceoverTrack(jobDir, storyboard, origDurations);
+    const totalDuration = voResult.totalDurationSec || rawSpec.durationSec || 16.0;
+
+    // Preserve and offset all per-scene Openverse SFX cues!
+    const unifiedSfx: Array<{t: number; type: string; gain?: number}> = [];
+    origScenes.forEach((sc: any, idx: number) => {
+      const sceneStart = voResult.sceneStarts[idx] ?? (sc.start || 0);
+      const sceneDur = voResult.sceneDurations[idx] ?? (sc.duration || 4);
+      // Add crisp transition whoosh on scene entry (after scene 1)
+      if (idx > 0) {
+        unifiedSfx.push({t: Math.max(0.05, sceneStart - 0.08), type: 'whoosh', gain: 0.45});
+      }
+      for (const cue of (sc.sfx || [])) {
+        unifiedSfx.push({
+          t: Number((sceneStart + (cue.t || 0)).toFixed(2)),
+          type: cue.type || 'pop',
+          gain: cue.gain ?? 0.42,
+        });
+      }
+      if (idx === origScenes.length - 1) {
+        unifiedSfx.push({t: Number((sceneStart + Math.min(0.4, sceneDur * 0.2)).toFixed(2)), type: 'logo-sting', gain: 0.48});
+      }
+    });
+
+    rawSpec.durationSec = totalDuration;
+    if (rawSpec.audio) {
+      rawSpec.audio.room = {file: 'audio/room-tone.wav', volume: 0};
+      rawSpec.audio.music = {file: 'audio/music-bed.mp3', mood: rawSpec.audio.music?.mood || 'lofi', volume: 0.14};
+      if (voResult.hasVoice) {
+        rawSpec.audio.voice = {
+          provider: 'gemini-tts',
+          voiceId: 'Charon',
+          model: 'gemini-2.5-flash-preview-tts',
+          clips: {master_spatial_stage: 'audio/vo-master.mp3'},
+        };
+        rawSpec.audio.duck = 22;
+      }
+    }
+
     if (styleArg) {
       rawSpec.animationStyle = styleArg;
       console.log(`[produce-ad] 🎬 Animation Style adapted: [${styleArg.toUpperCase()}]`);
@@ -424,13 +476,13 @@ async function main() {
         headline: brand.tagline || brand.name,
         subline: brand.description || '',
         transitionOut: 'none',
-        sfx: [],
+        sfx: unifiedSfx,
         vo: '',
         captionWords: [],
       },
     ];
     fs.writeFileSync(specPath, JSON.stringify(rawSpec, null, 2), 'utf8');
-    console.log(`[produce-ad] 🚀 Unified spec.scenes into single continuous Master Spatial Stage (${totalDuration}s)`);
+    console.log(`[produce-ad] 🚀 Unified spec.scenes (${totalDuration}s) with ${unifiedSfx.length} synced SFX & ${voResult.hasVoice ? 'Gemini TTS VO' : 'no VO'}`);
   }
 
   // Validate job right after spec is written
