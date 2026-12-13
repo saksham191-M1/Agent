@@ -1,0 +1,8 @@
+{
+  "shots": [
+    { "n": 1, "t0": 0, "t1": 5.8, "headline": "STOP RE-PROMPTING.", "subline": "Stateless chatbots forget your stack every morning." },
+    { "n": 2, "t0": 5.8, "t1": 15.5, "headline": "REAL EXECUTION LOOP", "subline": "Plan → Act → Observe → Refine across 40+ native tools." },
+    { "n": 3, "t0": 15.5, "t1": 24.2, "headline": "AUTONOMOUS /SKILLS", "subline": "Solves a hard workflow once, packages it forever." },
+    { "n": 4, "t0": 24.2, "t1": 32.0, "headline": "HERMES AGENT", "subline": "Build Once. Remember Forever." }
+  ]
+}

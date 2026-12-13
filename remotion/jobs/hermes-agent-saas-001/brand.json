@@ -1,0 +1,28 @@
+{
+  "name": "Hermes Agent",
+  "domain": "hermes-agent.ai",
+  "tagline": "The self-improving AI agent that builds its own skills.",
+  "description": "Open-source autonomous agent by Nous Research with persistent memory, 40+ native tools, and autonomous skill generation.",
+  "products": ["Execution Loop", "Autonomous Skills", "Persistent Memory", "MCP & TUI"],
+  "colors": {
+    "accent": "#F59E0B",
+    "accentLight": "#FBBF24",
+    "secondary": "#38BDF8",
+    "background": "#070912",
+    "background2": "#111629",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "surface": "rgba(255, 255, 255, 0.055)",
+    "surfaceText": "#F8FAFC",
+    "surfaceMuted": "#94A3B8"
+  },
+  "fonts": {
+    "display": { "family": "Inter, sans-serif", "source": "Google Fonts" },
+    "body": { "family": "Inter, sans-serif", "source": "Google Fonts" }
+  },
+  "claims": [
+    { "id": "tools", "label": "Native Tools", "value": "40+", "sourceUrl": "https://hermes-agent.ai" },
+    { "id": "loop", "label": "Execution Loop", "value": "Plan → Act → Refine", "sourceUrl": "https://nousresearch.com" },
+    { "id": "skills", "label": "Open Standard", "value": "agentskills.io", "sourceUrl": "https://hermes-agent.ai" }
+  ]
+}
