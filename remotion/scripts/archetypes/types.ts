@@ -5,6 +5,7 @@ export type VisualArchetype =
   | 'developer_saas'
   | 'video_streaming'
   | 'editorial_infographic'
+  | 'pov_story'
   | 'ecommerce_delivery'
   | 'fintech_security'
   | 'education_gamified'

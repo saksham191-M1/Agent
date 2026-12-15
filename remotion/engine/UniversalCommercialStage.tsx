@@ -86,6 +86,274 @@ const UniversalCommercialStageInner: React.FC<
   const s4 = getScene(3);
 
   // ──────────────────────────────────────────────────────────────────────────
+  // 0A. POV HORROR / THRILLER VOICE-NOTE STORY ("Act Normal" 5-Stage Pattern)
+  // ──────────────────────────────────────────────────────────────────────────
+  if (archetype === 'pov_story') {
+    const rawShots: any[] = Array.isArray(storyboard?.shots) && storyboard.shots.length >= 5
+      ? storyboard.shots
+      : [
+          { duration_seconds: 4, voiceover: "Hey... keep looking at your phone. Don't look up, and don't make a sound." },
+          { duration_seconds: 11, voiceover: "I wasn't going to tell you this because I thought I was losing my mind. But I just walked past your place two minutes ago, and I need you to trust me right now." },
+          { duration_seconds: 13, voiceover: "You told me you were alone tonight. So why is someone standing right outside your door, waiting for you to lock your screen? Keep scrolling, keep your face relaxed... just act like you're watching a normal video." },
+          { duration_seconds: 8, voiceover: "Wait... stop. It just heard my voice coming from your speaker. Whatever you do, do not turn the volume down—if the audio cuts out, it'll know you heard me." },
+          { duration_seconds: 8, voiceover: "I'm heading back to get you, but I need to know you're still okay. Follow right now so we don't lose connection—and comment 'STILL HERE' so I know you're safe before Part 2 drops." },
+        ];
+
+    const totalSec = rawShots.reduce((acc, s) => acc + (Number(s.duration_seconds) || 5), 0) || 44;
+    let accum = 0;
+    const ranges = rawShots.map((s) => {
+      const dur = Number(s.duration_seconds) || 5;
+      const start = accum / totalSec;
+      accum += dur;
+      const end = accum / totalSec;
+      return { start, end, vo: String(s.voiceover || s.subline || '') };
+    });
+
+    const activeIdx = Math.max(0, ranges.findIndex((r) => t >= r.start && t < r.end));
+    const idx = t >= 1 ? ranges.length - 1 : activeIdx;
+    const curRange = ranges[idx];
+    const localT = Math.max(0, Math.min(1, (t - curRange.start) / Math.max(0.001, curRange.end - curRange.start)));
+
+    // Handheld shake during stages 0..2, dead freeze at stage 3 (Climax), glitch on stage 4 entry
+    const isFrozen = idx === 3;
+    const isGlitching = idx === 4 && localT < 0.11;
+    const shakeAmp = isFrozen ? 0 : idx === 0 ? 7 : idx === 1 ? 4 : 5;
+    const camX = Math.sin(frame * 0.09) * shakeAmp + Math.cos(frame * 0.21) * (shakeAmp * 0.45);
+    const camY = Math.cos(frame * 0.08) * (shakeAmp * 0.85) + Math.sin(frame * 0.17) * (shakeAmp * 0.35);
+    const camRot = isFrozen ? 0 : Math.sin(frame * 0.06) * 0.55;
+
+    // Scene 2 creeping zoom toward bottom gap of closed door
+    const doorZoom = idx === 1
+      ? interpolate(localT, [0, 1], [1.0, 1.36], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : idx === 2
+      ? 1.18
+      : idx === 3
+      ? 1.28
+      : 1.04;
+
+    // Hallway under-door light flicker & shadow silhouette shift
+    const lightFlicker = 0.72 + Math.sin(frame * 0.37) * 0.12 + (frame % 73 < 3 ? -0.35 : 0);
+    const shadowShiftX = idx === 2
+      ? interpolate(localT, [0, 0.55, 1], [-180, -30, 12], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : idx >= 3
+      ? 12
+      : -240;
+
+    // Knock ripple at ~28% into Stage 4 (Climax)
+    const knockTrigger = idx === 3 && localT >= 0.26 && localT <= 0.46;
+    const knockPulse = knockTrigger ? interpolate(localT, [0.26, 0.46], [0, 1]) : 0;
+
+    // Clean minimal white FaceTime / text-message subtitle chunking
+    const words = curRange.vo.trim().split(/\s+/).filter(Boolean);
+    const chunkSize = 7;
+    const chunks: string[] = [];
+    for (let i = 0; i < words.length; i += chunkSize) {
+      chunks.push(words.slice(i, i + chunkSize).join(' '));
+    }
+    const chunkIdx = Math.min(chunks.length - 1, Math.floor(localT * chunks.length));
+    const activeSub = chunks[chunkIdx] || '';
+
+    // Subtle film sensor grain position
+    const grainX = (frame * 17) % 120;
+    const grainY = (frame * 23) % 120;
+
+    return (
+      <div style={{ width: 1080, height: 1920, position: 'relative', backgroundColor: '#05070b', overflow: 'hidden', fontFamily: '-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif' }}>
+        {/* SCENE 1 & 2: Handheld Bedroom Door POV -> Creeping Zoom to Under-Door Gap */}
+        {(idx === 0 || idx === 1) && (
+          <div
+            style={{
+              position: 'absolute',
+              inset: -50,
+              transform: `translate(${camX}px, ${camY}px) rotate(${camRot}deg) scale(${doorZoom})`,
+              transformOrigin: '50% 72%',
+            }}
+          >
+            {/* Moonlit Bedroom Wall & Ambient Depth */}
+            <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 22% 24%, #1e293b 0%, #0d121c 48%, #05070b 100%)' }} />
+            {/* Diagonal Moonlight Shaft from Left Window */}
+            <div style={{ position: 'absolute', left: -120, top: 140, width: 760, height: 1100, background: 'linear-gradient(125deg, rgba(148,163,184,0.14) 0%, rgba(148,163,184,0.03) 55%, transparent 80%)', transform: 'skewY(18deg)', pointerEvents: 'none' }} />
+
+            {/* Bedroom Door Frame & Panels (clearly visible in low light) */}
+            <div style={{ position: 'absolute', left: '18%', right: '18%', top: '12%', bottom: '18%', border: '6px solid #1e2533', background: 'linear-gradient(180deg, #161c28 0%, #0f141e 100%)', boxShadow: '0 0 80px rgba(0,0,0,0.85), inset 0 0 60px rgba(0,0,0,0.75)' }}>
+              <div style={{ position: 'absolute', left: '13%', right: '13%', top: '7%', height: '35%', border: '3px solid #263042', background: 'linear-gradient(180deg, #1b2332 0%, #121824 100%)' }} />
+              <div style={{ position: 'absolute', left: '13%', right: '13%', top: '48%', height: '39%', border: '3px solid #263042', background: 'linear-gradient(180deg, #1a2130 0%, #101520 100%)' }} />
+              {/* Metallic Doorknob */}
+              <div style={{ position: 'absolute', right: '8%', top: '49%', width: 34, height: 34, borderRadius: '50%', background: 'radial-gradient(circle at 32% 32%, #cbd5e1, #475569 65%, #1e293b 100%)', boxShadow: '0 4px 14px rgba(0,0,0,0.8)' }} />
+            </div>
+
+            {/* Warm Hallway Light Strip Under Door + Floor Spill */}
+            <div style={{ position: 'absolute', left: '18%', right: '18%', bottom: '17.4%', height: 12, backgroundColor: `rgba(253, 224, 130, ${0.72 * lightFlicker})`, boxShadow: `0 0 46px 14px rgba(245, 158, 11, ${0.32 * lightFlicker})` }} />
+            <div style={{ position: 'absolute', left: '14%', right: '14%', bottom: '4%', height: '13.6%', background: `linear-gradient(180deg, rgba(245, 158, 11, ${0.22 * lightFlicker}) 0%, rgba(5,7,11,0) 95%)`, overflow: 'hidden' }}>
+              {/* Subtle Passing Shadow in Scene 2 */}
+              {idx === 1 && (
+                <div style={{ position: 'absolute', left: '50%', top: 0, width: 150, height: 260, background: 'radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.96) 45%, transparent 82%)', transform: `translateX(${interpolate(localT, [0.35, 1], [-260, 20])}px)` }} />
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* SCENE 3: Cut to Dark Window Reflection + Tall Silhouette Shifting Outside */}
+        {idx === 2 && (
+          <div
+            style={{
+              position: 'absolute',
+              inset: -50,
+              transform: `translate(${camX}px, ${camY}px) rotate(${camRot}deg) scale(1.06)`,
+            }}
+          >
+            <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 38%, #1a2436 0%, #090d14 60%, #040508 100%)' }} />
+            {/* Moonlit Bedroom Window Frame */}
+            <div style={{ position: 'absolute', left: '14%', right: '14%', top: '14%', bottom: '22%', border: '10px solid #1e293b', background: 'linear-gradient(170deg, #1b283d 0%, #0d1522 55%, #070b12 100%)', overflow: 'hidden', boxShadow: '0 0 90px rgba(30, 58, 138, 0.25), inset 0 0 70px rgba(0,0,0,0.8)' }}>
+              {/* Subtle Moonlit Trees / Night Sky Glow */}
+              <div style={{ position: 'absolute', right: 80, top: 70, width: 130, height: 130, borderRadius: '50%', background: 'radial-gradient(circle, rgba(226,232,240,0.34) 0%, rgba(148,163,184,0.08) 55%, transparent 75%)' }} />
+              {/* Tall Human Silhouette Slowly Shifting Across Window */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: -20,
+                  left: '50%',
+                  transform: `translateX(${interpolate(localT, [0, 0.65, 1], [-280, -90, -40])}px)`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  opacity: 0.94,
+                }}
+              >
+                <div style={{ width: 120, height: 135, borderRadius: '50%', backgroundColor: '#030406', boxShadow: '0 0 24px rgba(0,0,0,0.9)' }} />
+                <div style={{ width: 290, height: 520, borderRadius: '110px 110px 0 0', backgroundColor: '#030406', marginTop: -18, boxShadow: '0 0 40px rgba(0,0,0,0.95)' }} />
+              </div>
+              {/* Window Panes Crossbars */}
+              <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 8, backgroundColor: '#1e293b', transform: 'translateX(-50%)' }} />
+              <div style={{ position: 'absolute', top: '48%', left: 0, right: 0, height: 8, backgroundColor: '#1e293b' }} />
+              {/* Diagonal Glass Reflection */}
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(120deg, rgba(255,255,255,0.07) 0%, transparent 35%, rgba(255,255,255,0.04) 60%, transparent 100%)', pointerEvents: 'none' }} />
+            </div>
+          </div>
+        )}
+
+        {/* SCENE 4: CLIMAX — Camera Freezes Dead on Door + Doorknob Twists + Knock Ripple */}
+        {idx === 3 && (
+          <div style={{ position: 'absolute', inset: -40, transform: 'scale(1.32)', transformOrigin: '62% 52%' }}>
+            <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 55% 48%, #1e2636 0%, #090c12 58%, #040508 100%)' }} />
+            <div style={{ position: 'absolute', left: '16%', right: '16%', top: '10%', bottom: '16%', border: '6px solid #263042', background: 'linear-gradient(180deg, #171e2b 0%, #0d111a 100%)' }}>
+              <div style={{ position: 'absolute', left: '12%', right: '12%', top: '8%', height: '34%', border: '3px solid #2d384d' }} />
+              <div style={{ position: 'absolute', left: '12%', right: '12%', top: '48%', height: '38%', border: '3px solid #2d384d' }} />
+              {/* Turning / Rattling Doorknob */}
+              <div
+                style={{
+                  position: 'absolute',
+                  right: '9%',
+                  top: '50%',
+                  width: 54,
+                  height: 54,
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle at 32% 32%, #e2e8f0, #64748b 62%, #1e293b 100%)',
+                  boxShadow: knockTrigger ? '0 0 36px rgba(239,68,68,0.65)' : '0 6px 20px rgba(0,0,0,0.85)',
+                  transform: knockTrigger ? `rotate(${Math.sin(frame * 1.4) * 24}deg) scale(1.08)` : 'none',
+                }}
+              >
+                <div style={{ position: 'absolute', left: '50%', top: '50%', width: 28, height: 6, backgroundColor: '#0f172a', transform: 'translate(-50%, -50%)', borderRadius: 3 }} />
+              </div>
+            </div>
+
+            {/* Frozen Shadow Under Door */}
+            <div style={{ position: 'absolute', left: '16%', right: '16%', bottom: '15.4%', height: 12, backgroundColor: 'rgba(253, 224, 130, 0.58)', boxShadow: '0 0 40px 10px rgba(245, 158, 11, 0.25)' }} />
+            <div style={{ position: 'absolute', left: '16%', right: '16%', bottom: '4%', height: '11.4%', background: 'linear-gradient(180deg, rgba(245,158,11,0.18) 0%, transparent 90%)', overflow: 'hidden' }}>
+              <div style={{ position: 'absolute', left: '50%', top: 0, width: 170, height: 260, background: 'radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.98) 50%, transparent 84%)', transform: 'translateX(-85px)' }} />
+            </div>
+
+            {/* 3-Ring Knock Acoustic Shockwave */}
+            {knockTrigger && [0, 1, 2].map((ring) => (
+              <div
+                key={ring}
+                style={{
+                  position: 'absolute',
+                  left: '64%',
+                  top: '50%',
+                  width: 180,
+                  height: 180,
+                  borderRadius: '50%',
+                  border: '3px solid rgba(248, 113, 113, 0.55)',
+                  transform: `translate(-50%, -50%) scale(${0.5 + knockPulse * (1.5 + ring * 0.65)})`,
+                  opacity: Math.max(0, (1 - knockPulse) * (1 - ring * 0.22)),
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Stage 5: RGB Glitch + Incoming iMessage / Text Message CTA Screen */}
+        {idx === 4 && (
+          <div style={{ position: 'absolute', inset: 0, backgroundColor: '#020203', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 72px', textAlign: 'center' }}>
+            {isGlitching && (
+              <>
+                <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(239,68,68,0.22) 0px, rgba(239,68,68,0.22) 5px, transparent 5px, transparent 22px)', transform: `translateX(${Math.sin(frame * 4.5) * 36}px)` }} />
+                <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(56,189,248,0.18) 2px, rgba(56,189,248,0.18) 6px, transparent 6px, transparent 26px)', transform: `translateX(${-Math.cos(frame * 5) * 28}px)` }} />
+              </>
+            )}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '8px 18px', borderRadius: 999, border: '1px solid rgba(239,68,68,0.45)', backgroundColor: 'rgba(239,68,68,0.12)', color: '#F87171', fontFamily: MONO, fontSize: 18, fontWeight: 700, marginBottom: 32, opacity: isGlitching ? 0.3 : 1 }}>
+              ● LIVE CONNECTION LOST
+            </div>
+            <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: '0.03em', color: '#F8FAFC', lineHeight: 1.32, opacity: isGlitching ? 0.35 : 1 }}>
+              STAY ON THE LINE —<br />PART 2 IN 60 SEC.
+            </div>
+            <div style={{ marginTop: 34, padding: '16px 28px', borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', fontSize: 28, fontWeight: 500, color: '#E2E8F0' }}>
+              Comment <span style={{ color: '#FFFFFF', fontWeight: 800 }}>"STILL HERE"</span> · Follow to stay connected
+            </div>
+          </div>
+        )}
+
+        {/* Vignette + Subtle Night Phone Sensor Grain */}
+        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, transparent 48%, rgba(0,0,0,0.78) 100%)', pointerEvents: 'none' }} />
+        <div
+          style={{
+            position: 'absolute',
+            inset: -120,
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 0)',
+            backgroundSize: '18px 18px',
+            transform: `translate(${grainX}px, ${grainY}px)`,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Subtle Top Voice-Note / Phone Cam Indicator */}
+        {idx < 4 && (
+          <div style={{ position: 'absolute', top: 72, left: 56, right: 56, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: MONO, fontSize: 20, color: 'rgba(255,255,255,0.52)', letterSpacing: '0.08em' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: frame % 40 < 24 ? '#EF4444' : 'transparent', display: 'inline-block' }} />
+              VOICE NOTE · 02:14 AM
+            </span>
+            <span>{isFrozen ? 'PAUSE' : 'REC'}</span>
+          </div>
+        )}
+
+        {/* Clean Minimal White FaceTime / Text-Message Subtitles */}
+        {activeSub && (
+          <div style={{ position: 'absolute', bottom: 168, left: 64, right: 64, display: 'flex', justifyContent: 'center', pointerEvents: 'none', zIndex: 30 }}>
+            <div
+              style={{
+                padding: '14px 26px',
+                borderRadius: 14,
+                backgroundColor: 'rgba(0, 0, 0, 0.56)',
+                color: '#FFFFFF',
+                fontSize: 36,
+                fontWeight: 500,
+                lineHeight: 1.38,
+                textAlign: 'center',
+                letterSpacing: '-0.01em',
+                textShadow: '0 2px 10px rgba(0,0,0,0.8)',
+              }}
+            >
+              {activeSub}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────────────────
   // 0. EDITORIAL INFOGRAPHIC ARCHETYPE (cc.mp4 Documentary / Paper Grid)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'editorial_infographic') {

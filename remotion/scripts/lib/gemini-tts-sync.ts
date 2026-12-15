@@ -67,13 +67,19 @@ function synthesizeElevenLabsClip(apiKey: string, voiceId: string, text: string,
   });
 }
 
-function synthesizeClip(key: string, text: string, outMp3: string): Promise<number> {
+function synthesizeClip(
+  key: string,
+  text: string,
+  outMp3: string,
+  voiceName = 'Charon',
+  tonePrompt = 'Read in a clear, engaging, modern commercial voiceover tone'
+): Promise<number> {
   return new Promise((resolve, reject) => {
     const payload = JSON.stringify({
-      contents: [{ parts: [{ text: `Read in a clear, engaging, modern commercial voiceover tone: ${text}` }] }],
+      contents: [{ parts: [{ text: `${tonePrompt}: ${text}` }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } },
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
       },
     });
     const req = https.request(
@@ -112,11 +118,14 @@ function synthesizeClip(key: string, text: string, outMp3: string): Promise<numb
 export async function generatePathAVoiceoverTrack(
   jobDir: string,
   storyboard: any,
-  existingSceneDurations: number[]
+  existingSceneDurations: number[],
+  options?: { voiceName?: string; tonePrompt?: string; elevenVoiceId?: string }
 ): Promise<{ hasVoice: boolean; totalDurationSec: number; sceneStarts: number[]; sceneDurations: number[] }> {
   const geminiKey = loadEnvKey(['GEMINI_TTS_API_KEY', 'GEMINI_API_KEY']);
   const elevenKey = loadEnvKey(['ELEVENLABS_API_KEY']);
-  const elevenVoice = loadEnvKey(['ELEVENLABS_VOICE_ID']) || 'EXAVITQu4vr4xnSDxMaL';
+  const elevenVoice = options?.elevenVoiceId || loadEnvKey(['ELEVENLABS_VOICE_ID']) || 'EXAVITQu4vr4xnSDxMaL';
+  const defaultVoiceName = options?.voiceName || storyboard?.voice_name || 'Charon';
+  const defaultTonePrompt = options?.tonePrompt || storyboard?.tone_prompt || 'Read in a clear, engaging, modern commercial voiceover tone';
   const shots: any[] = storyboard?.shots || storyboard?.scenes || [];
   if ((!geminiKey && !elevenKey) || shots.length === 0) {
     return { hasVoice: false, totalDurationSec: existingSceneDurations.reduce((a, b) => a + b, 0) || 16, sceneStarts: [], sceneDurations: existingSceneDurations };
@@ -148,8 +157,10 @@ export async function generatePathAVoiceoverTrack(
 
     if (geminiKey) {
       try {
-        dur = await synthesizeClip(geminiKey, voText, clipPath);
-        provider = 'Gemini TTS';
+        const sceneVoice = s.voiceName || defaultVoiceName;
+        const sceneTone = s.tonePrompt || defaultTonePrompt;
+        dur = await synthesizeClip(geminiKey, voText, clipPath, sceneVoice, sceneTone);
+        provider = `Gemini TTS (${sceneVoice})`;
       } catch (err: any) {
         console.warn(`[Gemini TTS] ⚠️ Scene ${i + 1} failed (${err.message})`);
       }
