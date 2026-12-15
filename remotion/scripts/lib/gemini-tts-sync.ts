@@ -8,6 +8,7 @@ function loadEnvKey(names: string[]): string | null {
     path.resolve(process.cwd(), '..', '..', '.env'),
     path.resolve(process.cwd(), '..', '.env'),
     path.resolve(process.cwd(), '.env'),
+    path.resolve(process.cwd(), 'jarvis', '.env'),
   ];
   for (const p of candidates) {
     if (!fs.existsSync(p)) continue;

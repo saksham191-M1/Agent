@@ -373,7 +373,18 @@ const UniversalCommercialStageInner: React.FC<
       const start = acc / totalSec;
       acc += dur;
       const end = acc / totalSec;
-      return { start, end, vo: String(s.voiceover || ''), speaker: s.speaker || 'mummy', bubble: s.bubble || '' };
+      return {
+        start,
+        end,
+        vo: String(s.voiceover || ''),
+        speaker: s.speaker || 'mummy',
+        bubble: s.bubble || '',
+        prop: s.prop || '',
+        clockText: s.clockText || '11:05',
+        clockSub: s.clockSub || 'SUNDAY',
+        showPapa: Boolean(s.showPapa),
+        ctaBanner: s.ctaBanner || '',
+      };
     });
 
     const activeIdx = Math.max(0, ranges.findIndex((r) => t >= r.start && t < r.end));
@@ -385,17 +396,19 @@ const UniversalCommercialStageInner: React.FC<
     const talkOpen = 6 + Math.abs(Math.sin(frame * 0.42)) * 18;
     const mummyTalking = cur.speaker === 'mummy';
     const rohanTalking = cur.speaker === 'rohan';
+    const papaTalking = cur.speaker === 'papa';
     const fanAngle = (frame * 11) % 360;
     const bob = Math.sin(frame * 0.14) * 6;
     const bubblePop = spring({ frame: frame - Math.round(cur.start * durationInFrames), fps, config: { damping: 11, stiffness: 220 } });
 
-    // Rohan turbo exit in Scene 4
-    const rohanDashX = idx === 3 ? interpolate(localT, [0.05, 0.35], [0, 980], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
+    // Turbo exit only when prop === 'dash' (or legacy 4-scene ep.01 last scene)
+    const isDash = cur.prop === 'dash' || (rawShots.length === 4 && idx === 3);
+    const rohanDashX = isDash ? interpolate(localT, [0.05, 0.35], [0, 980], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
     const sweatY = (frame * 3.2) % 34;
 
-    // Scene 3 dramatic comic speedlines + chappal zoom
-    const chappalAngle = idx === 2 ? Math.sin(frame * 0.35) * 14 - 18 : 0;
-    const chappalScale = idx === 2 ? spring({ frame: frame - Math.round(cur.start * durationInFrames + 12), fps, config: { damping: 10, stiffness: 240 } }) : 0;
+    const isChappal = cur.prop === 'chappal' || (rawShots.length === 4 && idx === 2);
+    const chappalAngle = isChappal ? Math.sin(frame * 0.35) * 14 - 18 : 0;
+    const chappalScale = isChappal ? spring({ frame: frame - Math.round(cur.start * durationInFrames + 12), fps, config: { damping: 10, stiffness: 240 } }) : 0;
 
     // Subtitle chunking
     const words = cur.vo.trim().split(/\s+/).filter(Boolean);
@@ -404,31 +417,29 @@ const UniversalCommercialStageInner: React.FC<
     for (let i = 0; i < words.length; i += chunkSize) chunks.push(words.slice(i, i + chunkSize).join(' '));
     const activeSub = chunks[Math.min(chunks.length - 1, Math.floor(localT * chunks.length))] || '';
 
-    const bgGrad = idx === 2
+    const isAlertScene = isChappal || cur.prop === 'doorbell';
+    const bgGrad = isAlertScene
       ? 'radial-gradient(circle at 50% 42%, #FEF08A 0%, #FDE047 52%, #F59E0B 100%)'
       : 'radial-gradient(circle at 50% 25%, #FFFDF5 0%, #FEF3C7 62%, #FDE68A 100%)';
 
     return (
       <div style={{ width: 1080, height: 1920, position: 'relative', background: bgGrad, overflow: 'hidden', fontFamily: SANS }}>
-        {/* Indian Living Room Background: Spinning Ceiling Fan & 11:05 AM Clock */}
+        {/* Indian Living Room Background: Spinning Ceiling Fan & Wall Clock */}
         <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 320, height: 140, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ width: 12, height: 70, backgroundColor: '#78350F' }} />
           <div style={{ width: 260, height: 18, borderRadius: 999, backgroundColor: '#92400E', transform: `rotateY(${fanAngle}deg)` }} />
         </div>
 
-        {/* Wall Clock showing 11:05 AM */}
-        <div style={{ position: 'absolute', top: 170, right: 86, width: 148, height: 148, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '8px solid #1E293B', boxShadow: '0 14px 30px rgba(0,0,0,0.12)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: '#DC2626' }}>11:05</div>
-          <div style={{ fontFamily: MONO, fontSize: 14, fontWeight: 800, color: '#64748B' }}>SUNDAY</div>
+        <div style={{ position: 'absolute', top: 170, right: 86, width: 156, height: 156, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '8px solid #1E293B', boxShadow: '0 14px 30px rgba(0,0,0,0.12)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: '#DC2626' }}>{cur.clockText}</div>
+          <div style={{ fontFamily: MONO, fontSize: 13, fontWeight: 800, color: '#64748B' }}>{cur.clockSub}</div>
         </div>
 
-        {/* Scene Tag Pill */}
         <div style={{ position: 'absolute', top: 96, left: 64, padding: '10px 22px', borderRadius: 999, backgroundColor: '#0F172A', color: '#FDE047', fontFamily: MONO, fontSize: 20, fontWeight: 900, letterSpacing: '0.08em' }}>
-          ● DESI SKETCH · EP. 01
+          ● DESI FAMILY SKETCH · SCENE 0{idx + 1}
         </div>
 
-        {/* Comic Halftone Burst in Scene 3 */}
-        {idx === 2 && (
+        {isAlertScene && (
           <div style={{ position: 'absolute', inset: 0, background: 'repeating-conic-gradient(from 0deg, rgba(220,38,38,0.1) 0deg 10deg, transparent 10deg 20deg)', pointerEvents: 'none' }} />
         )}
 
@@ -436,108 +447,124 @@ const UniversalCommercialStageInner: React.FC<
         <div
           style={{
             position: 'absolute',
-            top: 360,
-            left: 72,
-            right: 72,
+            top: 350,
+            left: 64,
+            right: 64,
             display: 'flex',
             justifyContent: 'center',
             transform: `scale(${bubblePop})`,
             zIndex: 20,
           }}
         >
-          <div style={{ backgroundColor: '#FFFFFF', border: '6px solid #0F172A', borderRadius: 34, padding: '26px 40px', boxShadow: '12px 12px 0px #0F172A', textAlign: 'center', maxWidth: 880 }}>
-            <div style={{ fontSize: 44, fontWeight: 900, color: idx === 2 ? '#DC2626' : '#0F172A', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+          <div style={{ backgroundColor: '#FFFFFF', border: '6px solid #0F172A', borderRadius: 34, padding: '24px 36px', boxShadow: '12px 12px 0px #0F172A', textAlign: 'center', maxWidth: 920 }}>
+            <div style={{ fontSize: 42, fontWeight: 900, color: isAlertScene ? '#DC2626' : '#0F172A', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {cur.bubble}
             </div>
           </div>
         </div>
 
+        {/* Special Props Banner (Almirah / Crockery / Doorbell / Study Book / Samosa Feast) */}
+        {cur.prop && cur.prop !== 'chappal' && cur.prop !== 'dash' && (
+          <div style={{ position: 'absolute', top: 560, left: 80, right: 80, display: 'flex', justifyContent: 'center', zIndex: 18 }}>
+            <div style={{ padding: '14px 28px', borderRadius: 18, backgroundColor: cur.prop === 'doorbell' || cur.prop === 'crockery' ? '#DC2626' : '#0F172A', border: '4px solid #0F172A', color: '#FFFFFF', fontFamily: MONO, fontSize: 24, fontWeight: 900, boxShadow: '6px 6px 0px rgba(0,0,0,0.35)' }}>
+              {cur.prop === 'almirah' && '👕 MESSY ROOM → SHOVED IN ALMIRAH'}
+              {cur.prop === 'sanskaar' && '📵 NO PHONE • ONLY SANSKAAR MODE'}
+              {cur.prop === 'crockery' && '🍪 VIP BISCUITS: DO NOT TOUCH!'}
+              {cur.prop === 'doorbell' && '🔔 DING DONG! ACTING MODE ON!'}
+              {cur.prop === 'book' && '📖 TOPPER MODE (BOOK UPSIDE DOWN)'}
+              {cur.prop === 'samosa' && '🥟 GUESTS GONE → SAMOSA UNLOCKED!'}
+            </div>
+          </div>
+        )}
+
         {/* STAGE CHARACTERS AREA */}
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 320, height: 860, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 68px' }}>
-          {/* MUMMY JI (Left) */}
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${mummyTalking ? bob : 0}px)` }}>
-            {/* Hair Bun */}
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 320, height: 860, display: 'flex', alignItems: 'flex-end', justifyContent: cur.showPapa ? 'space-around' : 'space-between', padding: '0 48px' }}>
+          {/* MUMMY JI */}
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${mummyTalking ? bob : 0}px) scale(${cur.showPapa ? 0.88 : 1})` }}>
             <div style={{ width: 84, height: 64, borderRadius: '50%', backgroundColor: '#1E293B', border: '5px solid #0F172A', marginBottom: -28 }} />
-            {/* Head */}
             <div style={{ width: 210, height: 220, borderRadius: '50%', backgroundColor: '#FDBA74', border: '6px solid #0F172A', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-              {/* Bindi */}
               <div style={{ position: 'absolute', top: 46, width: 18, height: 18, borderRadius: '50%', backgroundColor: '#DC2626' }} />
-              {/* Angry / Savage Eyebrows */}
               <div style={{ display: 'flex', gap: 46, marginTop: 14 }}>
-                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: idx === 2 || idx === 0 ? 'rotate(16deg)' : 'rotate(4deg)' }} />
-                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: idx === 2 || idx === 0 ? 'rotate(-16deg)' : 'rotate(-4deg)' }} />
+                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: mummyTalking && idx < 4 ? 'rotate(14deg)' : 'rotate(2deg)' }} />
+                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: mummyTalking && idx < 4 ? 'rotate(-14deg)' : 'rotate(-2deg)' }} />
               </div>
-              {/* Eyes */}
               <div style={{ display: 'flex', gap: 48, marginTop: 8 }}>
                 <div style={{ width: 24, height: 24, borderRadius: '50%', backgroundColor: '#0F172A' }} />
                 <div style={{ width: 24, height: 24, borderRadius: '50%', backgroundColor: '#0F172A' }} />
               </div>
-              {/* Lip-Sync Mouth */}
               <div style={{ width: 48, height: mummyTalking ? talkOpen : 10, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 28 }} />
             </div>
-            {/* Saree Torso */}
             <div style={{ width: 280, height: 340, borderRadius: '90px 90px 24px 24px', backgroundColor: '#E11D48', border: '6px solid #0F172A', marginTop: -16, position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', left: -20, right: -20, top: 40, height: 32, backgroundColor: '#FACC15', transform: 'rotate(-18deg)', borderTop: '4px solid #0F172A', borderBottom: '4px solid #0F172A' }} />
             </div>
 
-            {/* Golden Chappal Prop in Scene 3 */}
-            {idx === 2 && (
+            {isChappal && (
               <div style={{ position: 'absolute', right: -120, top: 120, transform: `scale(${chappalScale}) rotate(${chappalAngle}deg)`, backgroundColor: '#FACC15', border: '6px solid #0F172A', borderRadius: '44px 44px 28px 28px', width: 92, height: 190, boxShadow: '10px 10px 0px #DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 18, color: '#0F172A' }}>
                 CHAPPAL
               </div>
             )}
           </div>
 
-          {/* ENGINEER BETA ROHAN (Right) */}
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translate(${rohanDashX}px, ${rohanTalking ? bob : 0}px)` }}>
-            {/* Comic Dust Cloud on Turbo Exit */}
-            {idx === 3 && localT < 0.45 && (
+          {/* PAPA JI (Appears in Scenes with showPapa) */}
+          {cur.showPapa && (
+            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${papaTalking ? bob : 0}px) scale(0.92)` }}>
+              <div style={{ width: 170, height: 42, borderRadius: '60px 60px 8px 8px', backgroundColor: '#475569', marginBottom: -22 }} />
+              <div style={{ width: 205, height: 215, borderRadius: '50%', backgroundColor: '#FDBA74', border: '6px solid #0F172A', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                {/* Glasses */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
+                  <div style={{ width: 52, height: 42, borderRadius: 10, border: '5px solid #0F172A', backgroundColor: 'rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 16, height: 16, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                  </div>
+                  <div style={{ width: 16, height: 5, backgroundColor: '#0F172A' }} />
+                  <div style={{ width: 52, height: 42, borderRadius: 10, border: '5px solid #0F172A', backgroundColor: 'rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 16, height: 16, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                  </div>
+                </div>
+                {/* Moustache */}
+                <div style={{ width: 78, height: 18, borderRadius: 12, backgroundColor: '#1E293B', marginTop: 14 }} />
+                {/* Mouth */}
+                <div style={{ width: 44, height: papaTalking ? talkOpen : 10, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 8 }} />
+              </div>
+              <div style={{ width: 270, height: 330, borderRadius: '85px 85px 24px 24px', backgroundColor: '#0F766E', border: '6px solid #0F172A', marginTop: -16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: '#CCFBF1' }}>PAPA JI</div>
+              </div>
+            </div>
+          )}
+
+          {/* ENGINEER BETA ROHAN */}
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translate(${rohanDashX}px, ${rohanTalking ? bob : 0}px) scale(${cur.showPapa ? 0.88 : 1})` }}>
+            {isDash && localT < 0.45 && (
               <div style={{ position: 'absolute', left: -240, bottom: 80, fontSize: 96, fontWeight: 900, color: '#0F172A', opacity: 1 - localT * 2 }}>💨</div>
             )}
-            {/* Messy Bedhead */}
             <div style={{ width: 190, height: 70, borderRadius: '70px 70px 10px 10px', backgroundColor: '#0F172A', marginBottom: -30 }} />
-            {/* Head */}
             <div style={{ width: 205, height: 215, borderRadius: '50%', backgroundColor: '#FED7AA', border: '6px solid #0F172A', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-              {/* Sweat Drop */}
-              {(idx === 1 || idx === 2) && (
+              {(cur.prop === 'almirah' || cur.prop === 'crockery' || cur.prop === 'chappal') && (
                 <div style={{ position: 'absolute', right: 16, top: 44 + sweatY, width: 22, height: 30, borderRadius: '50% 50% 50% 0', transform: 'rotate(-45deg)', backgroundColor: '#38BDF8', border: '3px solid #0F172A' }} />
               )}
-              {/* Eyes: Closed snoring in Scene 1, Wide panicked in Scene 2-3 */}
               <div style={{ display: 'flex', gap: 44, marginTop: 14 }}>
-                {idx === 0 ? (
-                  <>
-                    <div style={{ width: 34, height: 8, backgroundColor: '#0F172A', borderRadius: 4 }} />
-                    <div style={{ width: 34, height: 8, backgroundColor: '#0F172A', borderRadius: 4 }} />
-                  </>
-                ) : (
-                  <>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
-                    </div>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
-                    </div>
-                  </>
-                )}
+                <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                </div>
+                <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                </div>
               </div>
-              {/* Mouth */}
-              <div style={{ width: idx === 2 ? 54 : 44, height: rohanTalking ? talkOpen : idx === 0 ? 18 : 24, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 26 }} />
+              <div style={{ width: 46, height: rohanTalking ? talkOpen : 16, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 26 }} />
             </div>
-            {/* Hoodie Torso */}
             <div style={{ width: 270, height: 320, borderRadius: '85px 85px 24px 24px', backgroundColor: '#2563EB', border: '6px solid #0F172A', marginTop: -16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: '#DBEAFE' }}>&lt;DEV/&gt;</div>
+              <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: '#DBEAFE' }}>{cur.prop === 'book' ? 'PHYSICS' : '<DEV/>'}</div>
             </div>
           </div>
         </div>
 
-        {/* Floor Sofa / Ground Line */}
+        {/* Floor Line */}
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 260, height: 64, backgroundColor: '#92400E', borderTop: '6px solid #0F172A' }} />
 
-        {/* Punchline Banner in Scene 4 */}
-        {idx === 3 && (
+        {/* Punchline CTA Banner */}
+        {(cur.ctaBanner || (rawShots.length === 4 && idx === 3)) && (
           <div style={{ position: 'absolute', top: 610, left: 72, right: 72, display: 'flex', justifyContent: 'center', zIndex: 25 }}>
-            <div style={{ padding: '22px 36px', borderRadius: 24, backgroundColor: '#DC2626', border: '6px solid #0F172A', boxShadow: '10px 10px 0px #0F172A', color: '#FFFFFF', fontSize: 34, fontWeight: 900, textAlign: 'center' }}>
-              TAG THAT LAZY DOST JO ABHI BHI SO RAHA HAI 😂
+            <div style={{ padding: '22px 36px', borderRadius: 24, backgroundColor: '#DC2626', border: '6px solid #0F172A', boxShadow: '10px 10px 0px #0F172A', color: '#FFFFFF', fontSize: 32, fontWeight: 900, textAlign: 'center' }}>
+              {cur.ctaBanner || 'TAG THAT LAZY DOST JO ABHI BHI SO RAHA HAI 😂'}
             </div>
           </div>
         )}
