@@ -354,6 +354,207 @@ const UniversalCommercialStageInner: React.FC<
   }
 
   // ──────────────────────────────────────────────────────────────────────────
+  // 0B. ANIMATED HINDI COMEDY SKETCH ("Mummy vs Engineer Beta")
+  // ──────────────────────────────────────────────────────────────────────────
+  if (archetype === 'comedy_sketch') {
+    const rawShots: any[] = Array.isArray(storyboard?.shots) && storyboard.shots.length >= 4
+      ? storyboard.shots
+      : [
+          { duration_seconds: 8, speaker: 'mummy', bubble: '11 BAJ GAYE! SHARMA JI KA BETA...', voiceover: 'Oye laddoo! Gyarah baj gaye hain, Sharma ji ka beta toh subah paanch baje jogging karke start-up bhi khol chuka hai!' },
+          { duration_seconds: 8, speaker: 'rohan', bubble: 'BRAIN REBOOT HO RAHA HAI!', voiceover: 'Mummy yaar, main late night coding kar raha tha... mera brain abhi tak reboot ho raha hai!' },
+          { duration_seconds: 8, speaker: 'mummy', bubble: 'CHAPPAL ANTIVIRUS LAUNCH?', voiceover: 'Accha? Abhi do minute mein tere saare bugs fix karti hoon! Chappal antivirus launch karoon kya?' },
+          { duration_seconds: 7, speaker: 'narrator', bubble: '100% FASTEST REBOOT!', voiceover: 'Duniya ka sabse fast processor? Mummy ki ek awaaz! Share karo us dost ke saath jo abhi bhi so raha hai!' },
+        ];
+
+    const totalSec = rawShots.reduce((acc, s) => acc + (Number(s.duration_seconds) || 7), 0) || 31;
+    let acc = 0;
+    const ranges = rawShots.map((s) => {
+      const dur = Number(s.duration_seconds) || 7;
+      const start = acc / totalSec;
+      acc += dur;
+      const end = acc / totalSec;
+      return { start, end, vo: String(s.voiceover || ''), speaker: s.speaker || 'mummy', bubble: s.bubble || '' };
+    });
+
+    const activeIdx = Math.max(0, ranges.findIndex((r) => t >= r.start && t < r.end));
+    const idx = t >= 1 ? ranges.length - 1 : activeIdx;
+    const cur = ranges[idx];
+    const localT = Math.max(0, Math.min(1, (t - cur.start) / Math.max(0.001, cur.end - cur.start)));
+
+    // Animated lip-sync & character motion
+    const talkOpen = 6 + Math.abs(Math.sin(frame * 0.42)) * 18;
+    const mummyTalking = cur.speaker === 'mummy';
+    const rohanTalking = cur.speaker === 'rohan';
+    const fanAngle = (frame * 11) % 360;
+    const bob = Math.sin(frame * 0.14) * 6;
+    const bubblePop = spring({ frame: frame - Math.round(cur.start * durationInFrames), fps, config: { damping: 11, stiffness: 220 } });
+
+    // Rohan turbo exit in Scene 4
+    const rohanDashX = idx === 3 ? interpolate(localT, [0.05, 0.35], [0, 980], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
+    const sweatY = (frame * 3.2) % 34;
+
+    // Scene 3 dramatic comic speedlines + chappal zoom
+    const chappalAngle = idx === 2 ? Math.sin(frame * 0.35) * 14 - 18 : 0;
+    const chappalScale = idx === 2 ? spring({ frame: frame - Math.round(cur.start * durationInFrames + 12), fps, config: { damping: 10, stiffness: 240 } }) : 0;
+
+    // Subtitle chunking
+    const words = cur.vo.trim().split(/\s+/).filter(Boolean);
+    const chunkSize = 7;
+    const chunks: string[] = [];
+    for (let i = 0; i < words.length; i += chunkSize) chunks.push(words.slice(i, i + chunkSize).join(' '));
+    const activeSub = chunks[Math.min(chunks.length - 1, Math.floor(localT * chunks.length))] || '';
+
+    const bgGrad = idx === 2
+      ? 'radial-gradient(circle at 50% 42%, #FEF08A 0%, #FDE047 52%, #F59E0B 100%)'
+      : 'radial-gradient(circle at 50% 25%, #FFFDF5 0%, #FEF3C7 62%, #FDE68A 100%)';
+
+    return (
+      <div style={{ width: 1080, height: 1920, position: 'relative', background: bgGrad, overflow: 'hidden', fontFamily: SANS }}>
+        {/* Indian Living Room Background: Spinning Ceiling Fan & 11:05 AM Clock */}
+        <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 320, height: 140, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ width: 12, height: 70, backgroundColor: '#78350F' }} />
+          <div style={{ width: 260, height: 18, borderRadius: 999, backgroundColor: '#92400E', transform: `rotateY(${fanAngle}deg)` }} />
+        </div>
+
+        {/* Wall Clock showing 11:05 AM */}
+        <div style={{ position: 'absolute', top: 170, right: 86, width: 148, height: 148, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '8px solid #1E293B', boxShadow: '0 14px 30px rgba(0,0,0,0.12)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: '#DC2626' }}>11:05</div>
+          <div style={{ fontFamily: MONO, fontSize: 14, fontWeight: 800, color: '#64748B' }}>SUNDAY</div>
+        </div>
+
+        {/* Scene Tag Pill */}
+        <div style={{ position: 'absolute', top: 96, left: 64, padding: '10px 22px', borderRadius: 999, backgroundColor: '#0F172A', color: '#FDE047', fontFamily: MONO, fontSize: 20, fontWeight: 900, letterSpacing: '0.08em' }}>
+          ● DESI SKETCH · EP. 01
+        </div>
+
+        {/* Comic Halftone Burst in Scene 3 */}
+        {idx === 2 && (
+          <div style={{ position: 'absolute', inset: 0, background: 'repeating-conic-gradient(from 0deg, rgba(220,38,38,0.1) 0deg 10deg, transparent 10deg 20deg)', pointerEvents: 'none' }} />
+        )}
+
+        {/* Comic Speech Bubble */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 360,
+            left: 72,
+            right: 72,
+            display: 'flex',
+            justifyContent: 'center',
+            transform: `scale(${bubblePop})`,
+            zIndex: 20,
+          }}
+        >
+          <div style={{ backgroundColor: '#FFFFFF', border: '6px solid #0F172A', borderRadius: 34, padding: '26px 40px', boxShadow: '12px 12px 0px #0F172A', textAlign: 'center', maxWidth: 880 }}>
+            <div style={{ fontSize: 44, fontWeight: 900, color: idx === 2 ? '#DC2626' : '#0F172A', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+              {cur.bubble}
+            </div>
+          </div>
+        </div>
+
+        {/* STAGE CHARACTERS AREA */}
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 320, height: 860, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 68px' }}>
+          {/* MUMMY JI (Left) */}
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${mummyTalking ? bob : 0}px)` }}>
+            {/* Hair Bun */}
+            <div style={{ width: 84, height: 64, borderRadius: '50%', backgroundColor: '#1E293B', border: '5px solid #0F172A', marginBottom: -28 }} />
+            {/* Head */}
+            <div style={{ width: 210, height: 220, borderRadius: '50%', backgroundColor: '#FDBA74', border: '6px solid #0F172A', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              {/* Bindi */}
+              <div style={{ position: 'absolute', top: 46, width: 18, height: 18, borderRadius: '50%', backgroundColor: '#DC2626' }} />
+              {/* Angry / Savage Eyebrows */}
+              <div style={{ display: 'flex', gap: 46, marginTop: 14 }}>
+                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: idx === 2 || idx === 0 ? 'rotate(16deg)' : 'rotate(4deg)' }} />
+                <div style={{ width: 38, height: 9, borderRadius: 5, backgroundColor: '#0F172A', transform: idx === 2 || idx === 0 ? 'rotate(-16deg)' : 'rotate(-4deg)' }} />
+              </div>
+              {/* Eyes */}
+              <div style={{ display: 'flex', gap: 48, marginTop: 8 }}>
+                <div style={{ width: 24, height: 24, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                <div style={{ width: 24, height: 24, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+              </div>
+              {/* Lip-Sync Mouth */}
+              <div style={{ width: 48, height: mummyTalking ? talkOpen : 10, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 28 }} />
+            </div>
+            {/* Saree Torso */}
+            <div style={{ width: 280, height: 340, borderRadius: '90px 90px 24px 24px', backgroundColor: '#E11D48', border: '6px solid #0F172A', marginTop: -16, position: 'relative', overflow: 'hidden' }}>
+              <div style={{ position: 'absolute', left: -20, right: -20, top: 40, height: 32, backgroundColor: '#FACC15', transform: 'rotate(-18deg)', borderTop: '4px solid #0F172A', borderBottom: '4px solid #0F172A' }} />
+            </div>
+
+            {/* Golden Chappal Prop in Scene 3 */}
+            {idx === 2 && (
+              <div style={{ position: 'absolute', right: -120, top: 120, transform: `scale(${chappalScale}) rotate(${chappalAngle}deg)`, backgroundColor: '#FACC15', border: '6px solid #0F172A', borderRadius: '44px 44px 28px 28px', width: 92, height: 190, boxShadow: '10px 10px 0px #DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 18, color: '#0F172A' }}>
+                CHAPPAL
+              </div>
+            )}
+          </div>
+
+          {/* ENGINEER BETA ROHAN (Right) */}
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translate(${rohanDashX}px, ${rohanTalking ? bob : 0}px)` }}>
+            {/* Comic Dust Cloud on Turbo Exit */}
+            {idx === 3 && localT < 0.45 && (
+              <div style={{ position: 'absolute', left: -240, bottom: 80, fontSize: 96, fontWeight: 900, color: '#0F172A', opacity: 1 - localT * 2 }}>💨</div>
+            )}
+            {/* Messy Bedhead */}
+            <div style={{ width: 190, height: 70, borderRadius: '70px 70px 10px 10px', backgroundColor: '#0F172A', marginBottom: -30 }} />
+            {/* Head */}
+            <div style={{ width: 205, height: 215, borderRadius: '50%', backgroundColor: '#FED7AA', border: '6px solid #0F172A', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              {/* Sweat Drop */}
+              {(idx === 1 || idx === 2) && (
+                <div style={{ position: 'absolute', right: 16, top: 44 + sweatY, width: 22, height: 30, borderRadius: '50% 50% 50% 0', transform: 'rotate(-45deg)', backgroundColor: '#38BDF8', border: '3px solid #0F172A' }} />
+              )}
+              {/* Eyes: Closed snoring in Scene 1, Wide panicked in Scene 2-3 */}
+              <div style={{ display: 'flex', gap: 44, marginTop: 14 }}>
+                {idx === 0 ? (
+                  <>
+                    <div style={{ width: 34, height: 8, backgroundColor: '#0F172A', borderRadius: 4 }} />
+                    <div style={{ width: 34, height: 8, backgroundColor: '#0F172A', borderRadius: 4 }} />
+                  </>
+                ) : (
+                  <>
+                    <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                    </div>
+                    <div style={{ width: 34, height: 34, borderRadius: '50%', backgroundColor: '#FFFFFF', border: '4px solid #0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#0F172A' }} />
+                    </div>
+                  </>
+                )}
+              </div>
+              {/* Mouth */}
+              <div style={{ width: idx === 2 ? 54 : 44, height: rohanTalking ? talkOpen : idx === 0 ? 18 : 24, borderRadius: 24, backgroundColor: '#7F1D1D', border: '4px solid #0F172A', marginTop: 26 }} />
+            </div>
+            {/* Hoodie Torso */}
+            <div style={{ width: 270, height: 320, borderRadius: '85px 85px 24px 24px', backgroundColor: '#2563EB', border: '6px solid #0F172A', marginTop: -16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: '#DBEAFE' }}>&lt;DEV/&gt;</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Floor Sofa / Ground Line */}
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 260, height: 64, backgroundColor: '#92400E', borderTop: '6px solid #0F172A' }} />
+
+        {/* Punchline Banner in Scene 4 */}
+        {idx === 3 && (
+          <div style={{ position: 'absolute', top: 610, left: 72, right: 72, display: 'flex', justifyContent: 'center', zIndex: 25 }}>
+            <div style={{ padding: '22px 36px', borderRadius: 24, backgroundColor: '#DC2626', border: '6px solid #0F172A', boxShadow: '10px 10px 0px #0F172A', color: '#FFFFFF', fontSize: 34, fontWeight: 900, textAlign: 'center' }}>
+              TAG THAT LAZY DOST JO ABHI BHI SO RAHA HAI 😂
+            </div>
+          </div>
+        )}
+
+        {/* Crisp Comic Subtitles */}
+        {activeSub && (
+          <div style={{ position: 'absolute', bottom: 88, left: 56, right: 56, display: 'flex', justifyContent: 'center', zIndex: 30 }}>
+            <div style={{ padding: '18px 30px', borderRadius: 20, backgroundColor: '#0F172A', border: '4px solid #FDE047', color: '#FFFFFF', fontSize: 36, fontWeight: 800, textAlign: 'center', lineHeight: 1.32, boxShadow: '0 14px 32px rgba(0,0,0,0.35)' }}>
+              {activeSub}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────────────────
   // 0. EDITORIAL INFOGRAPHIC ARCHETYPE (cc.mp4 Documentary / Paper Grid)
   // ──────────────────────────────────────────────────────────────────────────
   if (archetype === 'editorial_infographic') {

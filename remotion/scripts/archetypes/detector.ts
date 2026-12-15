@@ -11,6 +11,7 @@ export function detectArchetype(
     const ov = templateOverride.toLowerCase();
     if (ov.includes('editorial') || ov.includes('infographic') || ov.includes('cc') || ov.includes('series') || ov.includes('documentary')) return 'editorial_infographic';
     if (ov.includes('pov') || ov.includes('horror') || ov.includes('story') || ov.includes('thriller') || ov.includes('warning')) return 'pov_story';
+    if (ov.includes('comedy') || ov.includes('sketch') || ov.includes('funny') || ov.includes('hindi') || ov.includes('cartoon')) return 'comedy_sketch';
     if (ov.includes('audio') || ov.includes('music') || ov.includes('wrapped') || ov.includes('spotify')) return 'audio_music';
     if (ov.includes('video') || ov.includes('stream') || ov.includes('cinema') || ov.includes('hotstar') || ov.includes('movie')) return 'video_streaming';
     if (ov.includes('ecom') || ov.includes('food') || ov.includes('delivery') || ov.includes('swiggy') || ov.includes('grocery')) return 'ecommerce_delivery';

@@ -6,6 +6,7 @@ export type VisualArchetype =
   | 'video_streaming'
   | 'editorial_infographic'
   | 'pov_story'
+  | 'comedy_sketch'
   | 'ecommerce_delivery'
   | 'fintech_security'
   | 'education_gamified'
